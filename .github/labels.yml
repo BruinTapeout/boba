@@ -1,0 +1,19 @@
+# Labels for BruinTapeout/boba. tools/setup_github.py creates or updates these.
+- {name: bundle, color: "c9774a", description: "Tracking issue for one bundle"}
+- {name: decision, color: "1f4fe0", description: "An architecture decision the chip lead answers"}
+- {name: spec-change, color: "8250df", description: "Changes a frozen interface or spec page"}
+- {name: bug, color: "c8371e", description: "Something behaves wrong"}
+- {name: infra, color: "6a5a4f", description: "Repo, CI, nightly, dashboards, server"}
+- {name: P0, color: "b60205", description: "Blocks the nightly or a milestone"}
+- {name: P1, color: "d93f0b", description: "Must be fixed before the Apr 23 gate"}
+- {name: P2, color: "fbca04", description: "Can wait"}
+- {name: "group:core-frontend", color: "f0d2bd", description: "FE bundles"}
+- {name: "group:core-backend", color: "f0d2bd", description: "BE bundles"}
+- {name: "group:execute", color: "f0d2bd", description: "EX bundles"}
+- {name: "group:memory", color: "f0d2bd", description: "MEM bundles"}
+- {name: "group:platform", color: "f0d2bd", description: "PLAT bundles"}
+- {name: "group:peripherals", color: "f0d2bd", description: "PER bundles"}
+- {name: "group:chip-top", color: "f0d2bd", description: "Chip top and FPGA"}
+- {name: "group:optional", color: "fbeee4", description: "Optional bundles behind enable bits"}
+- {name: dv, color: "0e8a16", description: "Testbenches, models, coverage"}
+- {name: pd, color: "5319e7", description: "Physical design coordination (never PDK data)"}

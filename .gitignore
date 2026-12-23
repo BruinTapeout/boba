@@ -1,0 +1,23 @@
+# Build output
+site/
+__pycache__/
+*.pyc
+.venv/
+sim_build/
+obj_dir/
+results.xml
+*.vcd
+*.fst
+*.fsdb
+*.log
+
+# PDK-derived files never belong here (tools/nda_guard.py also blocks them)
+*.lib
+*.db
+*.lef
+*.def
+*.gds
+*.gds2
+*.oas
+*.sdf
+*.spef

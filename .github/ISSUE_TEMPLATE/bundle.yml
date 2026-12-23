@@ -1,0 +1,23 @@
+name: Bundle tracking
+description: Tracking issue for one bundle (tools/setup_github.py creates these)
+labels: [bundle]
+body:
+  - type: input
+    id: bundle
+    attributes: {label: Bundle, placeholder: "FE-1 PC unit & L1 I-cache"}
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes: {label: Owner}
+  - type: input
+    id: dv
+    attributes: {label: DV owner}
+  - type: textarea
+    id: stages
+    attributes:
+      label: Stages
+      value: |
+        - [ ] Stub merged into the skeleton, smoke test green
+        - [ ] Spec page filled in
+        - [ ] Stage 1 merged, directed tests passing in the nightly
+        - [ ] DV owner signs off for the gate

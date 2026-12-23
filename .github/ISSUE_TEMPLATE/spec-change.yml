@@ -1,0 +1,20 @@
+name: Spec change
+description: Change a frozen interface or a bundle's agreed scope
+labels: [spec-change]
+body:
+  - type: input
+    id: iface
+    attributes: {label: Interface or bundle, placeholder: I7}
+    validations: {required: true}
+  - type: textarea
+    id: change
+    attributes: {label: What changes}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why}
+    validations: {required: true}
+  - type: textarea
+    id: who
+    attributes: {label: Who is affected, description: "Producer and every consumer; tag them"}
+    validations: {required: true}

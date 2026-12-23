@@ -1,0 +1,29 @@
+name: Bug
+description: Something in the RTL, a testbench or a flow behaves wrong
+labels: [bug]
+body:
+  - type: input
+    id: bundle
+    attributes: {label: Bundle, description: "e.g. MEM-1", placeholder: MEM-1}
+    validations: {required: true}
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["P0: blocks the nightly or a milestone", "P1: fix before the Apr 23 gate", "P2: can wait"]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "What you saw, and what you expected instead"}
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes: {label: How to reproduce, description: "Test name, seed, commit, command"}
+    validations: {required: true}
+  - type: checkboxes
+    id: nda
+    attributes:
+      label: NDA
+      options:
+        - label: This issue contains nothing derived from the TSMC PDK (no cell names, netlists or reports from the TSMC flow)
+          required: true

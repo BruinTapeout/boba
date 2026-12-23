@@ -1,0 +1,26 @@
+name: Decision
+description: An architecture question the chip lead needs to answer
+labels: [decision]
+body:
+  - type: input
+    id: did
+    attributes: {label: Decision ID, description: "Next free ID in docs/decisions.md", placeholder: D18}
+    validations: {required: true}
+  - type: textarea
+    id: question
+    attributes: {label: Question}
+    validations: {required: true}
+  - type: textarea
+    id: options
+    attributes: {label: Options, description: "Each option with what it costs and what it buys"}
+    validations: {required: true}
+  - type: textarea
+    id: rec
+    attributes: {label: Recommendation}
+  - type: input
+    id: needed
+    attributes: {label: Needed by, placeholder: "2027-01-11"}
+    validations: {required: true}
+  - type: input
+    id: blocks
+    attributes: {label: Blocks, description: "Bundles or interfaces waiting on this"}

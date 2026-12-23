@@ -1,0 +1,14 @@
+# One regular expression per line, matched case-insensitively against every
+# text file in the repo. A match fails CI. Keep this list to generic markers:
+# don't add exact library or macro names that the NDA itself covers.
+# The PD lead owns this file and should extend it once the PDK is installed.
+
+# Confidentiality banners that PDK files carry
+TSMC\s+(confidential|proprietary)
+confidential\s+information\s+of\s+(tsmc|taiwan semiconductor)
+muse\s+semiconductor\s+confidential
+
+# Generic TSMC 0.18um library and process name prefixes
+\btcb018\w*
+\btsmc18\w*
+\bcl018\w*

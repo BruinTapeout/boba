@@ -1,0 +1,56 @@
+# Code owners for BruinTapeout/boba. The last matching pattern wins.
+# Any one listed owner's approval satisfies a line; the repository ruleset adds the
+# required boba-dv approval on rtl/, so RTL changes need two people.
+
+*                       @BruinTapeout/boba-leads
+/rtl/                   @BruinTapeout/boba-rtl
+/fpga/                  @BruinTapeout/boba-rtl
+/dv/                    @BruinTapeout/boba-dv
+/sw/                    @BruinTapeout/boba-dv @BruinTapeout/boba-rtl
+/docs/                  @BruinTapeout/boba-leads
+/docs/spec/             @BruinTapeout/boba-rtl @BruinTapeout/boba-leads
+/docs/interfaces/       @BruinTapeout/boba-leads
+/docs/decisions.md      @BruinTapeout/boba-leads
+/flows/                 @BruinTapeout/boba-infra
+/tools/                 @BruinTapeout/boba-infra
+/tools/bundles.yaml     @BruinTapeout/boba-leads
+/.github/               @BruinTapeout/boba-infra
+/Makefile               @BruinTapeout/boba-infra
+/mkdocs.yml             @BruinTapeout/boba-infra
+/CLAUDE.md              @BruinTapeout/boba-infra
+/.github/CODEOWNERS     @BruinTapeout/boba-leads
+
+# Per-bundle owners. Uncomment and fill in GitHub usernames as owners are assigned:
+# the bundle owner and the group lead. The DV approval comes from the ruleset.
+# /rtl/core-frontend/fe1_pc_icache/                 @owner @group-lead      # FE-1
+# /rtl/core-frontend/fe2_bpred/                     @owner @group-lead      # FE-2
+# /rtl/core-frontend/fe3_decode/                    @owner @group-lead      # FE-3
+# /rtl/core-backend/be1_rename/                     @owner @group-lead      # BE-1
+# /rtl/core-backend/be2_dispatch/                   @owner @group-lead      # BE-2
+# /rtl/core-backend/be3_issue_queue/                @owner @group-lead      # BE-3
+# /rtl/core-backend/be4_rob/                        @owner @group-lead      # BE-4
+# /rtl/execute/ex1_prf_bypass/                      @owner @group-lead      # EX-1
+# /rtl/execute/ex2_int_exec/                        @owner @group-lead      # EX-2
+# /rtl/execute/ex3_csr_trap/                        @owner @group-lead      # EX-3
+# /rtl/execute/ex4_perf_trace/                      @owner @group-lead      # EX-4
+# /rtl/memory/mem1_load_queue/                      @owner @group-lead      # MEM-1
+# /rtl/memory/mem2_store_queue/                     @owner @group-lead      # MEM-2
+# /rtl/memory/mem3_agu_mmio/                        @owner @group-lead      # MEM-3
+# /rtl/memory/mem4_dcache/                          @owner @group-lead      # MEM-4
+# /rtl/memory/mem5_mem_arbiter/                     @owner @group-lead      # MEM-5
+# /rtl/platform/plat1_wishbone/                     @owner @group-lead      # PLAT-1
+# /rtl/platform/plat2_clk_rst_boot/                 @owner @group-lead      # PLAT-2
+# /rtl/platform/plat3_jtag/                         @owner @group-lead      # PLAT-3
+# /rtl/peripherals/per1_gpio_timer/                 @owner @group-lead      # PER-1
+# /rtl/peripherals/per2_uart/                       @owner @group-lead      # PER-2
+# /fpga/                                            @owner @group-lead      # CHIP-1
+# /rtl/chip-top/top_chip_top/                       @owner @group-lead      # TOP
+# /rtl/optional/opt1_sparse_matmul/                 @owner @group-lead      # OPT-1
+# /rtl/optional/opt2_icache_prefetch/               @owner @group-lead      # OPT-2
+# /rtl/optional/opt3_dcache_stride_prefetch/        @owner @group-lead      # OPT-3
+# /rtl/optional/opt4_debug_module/                  @owner @group-lead      # OPT-4
+# /rtl/optional/opt5_cfi/                           @owner @group-lead      # OPT-5
+# /rtl/optional/opt6_spi/                           @owner @group-lead      # OPT-6
+# /rtl/optional/opt7_ibuffer/                       @owner @group-lead      # OPT-7
+# /rtl/optional/opt8_mdp/                           @owner @group-lead      # OPT-8
+# /rtl/optional/opt9_dma/                           @owner @group-lead      # OPT-9
