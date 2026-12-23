@@ -1,7 +1,7 @@
 site_name: boba
 docs_dir: ../docs
 site_dir: ../site
-site_description: Spec and process for boba, BruinTapeout's out-of-order RISC-V chip
+site_description: Starter guide for boba, BruinTapeout's out-of-order RISC-V chip
 site_url: https://bruintapeout.github.io/boba/
 repo_url: https://github.com/BruinTapeout/boba
 repo_name: BruinTapeout/boba
@@ -9,24 +9,38 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  icon:
+    logo: material/chip
+    repo: fontawesome/brands/github
   features:
+    - navigation.instant
+    - navigation.tracking
     - navigation.sections
     - navigation.indexes
     - navigation.top
+    - navigation.footer
+    - content.code.copy
     - content.action.edit
     - search.suggest
+    - search.highlight
     - toc.follow
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: brown
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle: {icon: material/weather-night, name: Dark mode}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: brown
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle: {icon: material/weather-sunny, name: Light mode}
+
+extra_css:
+  - assets/boba.css
 
 plugins:
   - search
@@ -48,47 +62,43 @@ nav:
 - Bundle Specs:
   - spec/index.md
   - Core Frontend:
-    - FE-1 PC Unit & L1 I-Cache: spec/core-frontend/fe1_pc_icache.md
-    - 'FE-2 Branch Predictor: BTB & BHT': spec/core-frontend/fe2_bpred.md
-    - FE-3 Decode & Core Debug Hooks: spec/core-frontend/fe3_decode.md
+    - PC Unit & L1 I-Cache: spec/core-frontend/pc_icache.md
+    - 'Branch Predictor: BTB & BHT': spec/core-frontend/bpred.md
+    - Decode & Core Debug Hooks: spec/core-frontend/decode.md
   - Core Backend:
-    - 'BE-1 Rename: RAT, Free List & Recovery': spec/core-backend/be1_rename.md
-    - BE-2 Dispatch & Commit Log: spec/core-backend/be2_dispatch.md
-    - 'BE-3 Issue Queue: Wakeup & Select': spec/core-backend/be3_issue_queue.md
-    - BE-4 ROB, Retire & Flush: spec/core-backend/be4_rob.md
+    - 'Rename: RAT, Free List & Recovery': spec/core-backend/rename.md
+    - Dispatch & Commit Log: spec/core-backend/dispatch.md
+    - 'Issue Queue: Wakeup & Select': spec/core-backend/issue_queue.md
+    - ROB, Retire & Flush: spec/core-backend/rob.md
   - Execute & CSRs:
-    - EX-1 Physical Register File & Bypass: spec/execute/ex1_prf_bypass.md
-    - 'EX-2 Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection': spec/execute/ex2_int_exec.md
-    - EX-3 CSRs, Traps & Interrupt Tables: spec/execute/ex3_csr_trap.md
-    - EX-4 Performance Counters & Trace Buffer: spec/execute/ex4_perf_trace.md
+    - Physical Register File & Bypass: spec/execute/prf_bypass.md
+    - 'Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection': spec/execute/int_exec.md
+    - CSRs, Traps & Interrupt Tables: spec/execute/csr_trap.md
+    - Performance Counters & Trace Buffer: spec/execute/perf_trace.md
   - Memory:
-    - MEM-1 Load Queue: spec/memory/mem1_load_queue.md
-    - MEM-2 Store Queue: spec/memory/mem2_store_queue.md
-    - MEM-3 AGU, MMIO Path & Chicken Bits: spec/memory/mem3_agu_mmio.md
-    - MEM-4 L1 D-Cache: spec/memory/mem4_dcache.md
-    - MEM-5 Memory Arbiter, Main Memory & SRAM Wrapper: spec/memory/mem5_mem_arbiter.md
+    - Load Queue: spec/memory/load_queue.md
+    - Store Queue: spec/memory/store_queue.md
+    - AGU, MMIO Path & Chicken Bits: spec/memory/agu_mmio.md
+    - L1 D-Cache: spec/memory/dcache.md
+    - Memory Arbiter, Main Memory & SRAM Wrapper: spec/memory/mem_arbiter.md
   - Platform:
-    - PLAT-1 Wishbone Bus: spec/platform/plat1_wishbone.md
-    - PLAT-2 Clock, Reset & Boot: spec/platform/plat2_clk_rst_boot.md
-    - PLAT-3 JTAG Debug: spec/platform/plat3_jtag.md
+    - Wishbone Bus: spec/platform/wishbone.md
+    - Clock, Reset & Boot: spec/platform/clk_rst_boot.md
+    - JTAG Debug: spec/platform/jtag.md
   - Peripherals:
-    - PER-1 GPIO & Timer: spec/peripherals/per1_gpio_timer.md
-    - PER-2 UART: spec/peripherals/per2_uart.md
+    - GPIO & Timer: spec/peripherals/gpio_timer.md
+    - UART: spec/peripherals/uart.md
   - Chip Top & FPGA:
-    - CHIP-1 FPGA Prototype: spec/chip-top/chip1_fpga.md
-    - TOP Chip Top & Integration: spec/chip-top/top_chip_top.md
+    - FPGA Prototype: spec/chip-top/fpga.md
+    - Chip Top & Integration: spec/chip-top/chip_top.md
   - Optional:
-    - 'OPT-1 Accelerator: 2:4 Sparse Matmul Engine': spec/optional/opt1_sparse_matmul.md
-    - OPT-2 I-Cache Next-Line Prefetcher: spec/optional/opt2_icache_prefetch.md
-    - OPT-3 D-Cache Stride Prefetcher: spec/optional/opt3_dcache_stride_prefetch.md
-    - OPT-4 Full Debug Module: spec/optional/opt4_debug_module.md
-    - 'OPT-5 Control-Flow Integrity: Shadow Stack & Landing Pads': spec/optional/opt5_cfi.md
-    - OPT-6 SPI Controller: spec/optional/opt6_spi.md
-    - OPT-7 Instruction Buffer (Fetch Queue): spec/optional/opt7_ibuffer.md
-    - OPT-8 Memory Dependence Predictor: spec/optional/opt8_mdp.md
-    - OPT-9 DMA Engine: spec/optional/opt9_dma.md
-- Templates:
-  - page-templates/index.md
-  - Bundle Spec: page-templates/bundle-spec.md
-  - Testplan: page-templates/testplan.md
+    - 'Accelerator: 2:4 Sparse Matmul Engine': spec/optional/sparse_matmul.md
+    - I-Cache Next-Line Prefetcher: spec/optional/icache_prefetch.md
+    - D-Cache Stride Prefetcher: spec/optional/dcache_stride_prefetch.md
+    - Full Debug Module: spec/optional/debug_module.md
+    - 'Control-Flow Integrity: Shadow Stack & Landing Pads': spec/optional/cfi.md
+    - SPI Controller: spec/optional/spi.md
+    - Instruction Buffer (Fetch Queue): spec/optional/ibuffer.md
+    - Memory Dependence Predictor: spec/optional/mdp.md
+    - DMA Engine: spec/optional/dma.md
 # END GENERATED NAV

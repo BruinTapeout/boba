@@ -3,10 +3,10 @@
 
 | Folder | Bundle | Spec |
 |---|---|---|
-| `mem1_load_queue/` | MEM-1 Load queue | [mem1_load_queue.md](../../docs/spec/memory/mem1_load_queue.md) |
-| `mem2_store_queue/` | MEM-2 Store queue | [mem2_store_queue.md](../../docs/spec/memory/mem2_store_queue.md) |
-| `mem3_agu_mmio/` | MEM-3 AGU, MMIO path & chicken bits | [mem3_agu_mmio.md](../../docs/spec/memory/mem3_agu_mmio.md) |
-| `mem4_dcache/` | MEM-4 L1 D-cache | [mem4_dcache.md](../../docs/spec/memory/mem4_dcache.md) |
-| `mem5_mem_arbiter/` | MEM-5 Memory arbiter, main memory & SRAM wrapper | [mem5_mem_arbiter.md](../../docs/spec/memory/mem5_mem_arbiter.md) |
+| `load_queue/` | Load queue | [load_queue.md](../../docs/spec/memory/load_queue.md) |
+| `store_queue/` | Store queue | [store_queue.md](../../docs/spec/memory/store_queue.md) |
+| `agu_mmio/` | AGU, MMIO path & chicken bits | [agu_mmio.md](../../docs/spec/memory/agu_mmio.md) |
+| `dcache/` | L1 D-cache | [dcache.md](../../docs/spec/memory/dcache.md) |
+| `mem_arbiter/` | Memory arbiter, main memory & SRAM wrapper | [mem_arbiter.md](../../docs/spec/memory/mem_arbiter.md) |
 
-Each bundle folder is created by its owner's first PR (`make new-bundle`, coming with IN-3).
+Each bundle folder is created by its owner's first pull request.

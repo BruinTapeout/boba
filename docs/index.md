@@ -1,39 +1,74 @@
-# Getting Started
+---
+hide:
+  - toc
+---
 
-Welcome to **boba**, BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, a Wishbone SoC, peripherals and JTAG debug, fabricated on TSMC's 180nm process through Muse Semiconductor.
+<div class="boba-hero" markdown>
 
-This site is where everyone starts. It will grow as the design does, with more detail and regression results as they come online.
+# boba
 
-## 1. Get Access
+<p class="lede">An out-of-order RISC-V core with caches, a Wishbone SoC, peripherals and JTAG debug, built by BruinTapeout on TSMC 180nm through Muse Semiconductor.</p>
 
-Ask a lead to add you to your team on GitHub: `boba-rtl`, `boba-dv` or `boba-pd`. Your team gives you write access to the [repository](https://github.com/BruinTapeout/boba).
+<div class="boba-stats">
+<div><b>180nm</b><span>TSMC process</span></div>
+<div><b>5 mm²</b><span>Die area</span></div>
+<div><b>22</b><span>Bundles</span></div>
+<div><b>Jun 4</b><span>GDS due</span></div>
+</div>
 
-## 2. Read the NDA Boundary
+[Start Here](#start-here){ .md-button .md-button--primary } [NDA Boundary](nda.md){ .md-button }
 
-Before you write or paste anything, read the [NDA Boundary](nda.md). It takes two minutes and it's the one rule with no exceptions.
+</div>
 
-## 3. Get the Code
+## Start Here
+
+<div class="boba-steps" markdown>
+
+<div class="boba-step" markdown>
+<span class="n">1</span>
+
+### Get Access
+
+Ask a lead to add you to your GitHub team: `boba-rtl`, `boba-dv` or `boba-pd`. Your team gives you write access to the [repository](https://github.com/BruinTapeout/boba).
+</div>
+
+<div class="boba-step" markdown>
+<span class="n">2</span>
+
+### Read the NDA Boundary
+
+Before you write or paste anything, read the [NDA Boundary](nda.md). It's short, and it's the one rule with no exceptions.
+</div>
+
+<div class="boba-step" markdown>
+<span class="n">3</span>
+
+### Get the Code
 
 ```sh
 git clone https://github.com/BruinTapeout/boba.git
-cd boba
 ```
 
-The shared toolchain (`make lint`, `make test`) arrives before kickoff week. Until then, you only need Git.
+The shared toolchain arrives before kickoff week. Until then, Git is all you need.
+</div>
 
-## 4. Find Your Bundle
+<div class="boba-step" markdown>
+<span class="n">4</span>
 
-Every bundle has a page under [Bundle Specs](spec/index.md) with its scope, dependencies and interfaces. Your RTL goes in `rtl/<group>/<bundle>/`.
+### Find Your Bundle
 
-Your spec page is yours to fill in: the microarchitecture, ports, parameters and timing sections are blank until you write them.
+Your bundle has a page under [Bundle Specs](spec/index.md) with its scope and dependencies, and its RTL lives in `rtl/<group>/<bundle>/`. The design sections of the page are yours to write.
+</div>
 
-## 5. Make a Change
+<div class="boba-step" markdown>
+<span class="n">5</span>
 
-1. Work on a branch, never directly on `main`.
-2. Open a pull request whose title starts with your bundle ID, for example `MEM-3: add MMIO wait`.
-3. Every pull request must build the docs and pass the NDA guard.
-4. A lead approves every pull request. Changes under `rtl/` also need an approval from DV.
-5. Pull requests are squash-merged, so your branch becomes one clean commit on `main`.
+### Make a Change
+
+Work on a branch and open a pull request titled with your bundle's folder, like `dcache: add refill FSM`. The docs must build and the NDA guard must pass. A lead approves every pull request, DV also approves anything under `rtl/`, and it's squash-merged into `main`.
+</div>
+
+</div>
 
 ## Where Things Live
 

@@ -3,9 +3,9 @@
 
 | Folder | Bundle | Spec |
 |---|---|---|
-| `ex1_prf_bypass/` | EX-1 Physical register file & bypass | [ex1_prf_bypass.md](../../docs/spec/execute/ex1_prf_bypass.md) |
-| `ex2_int_exec/` | EX-2 Integer execute: ALU, pipelined mul/div, mispredict detection | [ex2_int_exec.md](../../docs/spec/execute/ex2_int_exec.md) |
-| `ex3_csr_trap/` | EX-3 CSRs, traps & interrupt tables | [ex3_csr_trap.md](../../docs/spec/execute/ex3_csr_trap.md) |
-| `ex4_perf_trace/` | EX-4 Performance counters & trace buffer | [ex4_perf_trace.md](../../docs/spec/execute/ex4_perf_trace.md) |
+| `prf_bypass/` | Physical register file & bypass | [prf_bypass.md](../../docs/spec/execute/prf_bypass.md) |
+| `int_exec/` | Integer execute: ALU, pipelined mul/div, mispredict detection | [int_exec.md](../../docs/spec/execute/int_exec.md) |
+| `csr_trap/` | CSRs, traps & interrupt tables | [csr_trap.md](../../docs/spec/execute/csr_trap.md) |
+| `perf_trace/` | Performance counters & trace buffer | [perf_trace.md](../../docs/spec/execute/perf_trace.md) |
 
-Each bundle folder is created by its owner's first PR (`make new-bundle`, coming with IN-3).
+Each bundle folder is created by its owner's first pull request.

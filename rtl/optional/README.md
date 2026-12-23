@@ -3,14 +3,14 @@
 
 | Folder | Bundle | Spec |
 |---|---|---|
-| `opt1_sparse_matmul/` | OPT-1 Accelerator: 2:4 sparse matmul engine | [opt1_sparse_matmul.md](../../docs/spec/optional/opt1_sparse_matmul.md) |
-| `opt2_icache_prefetch/` | OPT-2 I-cache next-line prefetcher | [opt2_icache_prefetch.md](../../docs/spec/optional/opt2_icache_prefetch.md) |
-| `opt3_dcache_stride_prefetch/` | OPT-3 D-cache stride prefetcher | [opt3_dcache_stride_prefetch.md](../../docs/spec/optional/opt3_dcache_stride_prefetch.md) |
-| `opt4_debug_module/` | OPT-4 Full debug module | [opt4_debug_module.md](../../docs/spec/optional/opt4_debug_module.md) |
-| `opt5_cfi/` | OPT-5 Control-flow integrity: shadow stack & landing pads | [opt5_cfi.md](../../docs/spec/optional/opt5_cfi.md) |
-| `opt6_spi/` | OPT-6 SPI controller | [opt6_spi.md](../../docs/spec/optional/opt6_spi.md) |
-| `opt7_ibuffer/` | OPT-7 Instruction buffer (fetch queue) | [opt7_ibuffer.md](../../docs/spec/optional/opt7_ibuffer.md) |
-| `opt8_mdp/` | OPT-8 Memory dependence predictor | [opt8_mdp.md](../../docs/spec/optional/opt8_mdp.md) |
-| `opt9_dma/` | OPT-9 DMA engine | [opt9_dma.md](../../docs/spec/optional/opt9_dma.md) |
+| `sparse_matmul/` | Accelerator: 2:4 sparse matmul engine | [sparse_matmul.md](../../docs/spec/optional/sparse_matmul.md) |
+| `icache_prefetch/` | I-cache next-line prefetcher | [icache_prefetch.md](../../docs/spec/optional/icache_prefetch.md) |
+| `dcache_stride_prefetch/` | D-cache stride prefetcher | [dcache_stride_prefetch.md](../../docs/spec/optional/dcache_stride_prefetch.md) |
+| `debug_module/` | Full debug module | [debug_module.md](../../docs/spec/optional/debug_module.md) |
+| `cfi/` | Control-flow integrity: shadow stack & landing pads | [cfi.md](../../docs/spec/optional/cfi.md) |
+| `spi/` | SPI controller | [spi.md](../../docs/spec/optional/spi.md) |
+| `ibuffer/` | Instruction buffer (fetch queue) | [ibuffer.md](../../docs/spec/optional/ibuffer.md) |
+| `mdp/` | Memory dependence predictor | [mdp.md](../../docs/spec/optional/mdp.md) |
+| `dma/` | DMA engine | [dma.md](../../docs/spec/optional/dma.md) |
 
-Each bundle folder is created by its owner's first PR (`make new-bundle`, coming with IN-3).
+Each bundle folder is created by its owner's first pull request.

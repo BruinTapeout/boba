@@ -3,7 +3,7 @@
 
 | Folder | Bundle | Spec |
 |---|---|---|
-| `per1_gpio_timer/` | PER-1 GPIO & timer | [per1_gpio_timer.md](../../docs/spec/peripherals/per1_gpio_timer.md) |
-| `per2_uart/` | PER-2 UART | [per2_uart.md](../../docs/spec/peripherals/per2_uart.md) |
+| `gpio_timer/` | GPIO & timer | [gpio_timer.md](../../docs/spec/peripherals/gpio_timer.md) |
+| `uart/` | UART | [uart.md](../../docs/spec/peripherals/uart.md) |
 
-Each bundle folder is created by its owner's first PR (`make new-bundle`, coming with IN-3).
+Each bundle folder is created by its owner's first pull request.

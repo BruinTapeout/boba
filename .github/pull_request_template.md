@@ -1,4 +1,4 @@
-<!-- Title: start with the bundle ID, e.g. "MEM-3: add MMIO head-of-ROB wait" -->
+<!-- Title: start with the bundle's folder name, e.g. "agu_mmio: add MMIO head-of-ROB wait" -->
 
 ## What and why
 

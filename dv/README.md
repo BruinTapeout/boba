@@ -1,3 +1,3 @@
 # DV
 
-Testbenches (cocotb), behavioral models of each interface (`dv/models/`), and test lists. The bundle testbench scaffold arrives with IN-3; the nightly regression with IN-8.
+Testbenches (cocotb), behavioral models of each interface (`dv/models/`), and test lists. A testbench scaffold for each bundle and the nightly regression come later.

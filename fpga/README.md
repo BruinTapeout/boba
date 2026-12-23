@@ -1,3 +1,3 @@
 # FPGA prototype
 
-CHIP-1: board wrapper, constraints and build scripts. Board choice is decision D11 (Jan 15).
+Board wrapper, constraints and build scripts for the FPGA prototype. The board is still an open decision.
