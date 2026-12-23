@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: input
     id: bundle
-    attributes: {label: Bundle, description: "e.g. MEM-1", placeholder: MEM-1}
+    attributes: {label: Bundle, description: "The bundle's folder name", placeholder: load_queue}
     validations: {required: true}
   - type: dropdown
     id: priority

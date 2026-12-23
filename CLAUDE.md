@@ -16,7 +16,7 @@ boba is a student chip: an out-of-order RISC-V core and SoC on a TSMC 180nm shut
 
 ## Conventions
 
-- Bundle IDs (FE-1, MEM-3, ...) start PR titles and commit subjects: `MEM-3: add MMIO head-of-ROB wait`.
-- One SystemVerilog module per file, file named after the module. The full style guide comes with IN-4.
+- PR titles and commit subjects start with the bundle's folder name: `agu_mmio: add MMIO head-of-ROB wait`.
+- One SystemVerilog module per file, file named after the module. A full style guide comes later.
 - Testbenches are cocotb under `dv/`.
 - Don't edit pages marked GENERATED; edit `infra/bundles.yaml` and run `make docs`.

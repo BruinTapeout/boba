@@ -28,4 +28,4 @@ pip install -r infra/requirements-docs.txt
 make docs-serve        # http://127.0.0.1:8000
 ```
 
-The toolchain image and `make lint` / `make test` arrive with IN-2 and IN-3 (by Jan 3).
+The shared toolchain and `make lint` / `make test` arrive before kickoff week.

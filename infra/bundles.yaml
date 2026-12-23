@@ -1,46 +1,38 @@
-# Single source of truth for boba's bundles, interfaces, decisions and milestones.
-# infra/scripts/gen_docs.py builds the spec index pages from this file, and infra/scripts/setup_github.py
-# builds labels, milestones and tracking issues from it. Edit here, then run `make docs`.
+# Single source of truth for boba's bundles, open decisions and milestones.
+# infra/scripts/gen_docs.py builds the bundle spec pages and the site navigation from this file, and
+# infra/scripts/setup_github.py builds labels, milestones and tracking issues from it.
+# In text fields, [[slug]] links to another bundle by its short name. Edit here, then run `make docs`.
 chip: boba
 github:
   org: BruinTapeout
   repo: boba
 milestones:
-- id: M0
-  date: '2026-12-27'
+- date: '2026-12-27'
   name: Spec out
   means: Bundle specs, interfaces v0, memory map, owners assigned
-- id: M1
-  date: '2027-01-11'
+- date: '2027-01-11'
   name: Interfaces frozen
   means: Spec questions closed; core and SoC skeleton runs nightly on behavioral models; clock, area budget and
     sizes decided
-- id: M2
-  date: '2027-01-25'
+- date: '2027-01-25'
   name: Stubs in
   means: Every stub merged into the skeleton and passing its smoke test
-- id: M3
-  date: '2027-02-12'
+- date: '2027-02-12'
   name: Core runs code
   means: Straight-line code matches the ISS; first full-core area report
-- id: M4
-  date: '2027-03-12'
+- date: '2027-03-12'
   name: Core + caches + memory
   means: Hello world with loads and stores
-- id: M5
-  date: '2027-04-02'
+- date: '2027-04-02'
   name: Stage 1 SoC in sim
   means: JTAG loads memory, core prints over UART
-- id: M6
-  date: '2027-04-23'
+- date: '2027-04-23'
   name: Stage 1 gate
   means: ISS compare clean on random seeds nightly and architecture tests passing; go or no-go for Stage 2 features
-- id: M7
-  date: '2027-04-30'
+- date: '2027-04-30'
   name: RTL freeze
   means: Bug fixes only after this
-- id: M8
-  date: '2027-06-04'
+- date: '2027-06-04'
   name: GDS ready
   means: Sign-off clean, finals week as buffer
 groups:
@@ -69,11 +61,13 @@ groups:
   name: Optional
   folder: optional
 bundles:
-- id: FE-1
+- slug: pc_icache
   name: PC unit & L1 I-cache
+  short: fetch
   group: core-fe
-  slug: fe1_pc_icache
-  folder: rtl/core-frontend/fe1_pc_icache
+  folder: rtl/core-frontend/pc_icache
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 6
   start: '2027-01-04'
@@ -81,18 +75,18 @@ bundles:
   stub:
     due: '2027-01-25'
     what: sequential fetch through a pass-through I$ to a behavioral memory
-  scope: PC generation, the L1 I-cache with the geometry from D4 refilling through the arbiter, fetch into decode,
-    redirect on a flush from retire, a predictor lookup on every fetch, and stopping fetch on a debug halt.
+  scope: PC generation, the L1 I-cache with the agreed cache geometry refilling through the arbiter, fetch into
+    decode, redirect on a flush from retire, a predictor lookup on every fetch, and stopping fetch on a debug halt.
   later: Prefetch and early redirect with checkpoints.
-  depends_on: Arbiter refill port (I7); flush/redirect (I4); predictor interface (FE-2); decode (FE-3); halt from
-    the debug hooks (I19).
-  dv: dv-core-1
-  owner:
-- id: FE-2
+  depends_on: Arbiter refill port; flush/redirect; predictor interface ([[bpred]]); decode ([[decode]]); halt from
+    the debug hooks.
+- slug: bpred
   name: 'Branch predictor: BTB & BHT'
+  short: branch predictor
   group: core-fe
-  slug: fe2_bpred
-  folder: rtl/core-frontend/fe2_bpred
+  folder: rtl/core-frontend/bpred
+  owner:
+  dv_owner:
   risk: Low
   estimate_weeks: 3
   start: '2027-01-04'
@@ -100,22 +94,22 @@ bundles:
   stub:
     due: '2027-01-25'
     what: predict not-taken behind the real interface
-  scope: Branch target buffer and branch history table with the sizes and indexing from D3, updated from resolved
+  scope: Branch target buffer and branch history table with the agreed sizes and indexing, updated from resolved
     branches.
   later: Fancier prediction belongs to Stage 3.
-  depends_on: Lookup from FE-1; resolution from EX-2; flush (I4).
-  dv: dv-core-1
+  depends_on: Lookup from [[pc_icache]]; resolution from [[int_exec]]; flush.
   stretch:
     start: '2027-02-26'
     end: '2027-04-16'
     what: A return-address stack, or a second predictor switchable with the BHT, behind an enable bit that defaults
       off. It turns on only if it passes the Apr 23 gate.
-  owner:
-- id: FE-3
+- slug: decode
   name: Decode & core debug hooks
+  short: decode
   group: core-fe
-  slug: fe3_decode
-  folder: rtl/core-frontend/fe3_decode
+  folder: rtl/core-frontend/decode
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 5
   start: '2027-01-04'
@@ -123,20 +117,20 @@ bundles:
   stub:
     due: '2027-01-25'
     what: ALU and immediate instructions
-  scope: 'The full Stage 1 ISA subset from D1, including multiply/divide and CSR instructions, with an illegal-instruction
+  scope: 'The full Stage 1 ISA subset, including multiply/divide and CSR instructions, with an illegal-instruction
     flag. Then the core''s debug hooks: a halt request that stops fetch and lets the ROB drain, resume, single-step
     (retire one instruction, then halt), and the current PC and halt status readable over the bus.'
-  later: Custom instructions if the accelerator couples to the core (D10); the full debug module (OPT-4) builds
+  later: Custom instructions if the accelerator couples to the core; the full debug module ([[debug_module]]) builds
     on these hooks.
-  depends_on: Fetch from FE-1; packet to rename (I3); single-step support in retire (BE-4); halt and resume from
-    JTAG (PLAT-3) through I19; ISA subset (D1).
-  dv: dv-core-1
-  owner:
-- id: BE-1
+  depends_on: Fetch from [[pc_icache]]; packet to rename; single-step support in retire ([[rob]]); halt and resume
+    from JTAG ([[jtag]]) through the debug hooks; the ISA subset decision.
+- slug: rename
   name: 'Rename: RAT, free list & recovery'
+  short: rename
   group: core-be
-  slug: be1_rename
-  folder: rtl/core-backend/be1_rename
+  folder: rtl/core-backend/rename
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 5
   start: '2027-01-04'
@@ -146,15 +140,15 @@ bundles:
     what: RAT and free list for ALU instructions
   scope: Register alias table, free list, rename logic and RAT recovery on a flush at retire.
   later: Checkpointed recovery for early redirect.
-  depends_on: Packet from decode (I3); free-list return from retire (BE-4); stall from dispatch (I17); flush (I4).
-  dv: dv-core-2
+  depends_on: Packet from decode; free-list return from retire ([[rob]]); stall from dispatch; flush.
   note: 'If another person joins, split this next: RAT and recovery, then free list.'
-  owner:
-- id: BE-2
+- slug: dispatch
   name: Dispatch & commit log
+  short: dispatch
   group: core-be
-  slug: be2_dispatch
-  folder: rtl/core-backend/be2_dispatch
+  folder: rtl/core-backend/dispatch
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 5
   start: '2027-01-04'
@@ -164,21 +158,21 @@ bundles:
     what: allocate ROB and issue-queue entries for ALU instructions, stall when full, and log PC and destination
       register at retire
   scope: 'First, allocation: ROB, issue-queue, load-queue and store-queue entries for each renamed instruction,
-    in order and as many per cycle as D2''s width allows, stalling rename when any structure is full. Most of the
-    work is the handshakes with BE-3, BE-4 and the queues, and getting stall and flush right in the same cycle.
-    Then the commit log: a side table indexed by ROB entry, written at dispatch (PC, instruction bits, register
-    numbers) and at writeback (result, memory address and data), read out at retire as the RVFI-style port that
-    ISS comparison, riscv-formal and the trace buffer use.'
-  later: Wider dispatch as D2 grows; a pipeline-trace output (Konata) from the same table.
-  depends_on: Rename output; free-entry counts from BE-3, BE-4, MEM-1 and MEM-2 (I17); flush (I4); the retire event
-    from BE-4; results from execute and memory.
-  dv: dv-core-2
-  owner:
-- id: BE-3
+    in order and as many per cycle as the dispatch width allows, stalling rename when any structure is full. Most
+    of the work is the handshakes with [[issue_queue]], [[rob]] and the queues, and getting stall and flush right
+    in the same cycle. Then the commit log: a side table indexed by ROB entry, written at dispatch (PC, instruction
+    bits, register numbers) and at writeback (result, memory address and data), read out at retire as the RVFI-style
+    port that ISS comparison, riscv-formal and the trace buffer use.'
+  later: Wider dispatch if the widths grow; a pipeline-trace output (Konata) from the same table.
+  depends_on: Rename output; free-entry counts from [[issue_queue]], [[rob]], [[load_queue]] and [[store_queue]];
+    flush; the retire event from [[rob]]; results from execute and memory.
+- slug: issue_queue
   name: 'Issue queue: wakeup & select'
+  short: issue queue
   group: core-be
-  slug: be3_issue_queue
-  folder: rtl/core-backend/be3_issue_queue
+  folder: rtl/core-backend/issue_queue
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 5
   start: '2027-01-04'
@@ -188,15 +182,15 @@ bundles:
     what: one queue, ALU instructions only
   scope: Issue-queue entries, wakeup on tag broadcast, and select per functional unit, including issue of loads
     and stores to the AGU.
-  later: More queues or wider select as sizes grow (D2).
-  depends_on: Allocation from BE-2 (I17); issue port to the units (I13).
-  dv: dv-core-2
-  owner:
-- id: BE-4
+  later: More queues or wider select as sizes grow.
+  depends_on: Allocation from [[dispatch]]; issue port to the units.
+- slug: rob
   name: ROB, retire & flush
+  short: ROB
   group: core-be
-  slug: be4_rob
-  folder: rtl/core-backend/be4_rob
+  folder: rtl/core-backend/rob
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 5
   start: '2027-01-04'
@@ -205,20 +199,20 @@ bundles:
     due: '2027-01-25'
     what: allocate, complete and retire ALU instructions in order
   scope: 'Reorder buffer with in-order retire: completion and exception status from the units, mispredict flush
-    at the head, trap entry with EX-3, free-list return, the store-retire signal, the head-of-ROB signal MEM-3 uses
-    for MMIO, single-step and drain support for the debug hooks (I19), and the retire event the commit log (BE-2)
-    reads.'
-  later: 'Stage 2: flush on a memory-ordering violation for OPT-8, reusing the mispredict flush; the full debug
-    module (OPT-4).'
-  depends_on: Allocation from BE-2 (I17); completion from execute and memory; flush/redirect out (I4); trap reporting
-    (I14); retire event to the commit log (I8).
-  dv: dv-core-3
-  owner:
-- id: EX-1
+    at the head, trap entry with [[csr_trap]], free-list return, the store-retire signal, the head-of-ROB signal
+    [[agu_mmio]] uses for MMIO, single-step and drain support for the debug hooks, and the retire event the commit
+    log ([[dispatch]]) reads.'
+  later: 'Stage 2: flush on a memory-ordering violation for [[mdp]], reusing the mispredict flush; the full debug
+    module ([[debug_module]]).'
+  depends_on: Allocation from [[dispatch]]; completion from execute and memory; flush/redirect out; trap reporting;
+    retire event to the commit log.
+- slug: prf_bypass
   name: Physical register file & bypass
+  short: register file
   group: core-ex
-  slug: ex1_prf_bypass
-  folder: rtl/execute/ex1_prf_bypass
+  folder: rtl/execute/prf_bypass
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 4
   start: '2027-01-04'
@@ -226,16 +220,16 @@ bundles:
   stub:
     due: '2027-01-25'
     what: register file reads and writes, no bypass
-  scope: Physical register file with the ports D2 implies, plus the bypass network for every unit's writeback.
+  scope: Physical register file with the ports the widths require, plus the bypass network for every unit's writeback.
   later: More ports as the width grows.
-  depends_on: Issue (I13); writebacks from EX-2 and the load queue.
-  dv: dv-core-4
-  owner:
-- id: EX-2
+  depends_on: Issue port; writebacks from [[int_exec]] and the load queue.
+- slug: int_exec
   name: 'Integer execute: ALU, pipelined mul/div, mispredict detection'
+  short: integer execute
   group: core-ex
-  slug: ex2_int_exec
-  folder: rtl/execute/ex2_int_exec
+  folder: rtl/execute/int_exec
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 5
   start: '2027-01-04'
@@ -246,14 +240,15 @@ bundles:
   scope: ALU, a pipelined multiplier and a divider, branch resolution and mispredict detection, with the predictor
     update and the mispredict flag to retire.
   later: A faster divider if timing allows.
-  depends_on: Issue (I13); writeback to EX-1; predictor update (FE-2); mispredict to BE-4; ISA subset (D1).
-  dv: dv-core-4
-  owner:
-- id: EX-3
+  depends_on: Issue port; writeback to [[prf_bypass]]; predictor update ([[bpred]]); mispredict to [[rob]]; the
+    ISA subset decision.
+- slug: csr_trap
   name: CSRs, traps & interrupt tables
+  short: CSRs
   group: core-ex
-  slug: ex3_csr_trap
-  folder: rtl/execute/ex3_csr_trap
+  folder: rtl/execute/csr_trap
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 5
   start: '2027-01-04'
@@ -263,14 +258,14 @@ bundles:
     what: reads and writes for a handful of CSRs
   scope: CSR file, trap and interrupt tables, trap-cause reporting to retire, and interrupt inputs from the peripherals.
   later: Debug CSRs for a Stage 2 debug module.
-  depends_on: Trap reporting to retire (I14); interrupt lines (I9); interrupt sources (D6); counter CSRs from EX-4.
-  dv: dv-core-3
-  owner:
-- id: EX-4
+  depends_on: Trap reporting to retire; interrupt lines; interrupt sources; counter CSRs from [[perf_trace]].
+- slug: perf_trace
   name: Performance counters & trace buffer
+  short: performance counters
   group: core-ex
-  slug: ex4_perf_trace
-  folder: rtl/execute/ex4_perf_trace
+  folder: rtl/execute/perf_trace
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 5
   start: '2027-01-04'
@@ -278,22 +273,23 @@ bundles:
   stub:
     due: '2027-01-25'
     what: cycle and retired-instruction counters
-  scope: 'First the counters: cycle, retired-instruction and event counters (the events D12 picks, such as mispredicts,
+  scope: 'First the counters: cycle, retired-instruction and event counters (the agreed events, such as mispredicts,
     cache misses and stalls) wired from every group and readable as CSRs, so silicon results can be measured. Then
     the trace buffer: the last few hundred retired instructions from the commit log, held in a small buffer on the
-    bus so the JTAG bus master can read it after a hang, with a freeze trigger on a PC match, a trap or MEM-3''s
+    bus so the JTAG bus master can read it after a hang, with a freeze trigger on a PC match, a trap or [[agu_mmio]]''s
     stalled-ROB watchdog. Its depth is set by PD''s area budget.'
   later: More events as Stage 2 features land, such as the memory dependence predictor's accuracy; PC sampling every
     N events for profiling on silicon.
-  depends_on: Event signals from every group (I18); CSR access through EX-3; event list (D12); commit log from BE-2
-    (I8); a bus slave port (I1); the watchdog from MEM-3; JTAG reads through PLAT-3; area from PD.
-  dv: dv-core-3
-  owner:
-- id: MEM-1
+  depends_on: Event signals from every group; CSR access through [[csr_trap]]; the agreed event list; commit log
+    from [[dispatch]]; a bus slave port; the watchdog from [[agu_mmio]]; JTAG reads through [[jtag]]; area from
+    PD.
+- slug: load_queue
   name: Load queue
+  short: load queue
   group: mem
-  slug: mem1_load_queue
-  folder: rtl/memory/mem1_load_queue
+  folder: rtl/memory/load_queue
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 4
   start: '2027-01-04'
@@ -303,17 +299,17 @@ bundles:
     what: loads in program order to a behavioral memory
   scope: Load queue with no memory disambiguation (loads wait for older store addresses) and load writeback to the
     register file.
-  later: 'Stage 2: the ordering-violation check that the memory dependence predictor (OPT-8) trains on (a store
+  later: 'Stage 2: the ordering-violation check that the memory dependence predictor ([[mdp]]) trains on (a store
     resolving its address finds younger loads that already ran), and store-to-load forwarding.'
-  depends_on: Allocation from BE-2 (I17); addresses from the AGU (I6); the store queue; D$ read port (I15); writeback
-    to EX-1.
-  dv: dv-mem-1
-  owner:
-- id: MEM-2
+  depends_on: Allocation from [[dispatch]]; addresses from the AGU; the store queue; D$ read port; writeback to
+    [[prf_bypass]].
+- slug: store_queue
   name: Store queue
+  short: store queue
   group: mem
-  slug: mem2_store_queue
-  folder: rtl/memory/mem2_store_queue
+  folder: rtl/memory/store_queue
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 4
   start: '2027-01-04'
@@ -323,14 +319,14 @@ bundles:
     what: stores drain at retire to a behavioral memory
   scope: Store queue capturing addresses and data, draining to the D$ after retire.
   later: Forwarding to loads in Stage 2.
-  depends_on: Allocation from BE-2 (I17); addresses from the AGU (I6); retire signal (BE-4); D$ write port (I15).
-  dv: dv-mem-1
-  owner:
-- id: MEM-3
+  depends_on: Allocation from [[dispatch]]; addresses from the AGU; retire signal ([[rob]]); D$ write port.
+- slug: agu_mmio
   name: AGU, MMIO path & chicken bits
+  short: AGU
   group: mem
-  slug: mem3_agu_mmio
-  folder: rtl/memory/mem3_agu_mmio
+  folder: rtl/memory/agu_mmio
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 5
   start: '2027-01-04'
@@ -345,15 +341,15 @@ bundles:
     bit) and registers that read back key state, such as the retire count, the last retired PC and a watchdog that
     flags a stalled ROB.'
   later: More bits as optional bundles land.
-  depends_on: Issue (I13); memory map (I2); queues (I6); head-of-ROB signal from retire (BE-4); arbiter MMIO port
-    (I7); a disable input in every unit that has a switch (I20); the bit list (D13).
-  dv: dv-mem-1
-  owner:
-- id: MEM-4
+  depends_on: Issue port; memory map; queues; head-of-ROB signal from retire ([[rob]]); arbiter MMIO port; a disable
+    input in every unit that has a switch; the bit list.
+- slug: dcache
   name: L1 D-cache
+  short: D-cache
   group: mem
-  slug: mem4_dcache
-  folder: rtl/memory/mem4_dcache
+  folder: rtl/memory/dcache
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 5
   start: '2027-01-04'
@@ -361,17 +357,17 @@ bundles:
   stub:
     due: '2027-01-25'
     what: pass-through to a behavioral memory behind the real interface
-  scope: Data cache with the geometry from D4 and the write policy from D16, serving the load and store queues and
-    refilling through the arbiter; MMIO requests bypass it.
+  scope: Data cache with the agreed cache geometry and the agreed write policy, serving the load and store queues
+    and refilling through the arbiter; MMIO requests bypass it.
   later: Non-blocking misses if Stage 2 needs them.
-  depends_on: LSQ interface (I15); arbiter (I7); geometry (D4).
-  dv: dv-mem-1
-  owner:
-- id: MEM-5
+  depends_on: LSQ interface; arbiter; the cache geometry decision.
+- slug: mem_arbiter
   name: Memory arbiter, main memory & SRAM wrapper
+  short: memory arbiter
   group: mem
-  slug: mem5_mem_arbiter
-  folder: rtl/memory/mem5_mem_arbiter
+  folder: rtl/memory/mem_arbiter
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 4
   start: '2027-01-04'
@@ -382,14 +378,14 @@ bundles:
   scope: Arbiter between I$ refills, D$ refills and MMIO, routing MMIO to the Wishbone bus; the main-memory controller;
     the wrapper around Muse's SRAM macros.
   later: Nothing planned; external memory is out of Stage 1.
-  depends_on: Muse's SRAM answer (D5); refill and MMIO ports (I7); Wishbone (I1).
-  dv: dv-mem-2
-  owner:
-- id: PLAT-1
+  depends_on: Muse's SRAM answer; refill and MMIO ports; Wishbone.
+- slug: wishbone
   name: Wishbone bus
+  short: Wishbone bus
   group: plat
-  slug: plat1_wishbone
-  folder: rtl/platform/plat1_wishbone
+  folder: rtl/platform/wishbone
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 3
   start: '2027-01-04'
@@ -399,15 +395,15 @@ bundles:
     what: interface spec and behavioral model
   scope: Wishbone interconnect, address decode from the memory map, and an error response for unmapped addresses.
   later: Formal proofs of the arbiter; more masters if the accelerator joins.
-  depends_on: Memory map (I2). Everything on the bus depends on this bundle.
-  dv: dv-soc-1
+  depends_on: Memory map. Everything on the bus depends on this bundle.
   note: Its model is due Jan 11, two weeks before everyone else's stub. Make this owner the Platform lead.
-  owner:
-- id: PLAT-2
+- slug: clk_rst_boot
   name: Clock, reset & boot
+  short: clock, reset & boot
   group: plat
-  slug: plat2_clk_rst_boot
-  folder: rtl/platform/plat2_clk_rst_boot
+  folder: rtl/platform/clk_rst_boot
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 4
   start: '2027-01-04'
@@ -415,17 +411,17 @@ bundles:
   stub:
     due: '2027-01-25'
     what: reset synchronizers and reset sequencing
-  scope: Reset synchronizers and sequencing, clock input and any dividers (D9), core reset hold and release, and
-    the boot ROM and boot sequence (D8).
+  scope: Reset synchronizers and sequencing, clock input and any dividers, core reset hold and release, and the
+    boot ROM and boot sequence.
   later: Clock gating, if power matters.
-  depends_on: Clock source with PD (D9); boot source (D8); reset control from JTAG (I11).
-  dv: dv-soc-2
-  owner:
-- id: PLAT-3
+  depends_on: Clock source with PD; the boot source decision; reset control from JTAG.
+- slug: jtag
   name: JTAG debug
+  short: JTAG
   group: plat
-  slug: plat3_jtag
-  folder: rtl/platform/plat3_jtag
+  folder: rtl/platform/jtag
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 6
   start: '2027-01-04'
@@ -433,18 +429,18 @@ bundles:
   stub:
     due: '2027-01-25'
     what: TAP controller reading an ID register
-  scope: 'If D7 picks the minimal option: a JTAG TAP that drives the Wishbone bus as a master to load main memory,
-    poke registers and hold or release the core''s reset.'
+  scope: 'If the minimal JTAG option is chosen: a JTAG TAP that drives the Wishbone bus as a master to load main
+    memory, poke registers and hold or release the core''s reset.'
   later: A full debug module (halt, single-step) in Stage 2, with debug mode in retire.
-  depends_on: Wishbone master port (I1); path into main memory (D5); pins with PD.
-  dv: dv-soc-2
+  depends_on: Wishbone master port; path into main memory; pins with PD.
   note: 'Hardest Platform bundle: give it your strongest person.'
-  owner:
-- id: PER-1
+- slug: gpio_timer
   name: GPIO & timer
+  short: GPIO & timer
   group: periph
-  slug: per1_gpio_timer
-  folder: rtl/peripherals/per1_gpio_timer
+  folder: rtl/peripherals/gpio_timer
+  owner:
+  dv_owner:
   risk: Low
   estimate_weeks: 3
   start: '2027-01-04'
@@ -454,14 +450,14 @@ bundles:
     what: registers readable and writable over the bus model
   scope: 'Wishbone slaves with generated registers: GPIO direction and data, and a timer with compare and an interrupt.'
   later: Owner moves to PD around April.
-  depends_on: Peripheral interface standard; bus model (I1); interrupt line (I9).
-  dv: dv-soc-3
-  owner:
-- id: PER-2
+  depends_on: Peripheral interface standard; bus model; interrupt line.
+- slug: uart
   name: UART
+  short: UART
   group: periph
-  slug: per2_uart
-  folder: rtl/peripherals/per2_uart
+  folder: rtl/peripherals/uart
+  owner:
+  dv_owner:
   risk: Low
   estimate_weeks: 3
   start: '2027-01-04'
@@ -471,14 +467,14 @@ bundles:
     what: registers readable and writable over the bus model
   scope: UART transmit and receive with FIFOs as a Wishbone slave, with an interrupt line.
   later: Owner moves to PD around April.
-  depends_on: Peripheral interface standard; bus model (I1); interrupt line (I9).
-  dv: dv-soc-3
-  owner:
-- id: CHIP-1
+  depends_on: Peripheral interface standard; bus model; interrupt line.
+- slug: fpga
   name: FPGA prototype
+  short: FPGA prototype
   group: chip
-  slug: chip1_fpga
   folder: fpga
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 6
   start: '2027-01-04'
@@ -489,15 +485,15 @@ bundles:
   scope: FPGA build of the Stage 1 SoC with the SRAM macro swapped for FPGA memory, booting the same test programs
     as simulation.
   later: Runs the Stage 2 candidates before the Apr 23 gate.
-  depends_on: Board choice (D11); Stage 1 RTL from every group; test programs from dv-soc-4.
-  dv: dv-soc-4
+  depends_on: Board choice; Stage 1 RTL from every group; test programs from dv-soc-4.
   note: 'Separate track: its window spans finals and spring break, so its slack looks larger than it is.'
-  owner:
-- id: TOP
+- slug: chip_top
   name: Chip top & integration
+  short: chip top
   group: chip
-  slug: top_chip_top
-  folder: rtl/chip-top/top_chip_top
+  folder: rtl/chip-top/chip_top
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 0
   start: '2027-02-01'
@@ -506,70 +502,71 @@ bundles:
     ports with PD, integration of every group, and the M5 test.'
   later: Integration of any Stage 2 features that pass the gate.
   depends_on: Every group's Stage 1 RTL; pad plan from PD.
-  dv: dv-soc-4
-  owner:
-- id: OPT-1
+- slug: sparse_matmul
   name: 'Accelerator: 2:4 sparse matmul engine'
+  short: accelerator
   group: opt
-  slug: opt1_sparse_matmul
-  folder: rtl/optional/opt1_sparse_matmul
+  folder: rtl/optional/sparse_matmul
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 8
   start: '2027-03-08'
   due: '2027-04-16'
   scope: The org's 2:4 structured-sparse matrix-multiply engine as an isolated block with its own reset, coupled
-    the way D10 decides (custom instructions or a decoupled stream front end), never in the boot path.
+    the way the research-hook decision says (custom instructions or a decoupled stream front end), never in the
+    boot path.
   later: If it misses the gate, it moves to a cheap open shuttle as its own chip.
-  depends_on: D10 by Feb 12; interface I12; area budget from PD.
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-2
+  depends_on: the research-hook decision by Feb 12; its interface to the core; area budget from PD.
+- slug: icache_prefetch
   name: I-cache next-line prefetcher
+  short: I-cache prefetcher
   group: opt
-  slug: opt2_icache_prefetch
-  folder: rtl/optional/opt2_icache_prefetch
+  folder: rtl/optional/icache_prefetch
+  owner:
+  dv_owner:
   risk: Low
   estimate_weeks: 3
   start: '2027-03-08'
   due: '2027-04-16'
   scope: Prefetches the next cache line on an I-cache miss or a sequential fetch, through the arbiter's refill port.
   later: Smarter prefetch only if counters show it pays.
-  depends_on: FE-1's refill path; arbiter (I7); counters from EX-4 to measure it.
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-3
+  depends_on: '[[pc_icache]]''s refill path; arbiter; counters from [[perf_trace]] to measure it.'
+- slug: dcache_stride_prefetch
   name: D-cache stride prefetcher
+  short: D-cache prefetcher
   group: opt
-  slug: opt3_dcache_stride_prefetch
-  folder: rtl/optional/opt3_dcache_stride_prefetch
+  folder: rtl/optional/dcache_stride_prefetch
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 4
   start: '2027-03-08'
   due: '2027-04-16'
   scope: Detects strided load streams by PC and prefetches ahead into the D-cache.
   later: Pairs naturally with the memory dependence predictor for a measured memory-system result.
-  depends_on: MEM-4's refill path; arbiter (I7); load PCs from MEM-1; counters from EX-4.
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-4
+  depends_on: '[[dcache]]''s refill path; arbiter; load PCs from [[load_queue]]; counters from [[perf_trace]].'
+- slug: debug_module
   name: Full debug module
+  short: debug module
   group: opt
-  slug: opt4_debug_module
-  folder: rtl/optional/opt4_debug_module
+  folder: rtl/optional/debug_module
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 6
   start: '2027-03-08'
   due: '2027-04-16'
-  scope: Halt, resume, single-step and register access through the JTAG TAP, on top of PLAT-3's Stage 1 bus master.
+  scope: Halt, resume, single-step and register access through the JTAG TAP, on top of [[jtag]]'s Stage 1 bus master.
   later: Hardware breakpoints.
-  depends_on: PLAT-3's TAP; the core debug hooks (FE-3, I19); debug CSRs (EX-3).
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-5
+  depends_on: '[[jtag]]''s TAP; the core debug hooks ([[decode]]); debug CSRs ([[csr_trap]]).'
+- slug: cfi
   name: 'Control-flow integrity: shadow stack & landing pads'
+  short: CFI
   group: opt
-  slug: opt5_cfi
-  folder: rtl/optional/opt5_cfi
+  folder: rtl/optional/cfi
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 6
   start: '2027-03-08'
@@ -577,28 +574,28 @@ bundles:
   scope: Hardware shadow stack and landing-pad checks in the style of the Zicfiss and Zicfilp extensions, raising
     a trap on a violation.
   later: 'A research-hook candidate: attacks blocked with it on and off are measurable on silicon.'
-  depends_on: Decode (FE-3), retire (BE-4), CSRs and traps (EX-3).
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-6
+  depends_on: Decode ([[decode]]), retire ([[rob]]), CSRs and traps ([[csr_trap]]).
+- slug: spi
   name: SPI controller
+  short: SPI
   group: opt
-  slug: opt6_spi
-  folder: rtl/optional/opt6_spi
+  folder: rtl/optional/spi
+  owner:
+  dv_owner:
   risk: Low
   estimate_weeks: 3
   start: '2027-03-08'
   due: '2027-04-16'
   scope: A Wishbone SPI master for flash or sensors, following the peripheral interface standard.
   later: Boot from SPI flash if the boot ROM learns to.
-  depends_on: Bus (I1); pins only with PD sign-off.
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-7
+  depends_on: Bus; pins only with PD sign-off.
+- slug: ibuffer
   name: Instruction buffer (fetch queue)
+  short: instruction buffer
   group: opt
-  slug: opt7_ibuffer
-  folder: rtl/optional/opt7_ibuffer
+  folder: rtl/optional/ibuffer
+  owner:
+  dv_owner:
   risk: Low
   estimate_weeks: 3
   start: '2027-03-08'
@@ -606,29 +603,30 @@ bundles:
   scope: A small queue between fetch and decode that keeps fetch running while rename stalls and keeps decode fed
     through an I-cache miss. Stage 1 uses a plain stall-able register in its place.
   later: Wider fetch if counters show the frontend starving the core.
-  depends_on: The FE-1 to FE-3 boundary; counters from EX-4 to measure it.
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-8
+  depends_on: The [[pc_icache]] to [[decode]] boundary; counters from [[perf_trace]] to measure it.
+- slug: mdp
   name: Memory dependence predictor
+  short: memory dependence predictor
   group: opt
-  slug: opt8_mdp
-  folder: rtl/optional/opt8_mdp
+  folder: rtl/optional/mdp
+  owner:
+  dv_owner:
   risk: High
   estimate_weeks: 5
   start: '2027-03-08'
   due: '2027-04-16'
   scope: A basic predictor that decides which loads may issue ahead of older unresolved stores, trained on ordering
-    violations that MEM-1 detects, with retire flushing on a violation. The design is the owner's to work out.
+    violations that [[load_queue]] detects, with retire flushing on a violation. The design is the owner's to work
+    out.
   later: 'A research-hook candidate: performance with it on and off is measurable on silicon.'
-  depends_on: MEM-1's violation check (I16); BE-4's flush; addresses from MEM-3; counters from EX-4.
-  dv: owner, reviewed at the gate
-  owner:
-- id: OPT-9
+  depends_on: '[[load_queue]]''s violation check; [[rob]]''s flush; addresses from [[agu_mmio]]; counters from [[perf_trace]].'
+- slug: dma
   name: DMA engine
+  short: DMA
   group: opt
-  slug: opt9_dma
-  folder: rtl/optional/opt9_dma
+  folder: rtl/optional/dma
+  owner:
+  dv_owner:
   risk: Med
   estimate_weeks: 5
   start: '2027-03-08'
@@ -636,209 +634,94 @@ bundles:
   scope: 'A second bus master that moves data between memory and peripherals such as the UART without the core:
     a few channels programmed through registers, with an interrupt when a transfer finishes. Nothing keeps the D-cache
     coherent with it, so the owner works out how software sees DMA''d data: flush and invalidate, or uncached buffers.'
-  later: Scatter-gather descriptors; feeding the accelerator (OPT-1).
-  depends_on: A master port on Wishbone with arbitration from PLAT-1 (I1); main memory through the arbiter (I7);
-    an interrupt line (I9); a D-cache flush or an uncached region (MEM-4, I2).
-  dv: owner, reviewed at the gate
-  owner:
-interfaces:
-- id: I1
-  name: Wishbone bus signals and behavioral model
-  producer: PLAT-1
-  consumers: MEM-5, PLAT-2, PLAT-3, PER-1, PER-2, TOP
-  freeze: '2026-12-27'
-- id: I2
-  name: Memory map, including cacheable and MMIO ranges
-  producer: Chip lead
-  consumers: PLAT-1, MEM-3, MEM-5, boot code, DV
-  freeze: '2026-12-27'
-- id: I3
-  name: Decoded instruction packet
-  producer: FE-3
-  consumers: BE-1
-  freeze: '2027-01-11'
-- id: I4
-  name: Flush and redirect from retire
-  producer: BE-4
-  consumers: FE-1, FE-2, BE-1, BE-2, BE-3, MEM-1, MEM-2
-  freeze: '2027-01-11'
-- id: I6
-  name: AGU to the load and store queues
-  producer: MEM-3
-  consumers: MEM-1, MEM-2
-  freeze: '2027-01-11'
-- id: I7
-  name: Refill and MMIO ports into the arbiter
-  producer: MEM-5
-  consumers: FE-1, MEM-3, MEM-4
-  freeze: '2027-01-11'
-- id: I8
-  name: Commit log (RVFI-style)
-  producer: BE-2
-  consumers: dv-core, formal, EX-4
-  freeze: '2027-01-11'
-- id: I9
-  name: Interrupt lines
-  producer: PER-1, PER-2
-  consumers: EX-3
-  freeze: '2027-01-25'
-- id: I10
-  name: Clock and reset distribution
-  producer: PLAT-2
-  consumers: every bundle, PD
-  freeze: '2027-01-11'
-- id: I11
-  name: JTAG bus master and reset control
-  producer: PLAT-3
-  consumers: PLAT-1, PLAT-2, TOP
-  freeze: '2027-01-11'
-- id: I12
-  name: Accelerator coupling
-  producer: Chip lead
-  consumers: OPT-1, FE-3, core-be
-  freeze: '2027-02-12'
-- id: I13
-  name: Issue to the units and tag broadcast
-  producer: BE-3
-  consumers: EX-1, EX-2, MEM-3
-  freeze: '2027-01-11'
-- id: I14
-  name: Trap and exception reporting to retire
-  producer: EX-3
-  consumers: BE-4
-  freeze: '2027-01-11'
-- id: I15
-  name: Load and store queues to the D$
-  producer: MEM-4
-  consumers: MEM-1, MEM-2
-  freeze: '2027-01-11'
-- id: I16
-  name: Load-issue permission and ordering-violation reports (Stage 2)
-  producer: OPT-8
-  consumers: MEM-1, BE-4
-  freeze: '2027-02-12'
-- id: I17
-  name: Dispatch allocation and free-entry counts
-  producer: BE-2
-  consumers: BE-1, BE-3, BE-4, MEM-1, MEM-2
-  freeze: '2027-01-11'
-- id: I18
-  name: Performance event signals
-  producer: EX-4
-  consumers: every core and memory bundle
-  freeze: '2027-01-25'
-- id: I19
-  name: 'Debug hooks: halt, resume, single-step and status'
-  producer: FE-3
-  consumers: FE-1, BE-4, PLAT-3, OPT-4
-  freeze: '2027-01-25'
-- id: I20
-  name: Chicken bits and observation registers
-  producer: MEM-3
-  consumers: every unit with a switch, PLAT-1, optional bundles
-  freeze: '2027-01-25'
+  later: Scatter-gather descriptors; feeding the accelerator ([[sparse_matmul]]).
+  depends_on: A master port on Wishbone with arbitration from [[wishbone]]; main memory through the arbiter; an
+    interrupt line; a D-cache flush or an uncached region ([[dcache]]).
 decisions:
-- id: D1
-  question: 'ISA subset for Stage 1: which multiply/divide and CSR instructions'
+- question: 'ISA subset for Stage 1: which multiply/divide and CSR instructions'
   needed_by: '2026-12-27'
-  blocks: FE-3, EX-2, EX-3, dv-core
+  blocks: decode, integer execute, CSRs, core DV
   status: open
   answer:
-- id: D2
-  question: 'Widths: fetch, dispatch, issue and retire'
+- question: 'Widths: fetch, dispatch, issue and retire'
   needed_by: '2026-12-27'
-  blocks: core-be, core-ex, MEM-1, MEM-2
+  blocks: core-be, core-ex, load queue, store queue
   status: open
   answer:
-- id: D3
-  question: BTB and BHT sizes and indexing, within the area budget
+- question: BTB and BHT sizes and indexing, within the area budget
   needed_by: '2027-01-11'
-  blocks: FE-2
+  blocks: branch predictor
   status: open
   answer:
-- id: D4
-  question: Cache geometry, within the area budget
+- question: Cache geometry, within the area budget
   needed_by: '2027-01-11'
-  blocks: FE-1, MEM-4
+  blocks: fetch, D-cache
   status: open
   answer:
-- id: D5
-  question: SRAM size and macro, and how JTAG reaches main memory; needs Muse's answer
+- question: SRAM size and macro, and how JTAG reaches main memory; needs Muse's answer
   needed_by: '2027-01-15'
-  blocks: MEM-5, PLAT-3, PD
+  blocks: memory arbiter, JTAG, PD
   status: open
   answer:
-- id: D6
-  question: Which interrupt sources Stage 1 supports, and their priorities
+- question: Which interrupt sources Stage 1 supports, and their priorities
   needed_by: '2026-12-27'
-  blocks: EX-3, PER-1, PER-2
+  blocks: CSRs, GPIO & timer, UART
   status: open
   answer:
-- id: D7
-  question: 'JTAG Stage 1 scope: bus master only, or the full debug module'
+- question: 'JTAG Stage 1 scope: bus master only, or the full debug module'
   needed_by: '2026-12-27'
-  blocks: PLAT-3, BE-4
+  blocks: JTAG, ROB
   status: open
   answer:
-- id: D8
-  question: 'Boot source: memory loaded over JTAG, or a boot ROM loader'
+- question: 'Boot source: memory loaded over JTAG, or a boot ROM loader'
   needed_by: '2026-12-27'
-  blocks: PLAT-2
+  blocks: clock, reset & boot
   status: open
   answer:
-- id: D9
-  question: 'Clock source: external clock pad or PLL IP from Muse'
+- question: 'Clock source: external clock pad or PLL IP from Muse'
   needed_by: '2027-01-15'
-  blocks: PLAT-2, PD
+  blocks: clock, reset & boot, PD
   status: open
   answer:
-- id: D10
-  question: 'Research hook: on boba or a separate shuttle, and how it couples'
+- question: 'Research hook: on boba or a separate shuttle, and how it couples'
   needed_by: '2027-02-12'
-  blocks: OPT-1, OPT-5, OPT-8, I12
+  blocks: accelerator, CFI, memory dependence predictor, I12
   status: open
   answer:
-- id: D11
-  question: FPGA board, and what stands in for the SRAM macro on it
+- question: FPGA board, and what stands in for the SRAM macro on it
   needed_by: '2027-01-15'
-  blocks: CHIP-1
+  blocks: FPGA prototype
   status: open
   answer:
-- id: D12
-  question: Which performance events to count
+- question: Which performance events to count
   needed_by: '2027-01-11'
-  blocks: EX-4, every core and memory bundle
+  blocks: performance counters, every core and memory bundle
   status: open
   answer:
-- id: D13
-  question: Which chicken bits and which observation registers Stage 1 has
+- question: Which chicken bits and which observation registers Stage 1 has
   needed_by: '2027-01-11'
-  blocks: MEM-3, every unit with a switch
+  blocks: AGU, every unit with a switch
   status: open
   answer:
-- id: D14
-  question: 'Target clock: the synthesis target and the slowest-corner frequency the chip must still meet'
+- question: 'Target clock: the synthesis target and the slowest-corner frequency the chip must still meet'
   needed_by: '2027-01-11'
   blocks: every bundle, PD
   status: open
   answer:
-- id: D15
-  question: Area budget per group, structure sizes (ROB, issue queue, register file, load and store queues), and
+- question: Area budget per group, structure sizes (ROB, issue queue, register file, load and store queues), and
     whether to buy area beyond 5 mm²
   needed_by: '2027-01-11'
-  blocks: core-be, core-ex, MEM-1, MEM-2, PD
+  blocks: core-be, core-ex, load queue, store queue, PD
   status: open
   answer:
-- id: D16
-  question: D$ write policy, and how JTAG and DMA see data the D$ holds
+- question: D$ write policy, and how JTAG and DMA see data the D$ holds
   needed_by: '2027-02-01'
-  blocks: MEM-4, PLAT-3, OPT-9
+  blocks: D-cache, JTAG, DMA
   status: open
   answer:
-- id: D17
-  question: Scan chains, or no scan with a JTAG path to the trace buffer and observation registers that works when
+- question: Scan chains, or no scan with a JTAG path to the trace buffer and observation registers that works when
     the bus is hung
   needed_by: '2027-02-26'
-  blocks: PLAT-3, EX-4, PD
+  blocks: JTAG, performance counters, PD
   status: open
   answer:

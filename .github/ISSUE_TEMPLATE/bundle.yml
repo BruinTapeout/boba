@@ -4,7 +4,7 @@ labels: [bundle]
 body:
   - type: input
     id: bundle
-    attributes: {label: Bundle, placeholder: "FE-1 PC unit & L1 I-cache"}
+    attributes: {label: Bundle, placeholder: "PC unit & L1 I-cache"}
     validations: {required: true}
   - type: input
     id: owner

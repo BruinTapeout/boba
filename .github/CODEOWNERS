@@ -20,35 +20,35 @@
 
 # Per-bundle owners. Uncomment and fill in GitHub usernames as owners are assigned:
 # the bundle owner and the group lead. The DV approval comes from the ruleset.
-# /rtl/core-frontend/fe1_pc_icache/                 @owner @group-lead      # FE-1
-# /rtl/core-frontend/fe2_bpred/                     @owner @group-lead      # FE-2
-# /rtl/core-frontend/fe3_decode/                    @owner @group-lead      # FE-3
-# /rtl/core-backend/be1_rename/                     @owner @group-lead      # BE-1
-# /rtl/core-backend/be2_dispatch/                   @owner @group-lead      # BE-2
-# /rtl/core-backend/be3_issue_queue/                @owner @group-lead      # BE-3
-# /rtl/core-backend/be4_rob/                        @owner @group-lead      # BE-4
-# /rtl/execute/ex1_prf_bypass/                      @owner @group-lead      # EX-1
-# /rtl/execute/ex2_int_exec/                        @owner @group-lead      # EX-2
-# /rtl/execute/ex3_csr_trap/                        @owner @group-lead      # EX-3
-# /rtl/execute/ex4_perf_trace/                      @owner @group-lead      # EX-4
-# /rtl/memory/mem1_load_queue/                      @owner @group-lead      # MEM-1
-# /rtl/memory/mem2_store_queue/                     @owner @group-lead      # MEM-2
-# /rtl/memory/mem3_agu_mmio/                        @owner @group-lead      # MEM-3
-# /rtl/memory/mem4_dcache/                          @owner @group-lead      # MEM-4
-# /rtl/memory/mem5_mem_arbiter/                     @owner @group-lead      # MEM-5
-# /rtl/platform/plat1_wishbone/                     @owner @group-lead      # PLAT-1
-# /rtl/platform/plat2_clk_rst_boot/                 @owner @group-lead      # PLAT-2
-# /rtl/platform/plat3_jtag/                         @owner @group-lead      # PLAT-3
-# /rtl/peripherals/per1_gpio_timer/                 @owner @group-lead      # PER-1
-# /rtl/peripherals/per2_uart/                       @owner @group-lead      # PER-2
-# /fpga/                                            @owner @group-lead      # CHIP-1
-# /rtl/chip-top/top_chip_top/                       @owner @group-lead      # TOP
-# /rtl/optional/opt1_sparse_matmul/                 @owner @group-lead      # OPT-1
-# /rtl/optional/opt2_icache_prefetch/               @owner @group-lead      # OPT-2
-# /rtl/optional/opt3_dcache_stride_prefetch/        @owner @group-lead      # OPT-3
-# /rtl/optional/opt4_debug_module/                  @owner @group-lead      # OPT-4
-# /rtl/optional/opt5_cfi/                           @owner @group-lead      # OPT-5
-# /rtl/optional/opt6_spi/                           @owner @group-lead      # OPT-6
-# /rtl/optional/opt7_ibuffer/                       @owner @group-lead      # OPT-7
-# /rtl/optional/opt8_mdp/                           @owner @group-lead      # OPT-8
-# /rtl/optional/opt9_dma/                           @owner @group-lead      # OPT-9
+# /rtl/core-frontend/pc_icache/                     @owner @group-lead      # PC unit & L1 I-cache
+# /rtl/core-frontend/bpred/                         @owner @group-lead      # Branch predictor: BTB & BHT
+# /rtl/core-frontend/decode/                        @owner @group-lead      # Decode & core debug hooks
+# /rtl/core-backend/rename/                         @owner @group-lead      # Rename: RAT, free list & recovery
+# /rtl/core-backend/dispatch/                       @owner @group-lead      # Dispatch & commit log
+# /rtl/core-backend/issue_queue/                    @owner @group-lead      # Issue queue: wakeup & select
+# /rtl/core-backend/rob/                            @owner @group-lead      # ROB, retire & flush
+# /rtl/execute/prf_bypass/                          @owner @group-lead      # Physical register file & bypass
+# /rtl/execute/int_exec/                            @owner @group-lead      # Integer execute: ALU, pipelined mul/div, mispredict detection
+# /rtl/execute/csr_trap/                            @owner @group-lead      # CSRs, traps & interrupt tables
+# /rtl/execute/perf_trace/                          @owner @group-lead      # Performance counters & trace buffer
+# /rtl/memory/load_queue/                           @owner @group-lead      # Load queue
+# /rtl/memory/store_queue/                          @owner @group-lead      # Store queue
+# /rtl/memory/agu_mmio/                             @owner @group-lead      # AGU, MMIO path & chicken bits
+# /rtl/memory/dcache/                               @owner @group-lead      # L1 D-cache
+# /rtl/memory/mem_arbiter/                          @owner @group-lead      # Memory arbiter, main memory & SRAM wrapper
+# /rtl/platform/wishbone/                           @owner @group-lead      # Wishbone bus
+# /rtl/platform/clk_rst_boot/                       @owner @group-lead      # Clock, reset & boot
+# /rtl/platform/jtag/                               @owner @group-lead      # JTAG debug
+# /rtl/peripherals/gpio_timer/                      @owner @group-lead      # GPIO & timer
+# /rtl/peripherals/uart/                            @owner @group-lead      # UART
+# /fpga/                                            @owner @group-lead      # FPGA prototype
+# /rtl/chip-top/chip_top/                           @owner @group-lead      # Chip top & integration
+# /rtl/optional/sparse_matmul/                      @owner @group-lead      # Accelerator: 2:4 sparse matmul engine
+# /rtl/optional/icache_prefetch/                    @owner @group-lead      # I-cache next-line prefetcher
+# /rtl/optional/dcache_stride_prefetch/             @owner @group-lead      # D-cache stride prefetcher
+# /rtl/optional/debug_module/                       @owner @group-lead      # Full debug module
+# /rtl/optional/cfi/                                @owner @group-lead      # Control-flow integrity: shadow stack & landing pads
+# /rtl/optional/spi/                                @owner @group-lead      # SPI controller
+# /rtl/optional/ibuffer/                            @owner @group-lead      # Instruction buffer (fetch queue)
+# /rtl/optional/mdp/                                @owner @group-lead      # Memory dependence predictor
+# /rtl/optional/dma/                                @owner @group-lead      # DMA engine

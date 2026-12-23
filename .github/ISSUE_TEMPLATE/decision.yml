@@ -2,10 +2,6 @@ name: Decision
 description: An architecture question the chip lead needs to answer
 labels: [decision]
 body:
-  - type: input
-    id: did
-    attributes: {label: Decision ID, description: "Next free ID among the decision issues", placeholder: D18}
-    validations: {required: true}
   - type: textarea
     id: question
     attributes: {label: Question}

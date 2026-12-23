@@ -68,7 +68,7 @@ def milestones():
         out = gh("api", f"repos/{FULL}/milestones?state=all&per_page=100", capture=True)
         have = {m["title"] for m in json.loads(out or "[]")}
     for m in DATA["milestones"]:
-        title = f"{m['id']} {m['name']}"
+        title = m["name"]
         if title in have:
             continue
         gh("api", f"repos/{FULL}/milestones", "-f", f"title={title}",
@@ -78,9 +78,9 @@ def milestones():
 def bundle_body(b):
     g = GMAP[b["group"]]
     spec = f"{DOCS}/spec/{g['folder']}/{b['slug']}/"
-    lines = [f"**{b['id']} {b['name']}**: spec page {spec}", "",
+    lines = [f"**{b['name']}**: spec page {spec}", "",
              f"- Owner: {b.get('owner') or 'unassigned'}",
-             f"- DV owner: {b.get('dv') or ''}",
+             f"- DV owner: {b.get('dv_owner') or 'unassigned'}",
              f"- RTL folder: `{b['folder']}/`", ""]
     if b["group"] == "opt":
         lines += [f"Optional bundle: earliest start {fmt(b['start'])}, feature complete {fmt(b['due'])}, "
@@ -97,7 +97,7 @@ def bundle_body(b):
 
 def decision_body(x):
     return "\n".join([
-        f"**{x['id']}**: {x['question']}", "",
+        f"**Decide:** {x['question']}", "",
         f"- Needed by: {fmt(x['needed_by'])}",
         f"- Blocks: {x['blocks']}", "",
         "Options, a recommendation and the final answer go in this thread. Close the issue once it's decided."])
@@ -108,7 +108,7 @@ def issues():
     have = existing_issue_titles()
     made = []
     for b in DATA["bundles"]:
-        title = f"{b['id']} {b['name']}"
+        title = b["name"]
         if title in have:
             continue
         g = GMAP[b["group"]]
@@ -116,7 +116,7 @@ def issues():
            "--label", "bundle", "--label", f"group:{g['folder']}")
         made.append(title)
     for x in DATA["decisions"]:
-        title = f"{x['id']} {x['question']}"
+        title = f"Decide: {x['question']}"
         if title in have:
             continue
         gh("issue", "create", "-R", FULL, "--title", title, "--body", decision_body(x), "--label", "decision")

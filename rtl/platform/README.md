@@ -3,8 +3,8 @@
 
 | Folder | Bundle | Spec |
 |---|---|---|
-| `plat1_wishbone/` | PLAT-1 Wishbone bus | [plat1_wishbone.md](../../docs/spec/platform/plat1_wishbone.md) |
-| `plat2_clk_rst_boot/` | PLAT-2 Clock, reset & boot | [plat2_clk_rst_boot.md](../../docs/spec/platform/plat2_clk_rst_boot.md) |
-| `plat3_jtag/` | PLAT-3 JTAG debug | [plat3_jtag.md](../../docs/spec/platform/plat3_jtag.md) |
+| `wishbone/` | Wishbone bus | [wishbone.md](../../docs/spec/platform/wishbone.md) |
+| `clk_rst_boot/` | Clock, reset & boot | [clk_rst_boot.md](../../docs/spec/platform/clk_rst_boot.md) |
+| `jtag/` | JTAG debug | [jtag.md](../../docs/spec/platform/jtag.md) |
 
-Each bundle folder is created by its owner's first PR (`make new-bundle`, coming with IN-3).
+Each bundle folder is created by its owner's first pull request.

@@ -4,7 +4,7 @@ labels: [spec-change]
 body:
   - type: input
     id: iface
-    attributes: {label: Interface or bundle, placeholder: I7}
+    attributes: {label: Interface or bundle, placeholder: "D-cache refill port"}
     validations: {required: true}
   - type: textarea
     id: change
