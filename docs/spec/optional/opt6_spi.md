@@ -23,12 +23,6 @@ Boot from SPI flash if the boot ROM learns to.
 
 Bus (I1); pins only with PD sign-off.
 
-## Interfaces
-
-Produces: none
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

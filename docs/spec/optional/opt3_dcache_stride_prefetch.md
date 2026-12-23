@@ -23,12 +23,6 @@ Pairs naturally with the memory dependence predictor for a measured memory-syste
 
 [MEM-4](../../spec/memory/mem4_dcache.md)'s refill path; arbiter (I7); load PCs from [MEM-1](../../spec/memory/mem1_load_queue.md); counters from [EX-4](../../spec/execute/ex4_perf_trace.md).
 
-## Interfaces
-
-Produces: none
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

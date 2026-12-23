@@ -23,12 +23,6 @@ Non-blocking misses if Stage 2 needs them.
 
 LSQ interface (I15); arbiter (I7); geometry (D4).
 
-## Interfaces
-
-Produces: [I15](../../interfaces/i15.md) Load and store queues to the D$
-
-Consumes: [I7](../../interfaces/i07.md) Refill and MMIO ports into the arbiter
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

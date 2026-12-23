@@ -23,12 +23,6 @@ More ports as the width grows.
 
 Issue (I13); writebacks from [EX-2](../../spec/execute/ex2_int_exec.md) and the load queue.
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I13](../../interfaces/i13.md) Issue to the units and tag broadcast
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

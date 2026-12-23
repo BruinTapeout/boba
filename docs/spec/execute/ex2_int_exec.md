@@ -23,12 +23,6 @@ A faster divider if timing allows.
 
 Issue (I13); writeback to [EX-1](../../spec/execute/ex1_prf_bypass.md); predictor update ([FE-2](../../spec/core-frontend/fe2_bpred.md)); mispredict to [BE-4](../../spec/core-backend/be4_rob.md); ISA subset (D1).
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I13](../../interfaces/i13.md) Issue to the units and tag broadcast
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

@@ -23,12 +23,6 @@ More bits as optional bundles land.
 
 Issue (I13); memory map (I2); queues (I6); head-of-ROB signal from retire ([BE-4](../../spec/core-backend/be4_rob.md)); arbiter MMIO port (I7); a disable input in every unit that has a switch (I20); the bit list (D13).
 
-## Interfaces
-
-Produces: [I6](../../interfaces/i06.md) AGU to the load and store queues; [I20](../../interfaces/i20.md) Chicken bits and observation registers
-
-Consumes: [I2](../../interfaces/i02.md) Memory map, including cacheable and MMIO ranges; [I7](../../interfaces/i07.md) Refill and MMIO ports into the arbiter; [I13](../../interfaces/i13.md) Issue to the units and tag broadcast
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

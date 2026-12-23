@@ -100,8 +100,7 @@ def decision_body(x):
         f"**{x['id']}**: {x['question']}", "",
         f"- Needed by: {fmt(x['needed_by'])}",
         f"- Blocks: {x['blocks']}", "",
-        f"Options, a recommendation and the final answer go in this thread. When decided, record it in "
-        f"docs/decisions.md ({DOCS}/decisions/) and close this issue."])
+        "Options, a recommendation and the final answer go in this thread. Close the issue once it's decided."])
 
 
 def issues():

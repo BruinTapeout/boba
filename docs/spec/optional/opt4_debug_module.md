@@ -23,12 +23,6 @@ Hardware breakpoints.
 
 [PLAT-3](../../spec/platform/plat3_jtag.md)'s TAP; the core debug hooks ([FE-3](../../spec/core-frontend/fe3_decode.md), I19); debug CSRs ([EX-3](../../spec/execute/ex3_csr_trap.md)).
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I19](../../interfaces/i19.md) Debug hooks: halt, resume, single-step and status
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

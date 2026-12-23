@@ -23,12 +23,6 @@ Custom instructions if the accelerator couples to the core (D10); the full debug
 
 Fetch from [FE-1](../../spec/core-frontend/fe1_pc_icache.md); packet to rename (I3); single-step support in retire ([BE-4](../../spec/core-backend/be4_rob.md)); halt and resume from JTAG ([PLAT-3](../../spec/platform/plat3_jtag.md)) through I19; ISA subset (D1).
 
-## Interfaces
-
-Produces: [I3](../../interfaces/i03.md) Decoded instruction packet; [I19](../../interfaces/i19.md) Debug hooks: halt, resume, single-step and status
-
-Consumes: [I12](../../interfaces/i12.md) Accelerator coupling
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

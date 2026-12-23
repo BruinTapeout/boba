@@ -10,7 +10,6 @@
 ## Scope
 ## Later stages
 ## Depends on
-## Interfaces
 ## Microarchitecture
 ## Ports
 ## Parameters

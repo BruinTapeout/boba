@@ -23,12 +23,6 @@ Wider dispatch as D2 grows; a pipeline-trace output (Konata) from the same table
 
 Rename output; free-entry counts from [BE-3](../../spec/core-backend/be3_issue_queue.md), [BE-4](../../spec/core-backend/be4_rob.md), [MEM-1](../../spec/memory/mem1_load_queue.md) and [MEM-2](../../spec/memory/mem2_store_queue.md) (I17); flush (I4); the retire event from [BE-4](../../spec/core-backend/be4_rob.md); results from execute and memory.
 
-## Interfaces
-
-Produces: [I8](../../interfaces/i08.md) Commit log (RVFI-style); [I17](../../interfaces/i17.md) Dispatch allocation and free-entry counts
-
-Consumes: [I4](../../interfaces/i04.md) Flush and redirect from retire
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

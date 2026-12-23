@@ -23,12 +23,6 @@ Wider fetch if counters show the frontend starving the core.
 
 The [FE-1](../../spec/core-frontend/fe1_pc_icache.md) to [FE-3](../../spec/core-frontend/fe3_decode.md) boundary; counters from [EX-4](../../spec/execute/ex4_perf_trace.md) to measure it.
 
-## Interfaces
-
-Produces: none
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

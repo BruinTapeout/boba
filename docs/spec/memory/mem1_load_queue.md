@@ -23,12 +23,6 @@ Stage 2: the ordering-violation check that the memory dependence predictor ([OPT
 
 Allocation from [BE-2](../../spec/core-backend/be2_dispatch.md) (I17); addresses from the AGU (I6); the store queue; D$ read port (I15); writeback to [EX-1](../../spec/execute/ex1_prf_bypass.md).
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I4](../../interfaces/i04.md) Flush and redirect from retire; [I6](../../interfaces/i06.md) AGU to the load and store queues; [I15](../../interfaces/i15.md) Load and store queues to the D$; [I16](../../interfaces/i16.md) Load-issue permission and ordering-violation reports (Stage 2); [I17](../../interfaces/i17.md) Dispatch allocation and free-entry counts
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

@@ -24,12 +24,6 @@ Fancier prediction belongs to Stage 3.
 
 Lookup from [FE-1](../../spec/core-frontend/fe1_pc_icache.md); resolution from [EX-2](../../spec/execute/ex2_int_exec.md); flush (I4).
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I4](../../interfaces/i04.md) Flush and redirect from retire
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

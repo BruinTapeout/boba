@@ -23,12 +23,6 @@ Owner moves to PD around April.
 
 Peripheral interface standard; bus model (I1); interrupt line (I9).
 
-## Interfaces
-
-Produces: [I9](../../interfaces/i09.md) Interrupt lines
-
-Consumes: [I1](../../interfaces/i01.md) Wishbone bus signals and behavioral model
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

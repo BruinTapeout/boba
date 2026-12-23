@@ -40,3 +40,55 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.tasklist: {custom_checkbox: true}
+
+# BEGIN GENERATED NAV
+nav:
+- Getting Started: index.md
+- NDA Boundary: nda.md
+- Bundle Specs:
+  - spec/index.md
+  - Core Frontend:
+    - FE-1 PC Unit & L1 I-Cache: spec/core-frontend/fe1_pc_icache.md
+    - 'FE-2 Branch Predictor: BTB & BHT': spec/core-frontend/fe2_bpred.md
+    - FE-3 Decode & Core Debug Hooks: spec/core-frontend/fe3_decode.md
+  - Core Backend:
+    - 'BE-1 Rename: RAT, Free List & Recovery': spec/core-backend/be1_rename.md
+    - BE-2 Dispatch & Commit Log: spec/core-backend/be2_dispatch.md
+    - 'BE-3 Issue Queue: Wakeup & Select': spec/core-backend/be3_issue_queue.md
+    - BE-4 ROB, Retire & Flush: spec/core-backend/be4_rob.md
+  - Execute & CSRs:
+    - EX-1 Physical Register File & Bypass: spec/execute/ex1_prf_bypass.md
+    - 'EX-2 Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection': spec/execute/ex2_int_exec.md
+    - EX-3 CSRs, Traps & Interrupt Tables: spec/execute/ex3_csr_trap.md
+    - EX-4 Performance Counters & Trace Buffer: spec/execute/ex4_perf_trace.md
+  - Memory:
+    - MEM-1 Load Queue: spec/memory/mem1_load_queue.md
+    - MEM-2 Store Queue: spec/memory/mem2_store_queue.md
+    - MEM-3 AGU, MMIO Path & Chicken Bits: spec/memory/mem3_agu_mmio.md
+    - MEM-4 L1 D-Cache: spec/memory/mem4_dcache.md
+    - MEM-5 Memory Arbiter, Main Memory & SRAM Wrapper: spec/memory/mem5_mem_arbiter.md
+  - Platform:
+    - PLAT-1 Wishbone Bus: spec/platform/plat1_wishbone.md
+    - PLAT-2 Clock, Reset & Boot: spec/platform/plat2_clk_rst_boot.md
+    - PLAT-3 JTAG Debug: spec/platform/plat3_jtag.md
+  - Peripherals:
+    - PER-1 GPIO & Timer: spec/peripherals/per1_gpio_timer.md
+    - PER-2 UART: spec/peripherals/per2_uart.md
+  - Chip Top & FPGA:
+    - CHIP-1 FPGA Prototype: spec/chip-top/chip1_fpga.md
+    - TOP Chip Top & Integration: spec/chip-top/top_chip_top.md
+  - Optional:
+    - 'OPT-1 Accelerator: 2:4 Sparse Matmul Engine': spec/optional/opt1_sparse_matmul.md
+    - OPT-2 I-Cache Next-Line Prefetcher: spec/optional/opt2_icache_prefetch.md
+    - OPT-3 D-Cache Stride Prefetcher: spec/optional/opt3_dcache_stride_prefetch.md
+    - OPT-4 Full Debug Module: spec/optional/opt4_debug_module.md
+    - 'OPT-5 Control-Flow Integrity: Shadow Stack & Landing Pads': spec/optional/opt5_cfi.md
+    - OPT-6 SPI Controller: spec/optional/opt6_spi.md
+    - OPT-7 Instruction Buffer (Fetch Queue): spec/optional/opt7_ibuffer.md
+    - OPT-8 Memory Dependence Predictor: spec/optional/opt8_mdp.md
+    - OPT-9 DMA Engine: spec/optional/opt9_dma.md
+- Templates:
+  - page-templates/index.md
+  - Bundle Spec: page-templates/bundle-spec.md
+  - Testplan: page-templates/testplan.md
+# END GENERATED NAV

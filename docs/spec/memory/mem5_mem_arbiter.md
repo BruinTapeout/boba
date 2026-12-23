@@ -23,12 +23,6 @@ Nothing planned; external memory is out of Stage 1.
 
 Muse's SRAM answer (D5); refill and MMIO ports (I7); Wishbone (I1).
 
-## Interfaces
-
-Produces: [I7](../../interfaces/i07.md) Refill and MMIO ports into the arbiter
-
-Consumes: [I1](../../interfaces/i01.md) Wishbone bus signals and behavioral model; [I2](../../interfaces/i02.md) Memory map, including cacheable and MMIO ranges
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

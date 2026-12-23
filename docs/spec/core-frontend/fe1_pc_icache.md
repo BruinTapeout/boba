@@ -23,12 +23,6 @@ Prefetch and early redirect with checkpoints.
 
 Arbiter refill port (I7); flush/redirect (I4); predictor interface ([FE-2](../../spec/core-frontend/fe2_bpred.md)); decode ([FE-3](../../spec/core-frontend/fe3_decode.md)); halt from the debug hooks (I19).
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I4](../../interfaces/i04.md) Flush and redirect from retire; [I7](../../interfaces/i07.md) Refill and MMIO ports into the arbiter; [I19](../../interfaces/i19.md) Debug hooks: halt, resume, single-step and status
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

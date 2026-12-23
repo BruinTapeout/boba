@@ -2,10 +2,9 @@
 """Build boba's spec index pages from infra/bundles.yaml.
 
 Two kinds of output:
-  * Index pages and folder READMEs are regenerated every run (they carry a
-    GENERATED marker; don't edit them by hand).
-  * Per-bundle spec pages, per-interface pages and docs/decisions.md are
-    written only if missing. After that they belong to their owners and this
+  * Index pages, folder READMEs and the site navigation in infra/mkdocs.yml
+    are regenerated every run (don't edit them by hand).
+  * Per-bundle spec pages are written only if missing. After that they belong to their owners and this
     script never touches them again.
 
 Usage:
@@ -45,10 +44,6 @@ def spec_path(data, b):
     return Path("docs/spec") / data["gmap"][b["group"]]["folder"] / f"{b['slug']}.md"
 
 
-def iface_path(i):
-    return Path("docs/interfaces") / f"i{int(i['id'][1:]):02d}.md"
-
-
 def ids_in(text):
     return set(ID_RE.findall(text or ""))
 
@@ -69,13 +64,6 @@ def link_bundles(data, text, from_dir):
 def bundle_page(data, b):
     g = data["gmap"][b["group"]]
     here = spec_path(data, b).parent.relative_to("docs")
-    produces = [i for i in data["interfaces"] if b["id"] in ids_in(i["producer"])]
-    consumes = [i for i in data["interfaces"] if b["id"] in ids_in(i["consumers"])]
-
-    def ilink(i):
-        rel = Path("../" * len(here.parts)) / iface_path(i).relative_to("docs")
-        return f"[{i['id']}]({rel.as_posix()}) {i['name']}"
-
     rows = [
         ("Group", g["name"]),
         ("Owner", b.get("owner") or "_unassigned_"),
@@ -101,9 +89,6 @@ def bundle_page(data, b):
         "## Scope (from the bundle plan)", "", link_bundles(data, b.get("scope"), here), "",
         "## Later stages", "", link_bundles(data, b.get("later"), here) or "None planned.", "",
         "## Depends on", "", link_bundles(data, b.get("depends_on"), here), "",
-        "## Interfaces", "",
-        "Produces: " + ("; ".join(ilink(i) for i in produces) or "none"), "",
-        "Consumes: " + ("; ".join(ilink(i) for i in consumes) or "none"), "",
         "<!-- Everything below is written by the bundle owner and reviewed by the group lead. -->",
         "",
         "## Microarchitecture", "", "_Owner: the structure, state, and how it handles stalls, flushes and reset._", "",
@@ -116,48 +101,11 @@ def bundle_page(data, b):
     return "\n".join(out)
 
 
-def iface_page(data, i):
-    here = iface_path(i).parent.relative_to("docs")
-    return "\n".join([
-        f"# {i['id']} {i['name']}", "",
-        "| | |", "|---|---|",
-        f"| Producer | {link_bundles(data, i['producer'], here)} |",
-        f"| Consumers | {link_bundles(data, i['consumers'], here)} |",
-        f"| Freeze | {fmt(i['freeze'])} |",
-        "| Status | Draft |", "",
-        "After the freeze date, changes go through a spec-change PR that edits this page and the RTL together; "
-        "the producer and every consumer approve.", "",
-        "## Purpose", "", "_What crosses this boundary and why._", "",
-        "## Signals", "", "| Signal | Width | Driven by | Meaning |", "|---|---|---|---|", "| | | | |", "",
-        "## Handshake and timing", "", "_Valid/ready rules, what happens on stall and flush, reset values._", "",
-        "## Behavioral model", "", "_Where the stand-in for this interface lives (under `dv/models/`) and what it does._", "",
-        "## Change log", "", "| Date | Change | PR |", "|---|---|---|", "| | Draft | |", "",
-    ])
-
-
-def decisions_page(data):
-    rows = "\n".join(
-        f"| {x['id']} | {x['question']} | {fmt(x['needed_by'])} | {x['blocks']} | Open | |"
-        for x in sorted(data["decisions"], key=lambda x: (x["needed_by"], int(x["id"][1:])))
-    )
-    return "\n".join([
-        "# Decisions", "",
-        "Architecture decisions for boba. Each one is also an issue labelled `decision`. "
-        "The chip lead answers them in the weekly decision hour; when one is decided, set its status to "
-        "**Decided**, write the answer in the last column, and link the issue.", "",
-        "| ID | Decision | Needed by | Blocks | Status | Answer |", "|---|---|---|---|---|---|",
-        rows, "",
-        "## How to raise a new decision", "",
-        "Open an issue with the **Decision** template: the question, the options, a recommendation and a needed-by date. "
-        "Add it to this table with the next free ID.", "",
-    ])
-
-
 # ---------- pages regenerated every run ----------
 
 def spec_index(data):
-    out = [MARK, "# Bundle specs", "",
-           f"One page per bundle. The plan behind them is the [Boba bundle plan]({data['plan_urls']['bundle_plan']}).", ""]
+    out = [MARK, "# Bundle Specs", "",
+           "One page per bundle, grouped by area. Each owner fills in the design sections of their page as the work goes.", ""]
     for g in data["groups"]:
         bs = [b for b in data["bundles"] if b["group"] == g["key"]]
         out += [f"## {g['name']}", "", "| Bundle | Owner | DV | Stub | Stage 1 |" if g["key"] != "opt"
@@ -171,23 +119,6 @@ def spec_index(data):
     return "\n".join(out)
 
 
-def iface_index(data):
-    out = [MARK, "# Interfaces", "",
-           "Each interface has one producer. Drafts come from the group leads; each one freezes on its date.", "",
-           "| Interface | Producer | Consumers | Freeze |", "|---|---|---|---|"]
-    here = Path("interfaces")
-    for i in data["interfaces"]:
-        out.append(f"| [{i['id']} {i['name']}]({iface_path(i).name}) | {link_bundles(data, i['producer'], here)} | "
-                   f"{link_bundles(data, i['consumers'], here)} | {fmt(i['freeze'])} |")
-    return "\n".join(out) + "\n"
-
-
-def milestones_page(data):
-    out = [MARK, "# Milestones", "", "| | Date | Milestone | Met when |", "|---|---|---|---|"]
-    out += [f"| {m['id']} | {fmt(m['date'])} | {m['name']} | {m['means']} |" for m in data["milestones"]]
-    return "\n".join(out) + "\n"
-
-
 def rtl_readme(data, g):
     bs = [b for b in data["bundles"] if b["group"] == g["key"] and b["folder"].startswith("rtl/")]
     out = [MARK, f"# {g['name']}", "", "| Folder | Bundle | Spec |", "|---|---|---|"]
@@ -198,22 +129,68 @@ def rtl_readme(data, g):
     return "\n".join(out) + "\n"
 
 
+SMALL = {"a", "an", "and", "or", "the", "of", "to", "in", "on", "for", "with", "by", "at", "vs", "&"}
+NAV_BEGIN, NAV_END = "# BEGIN GENERATED NAV", "# END GENERATED NAV"
+MKDOCS = Path("infra/mkdocs.yml")
+
+
+def title(s):
+    """Title Case for the sidebar that leaves acronyms and IDs alone."""
+    def cap(part):
+        if any(c.isupper() for c in part):
+            return part
+        for i, ch in enumerate(part):
+            if ch.isalpha():
+                return part[:i] + ch.upper() + part[i + 1:]
+        return part
+    words = s.split(" ")
+    out = []
+    for n, w in enumerate(words):
+        if n and w.lower() in SMALL:
+            out.append(w.lower())
+        else:
+            out.append("/".join("-".join(cap(p) for p in seg.split("-")) for seg in w.split("/")))
+    return " ".join(out)
+
+
+def nav(data):
+    groups = []
+    for g in data["groups"]:
+        pages = [{f"{b['id']} {title(b['name'])}": spec_path(data, b).relative_to("docs").as_posix()}
+                 for b in data["bundles"] if b["group"] == g["key"]]
+        groups.append({title(g["name"]): pages})
+    tree = [
+        {"Getting Started": "index.md"},
+        {"NDA Boundary": "nda.md"},
+        {"Bundle Specs": ["spec/index.md", *groups]},
+        {"Templates": ["page-templates/index.md", {"Bundle Spec": "page-templates/bundle-spec.md"},
+                       {"Testplan": "page-templates/testplan.md"}]},
+    ]
+    return yaml.safe_dump({"nav": tree}, sort_keys=False, allow_unicode=True, width=200)
+
+
+def with_nav(data):
+    text = (ROOT / MKDOCS).read_text()
+    block = f"{NAV_BEGIN}\n{nav(data)}{NAV_END}\n"
+    if NAV_BEGIN in text:
+        a, b = text.index(NAV_BEGIN), text.index(NAV_END) + len(NAV_END) + 1
+        return text[:a] + block + text[b:]
+    return text.rstrip("\n") + "\n\n" + block
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     data = load()
 
-    always = {Path("docs/spec/index.md"): spec_index(data),
-              Path("docs/interfaces/index.md"): iface_index(data),
-              Path("docs/milestones.md"): milestones_page(data)}
+    always = {MKDOCS: with_nav(data),
+              Path("docs/spec/index.md"): spec_index(data)}
     for g in data["groups"]:
         if any(b["folder"].startswith("rtl/") and b["group"] == g["key"] for b in data["bundles"]):
             always[Path("rtl") / g["folder"] / "README.md"] = rtl_readme(data, g)
 
     once = {spec_path(data, b): bundle_page(data, b) for b in data["bundles"]}
-    once.update({iface_path(i): iface_page(data, i) for i in data["interfaces"]})
-    once[Path("docs/decisions.md")] = decisions_page(data)
 
     problems, wrote = [], 0
     for rel, text in always.items():

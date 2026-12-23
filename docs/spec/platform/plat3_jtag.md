@@ -26,12 +26,6 @@ A full debug module (halt, single-step) in Stage 2, with debug mode in retire.
 
 Wishbone master port (I1); path into main memory (D5); pins with PD.
 
-## Interfaces
-
-Produces: [I11](../../interfaces/i11.md) JTAG bus master and reset control
-
-Consumes: [I1](../../interfaces/i01.md) Wishbone bus signals and behavioral model; [I19](../../interfaces/i19.md) Debug hooks: halt, resume, single-step and status
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture
