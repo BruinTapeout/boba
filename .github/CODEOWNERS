@@ -11,12 +11,10 @@
 /docs/spec/             @BruinTapeout/boba-rtl @BruinTapeout/boba-leads
 /docs/interfaces/       @BruinTapeout/boba-leads
 /docs/decisions.md      @BruinTapeout/boba-leads
-/flows/                 @BruinTapeout/boba-infra
-/tools/                 @BruinTapeout/boba-infra
-/tools/bundles.yaml     @BruinTapeout/boba-leads
+/infra/                 @BruinTapeout/boba-infra
+/infra/bundles.yaml     @BruinTapeout/boba-leads
 /.github/               @BruinTapeout/boba-infra
 /Makefile               @BruinTapeout/boba-infra
-/mkdocs.yml             @BruinTapeout/boba-infra
 /CLAUDE.md              @BruinTapeout/boba-infra
 /.github/CODEOWNERS     @BruinTapeout/boba-leads
 

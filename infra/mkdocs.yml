@@ -1,4 +1,6 @@
 site_name: boba
+docs_dir: ../docs
+site_dir: ../site
 site_description: Spec and process for boba, BruinTapeout's out-of-order RISC-V chip
 site_url: https://bruintapeout.github.io/boba/
 repo_url: https://github.com/BruinTapeout/boba

@@ -11,7 +11,7 @@ results.xml
 *.fsdb
 *.log
 
-# PDK-derived files never belong here (tools/nda_guard.py also blocks them)
+# PDK-derived files never belong here (infra/scripts/nda_guard.py also blocks them)
 *.lib
 *.db
 *.lef

@@ -14,9 +14,8 @@ boba is BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, 
 | `dv/` | Testbenches, behavioral models, test lists |
 | `sw/` | Startup code, linker scripts, test programs |
 | `fpga/` | FPGA prototype: board wrapper, constraints, scripts |
-| `flows/` | Lint, synthesis sanity and other open flows (never PDK data) |
 | `docs/` | The spec: bundle pages, interfaces, decisions, process |
-| `tools/` | Repo scripts: doc generator, NDA guard, GitHub setup |
+| `infra/` | Plumbing you rarely open: bundle data (`bundles.yaml`), scripts, docs config, open flows |
 
 ## Rules that matter on day one
 
@@ -27,7 +26,7 @@ boba is BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, 
 ## Working on the docs
 
 ```sh
-pip install -r requirements-docs.txt
+pip install -r infra/requirements-docs.txt
 make docs-serve        # http://127.0.0.1:8000
 ```
 
