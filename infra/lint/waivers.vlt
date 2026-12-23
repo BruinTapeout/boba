@@ -1,0 +1,6 @@
+`verilator_config
+// Lint waivers for boba. One narrow waiver per line: one rule, one file, a few lines.
+// Every waiver needs a reason in a comment and a boba-infra approval.
+//
+// Example:
+// lint_off -rule WIDTH -file "rtl/memory/dcache/dcache_tags.sv" -lines 40-42   // tag compare is intentionally narrower

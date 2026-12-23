@@ -1,0 +1,21 @@
+name: lint
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    # Pinned so Verilator stays at the version everyone tests against (5.020).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq verilator
+      - name: Lint RTL
+        run: python3 infra/scripts/lint.py
