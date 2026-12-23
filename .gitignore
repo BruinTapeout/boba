@@ -9,6 +9,19 @@ results.xml
 *.vcd
 *.fst
 *.fsdb
+*.vpd
+*.wlf
+*.trn
+*.dsn
+*.shm/
+xcelium.d/
+INCA_libs/
+csrc/
+simv
+simv.daidir/
+*.key
+*.history
+.simvision/
 *.log
 
 # PDK-derived files never belong here (infra/scripts/nda_guard.py also blocks them)
