@@ -26,12 +26,6 @@ Checkpointed recovery for early redirect.
 
 Packet from decode (I3); free-list return from retire ([BE-4](../../spec/core-backend/be4_rob.md)); stall from dispatch (I17); flush (I4).
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I3](../../interfaces/i03.md) Decoded instruction packet; [I4](../../interfaces/i04.md) Flush and redirect from retire; [I17](../../interfaces/i17.md) Dispatch allocation and free-entry counts
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

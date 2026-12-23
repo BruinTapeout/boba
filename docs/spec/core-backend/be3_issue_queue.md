@@ -23,12 +23,6 @@ More queues or wider select as sizes grow (D2).
 
 Allocation from [BE-2](../../spec/core-backend/be2_dispatch.md) (I17); issue port to the units (I13).
 
-## Interfaces
-
-Produces: [I13](../../interfaces/i13.md) Issue to the units and tag broadcast
-
-Consumes: [I4](../../interfaces/i04.md) Flush and redirect from retire; [I17](../../interfaces/i17.md) Dispatch allocation and free-entry counts
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

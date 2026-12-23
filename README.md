@@ -3,8 +3,6 @@
 boba is BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, a Wishbone SoC, peripherals and JTAG debug, taped out on a TSMC 180nm shuttle through Muse Semiconductor (5 mm²).
 
 - **Docs and spec:** https://bruintapeout.github.io/boba/ (built from `docs/`)
-- **Plan:** [Boba bundle plan](https://claude.ai/artifact/XVeQNJck33KeozzkGMWfw8): bundles, schedule, interfaces, decisions
-- **How we work:** [Boba execution plan](https://claude.ai/artifact/WH3tsUDUSgrBqhWVPBEv61): roles, weekly rhythm, infra
 
 ## Layout
 
@@ -14,14 +12,14 @@ boba is BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, 
 | `dv/` | Testbenches, behavioral models, test lists |
 | `sw/` | Startup code, linker scripts, test programs |
 | `fpga/` | FPGA prototype: board wrapper, constraints, scripts |
-| `docs/` | The spec: bundle pages, interfaces, decisions, process |
+| `docs/` | The docs site: getting started, NDA boundary, bundle specs |
 | `infra/` | Plumbing you rarely open: bundle data (`bundles.yaml`), scripts, docs config, open flows |
 
 ## Rules that matter on day one
 
 1. **NDA:** nothing derived from the TSMC PDK goes in this repo: no cell names, `.lib`, `.lef`, `.gds`, `.sdf`, SRAM datasheets or reports from the TSMC flow. CI blocks the obvious cases. See [docs/nda.md](docs/nda.md).
 2. **Everything through a PR.** CI must be green; code owners and a DV reviewer approve RTL.
-3. **Decisions live in [docs/decisions.md](docs/decisions.md).** If your change needs one that isn't made, open a Decision issue instead of guessing.
+3. **Architecture decisions are GitHub issues labelled `decision`.** If your change needs one that isn't made, open a Decision issue instead of guessing.
 
 ## Working on the docs
 

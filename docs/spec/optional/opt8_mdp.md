@@ -23,12 +23,6 @@ A research-hook candidate: performance with it on and off is measurable on silic
 
 [MEM-1](../../spec/memory/mem1_load_queue.md)'s violation check (I16); [BE-4](../../spec/core-backend/be4_rob.md)'s flush; addresses from [MEM-3](../../spec/memory/mem3_agu_mmio.md); counters from [EX-4](../../spec/execute/ex4_perf_trace.md).
 
-## Interfaces
-
-Produces: [I16](../../interfaces/i16.md) Load-issue permission and ordering-violation reports (Stage 2)
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

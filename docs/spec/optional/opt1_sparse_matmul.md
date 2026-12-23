@@ -23,12 +23,6 @@ If it misses the gate, it moves to a cheap open shuttle as its own chip.
 
 D10 by Feb 12; interface I12; area budget from PD.
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I12](../../interfaces/i12.md) Accelerator coupling
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

@@ -23,12 +23,6 @@ Debug CSRs for a Stage 2 debug module.
 
 Trap reporting to retire (I14); interrupt lines (I9); interrupt sources (D6); counter CSRs from [EX-4](../../spec/execute/ex4_perf_trace.md).
 
-## Interfaces
-
-Produces: [I14](../../interfaces/i14.md) Trap and exception reporting to retire
-
-Consumes: [I9](../../interfaces/i09.md) Interrupt lines
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

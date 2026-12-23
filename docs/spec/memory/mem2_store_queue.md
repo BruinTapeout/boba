@@ -23,12 +23,6 @@ Forwarding to loads in Stage 2.
 
 Allocation from [BE-2](../../spec/core-backend/be2_dispatch.md) (I17); addresses from the AGU (I6); retire signal ([BE-4](../../spec/core-backend/be4_rob.md)); D$ write port (I15).
 
-## Interfaces
-
-Produces: none
-
-Consumes: [I4](../../interfaces/i04.md) Flush and redirect from retire; [I6](../../interfaces/i06.md) AGU to the load and store queues; [I15](../../interfaces/i15.md) Load and store queues to the D$; [I17](../../interfaces/i17.md) Dispatch allocation and free-entry counts
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

@@ -23,12 +23,6 @@ Stage 2: flush on a memory-ordering violation for [OPT-8](../../spec/optional/op
 
 Allocation from [BE-2](../../spec/core-backend/be2_dispatch.md) (I17); completion from execute and memory; flush/redirect out (I4); trap reporting (I14); retire event to the commit log (I8).
 
-## Interfaces
-
-Produces: [I4](../../interfaces/i04.md) Flush and redirect from retire
-
-Consumes: [I14](../../interfaces/i14.md) Trap and exception reporting to retire; [I16](../../interfaces/i16.md) Load-issue permission and ordering-violation reports (Stage 2); [I17](../../interfaces/i17.md) Dispatch allocation and free-entry counts; [I19](../../interfaces/i19.md) Debug hooks: halt, resume, single-step and status
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

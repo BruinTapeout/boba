@@ -26,12 +26,6 @@ Formal proofs of the arbiter; more masters if the accelerator joins.
 
 Memory map (I2). Everything on the bus depends on this bundle.
 
-## Interfaces
-
-Produces: [I1](../../interfaces/i01.md) Wishbone bus signals and behavioral model
-
-Consumes: [I2](../../interfaces/i02.md) Memory map, including cacheable and MMIO ranges; [I11](../../interfaces/i11.md) JTAG bus master and reset control; [I20](../../interfaces/i20.md) Chicken bits and observation registers
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

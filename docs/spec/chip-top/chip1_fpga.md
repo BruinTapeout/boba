@@ -26,12 +26,6 @@ Runs the Stage 2 candidates before the Apr 23 gate.
 
 Board choice (D11); Stage 1 RTL from every group; test programs from dv-soc-4.
 
-## Interfaces
-
-Produces: none
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

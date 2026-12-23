@@ -23,12 +23,6 @@ Clock gating, if power matters.
 
 Clock source with PD (D9); boot source (D8); reset control from JTAG (I11).
 
-## Interfaces
-
-Produces: [I10](../../interfaces/i10.md) Clock and reset distribution
-
-Consumes: [I1](../../interfaces/i01.md) Wishbone bus signals and behavioral model; [I11](../../interfaces/i11.md) JTAG bus master and reset control
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

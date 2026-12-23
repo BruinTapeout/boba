@@ -23,12 +23,6 @@ A research-hook candidate: attacks blocked with it on and off are measurable on 
 
 Decode ([FE-3](../../spec/core-frontend/fe3_decode.md)), retire ([BE-4](../../spec/core-backend/be4_rob.md)), CSRs and traps ([EX-3](../../spec/execute/ex3_csr_trap.md)).
 
-## Interfaces
-
-Produces: none
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

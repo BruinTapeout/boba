@@ -1,24 +1,31 @@
-# NDA boundary
+# NDA Boundary
 
-This repo is **public**. The TSMC PDK and everything produced from it are covered by the NDA everyone on PD signs, and stay on the UCLA server.
+boba is fabricated on TSMC's 180nm process through Muse Semiconductor. Everyone who works with TSMC's process design kit (PDK) signs a non-disclosure agreement, and this repository is public. So the line is simple:
 
-## Never in this repo (or Discord, or Claude)
+!!! danger "The Rule"
+    Anything that came from the TSMC PDK, or from running boba through the TSMC flow, stays on the UCLA server. It never goes in this repository, in Discord, or in an AI assistant.
 
-- Standard-cell, IO-cell or SRAM macro names and their files: `.lib`, `.db`, `.lef`, `.gds`, `.cdl`
-- Anything produced by running boba through the TSMC flow: gate-level netlists, `.def`, `.sdf`, `.spef`, timing, power, DRC and LVS reports
-- Muse or TSMC documents, rule decks and datasheets
+## What Stays on the Server
 
-## Fine here
+| Kind | Examples |
+|---|---|
+| PDK files | Standard-cell, I/O and SRAM libraries (`.lib`, `.db`, `.lef`, `.gds`, `.cdl`), technology files, rule decks |
+| Names from the PDK | Cell, macro and library names |
+| Results of the TSMC flow | Gate-level netlists, `.def`, `.sdf`, `.spef`, and timing, power, DRC or LVS reports |
+| Documents | Anything from TSMC or Muse: datasheets, design manuals, rule documentation |
 
-- RTL, testbenches, test programs, behavioral SRAM models we write ourselves
-- Open-source flow scripts that don't reference the PDK
-- Totals such as total area or worst slack, only if the PD lead confirms the NDA allows it
+## What Belongs Here
 
-## The guard
+- RTL, testbenches and test programs
+- Behavioral models we write ourselves, including stand-ins for SRAM macros
+- Scripts for open-source tools that never touch the PDK
+- Summary numbers, such as total area, once the PD lead confirms they can be shared
 
-`infra/scripts/nda_guard.py` runs on every PR and push. It blocks PDK file types and text matching `infra/nda_patterns.txt`. It is a seatbelt: it can't recognize everything, so the rule above still applies.
+## How It's Checked
 
-## If PDK data gets pushed
+Every pull request runs the NDA guard, which rejects PDK file types and text that matches known PDK markers. It catches obvious mistakes, not every mistake, so The Rule above is what counts.
 
-1. Tell the PD lead and the chip lead immediately.
-2. Don't just delete it in a new commit: it stays in history. The PD lead rewrites history and asks GitHub support to purge cached views.
+## If Something Slips Through
+
+1. Tell the PD lead and the chip lead right away.
+2. Don't just delete it in a new commit: it would still be in the history. The PD lead removes it from the history and asks GitHub to clear any cached copies.

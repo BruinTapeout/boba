@@ -23,12 +23,6 @@ Scatter-gather descriptors; feeding the accelerator ([OPT-1](../../spec/optional
 
 A master port on Wishbone with arbitration from [PLAT-1](../../spec/platform/plat1_wishbone.md) (I1); main memory through the arbiter (I7); an interrupt line (I9); a D-cache flush or an uncached region ([MEM-4](../../spec/memory/mem4_dcache.md), I2).
 
-## Interfaces
-
-Produces: none
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture

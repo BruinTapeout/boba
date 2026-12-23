@@ -23,12 +23,6 @@ Smarter prefetch only if counters show it pays.
 
 [FE-1](../../spec/core-frontend/fe1_pc_icache.md)'s refill path; arbiter (I7); counters from [EX-4](../../spec/execute/ex4_perf_trace.md) to measure it.
 
-## Interfaces
-
-Produces: none
-
-Consumes: none
-
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
 ## Microarchitecture
