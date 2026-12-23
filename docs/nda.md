@@ -16,7 +16,7 @@ This repo is **public**. The TSMC PDK and everything produced from it are covere
 
 ## The guard
 
-`tools/nda_guard.py` runs on every PR and push. It blocks PDK file types and text matching `tools/nda_patterns.txt`. It is a seatbelt: it can't recognize everything, so the rule above still applies.
+`infra/scripts/nda_guard.py` runs on every PR and push. It blocks PDK file types and text matching `infra/nda_patterns.txt`. It is a seatbelt: it can't recognize everything, so the rule above still applies.
 
 ## If PDK data gets pushed
 

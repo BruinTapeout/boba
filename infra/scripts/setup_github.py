@@ -6,10 +6,10 @@ Safe to re-run: labels are updated in place, and milestones and issues that
 already exist (same title) are skipped.
 
   gh auth login                                  # once
-  python3 tools/setup_github.py --dry-run        # print what it would do
-  python3 tools/setup_github.py                  # labels, milestones, bundle and decision issues
+  python3 infra/scripts/setup_github.py --dry-run        # print what it would do
+  python3 infra/scripts/setup_github.py                  # labels, milestones, bundle and decision issues
   gh auth refresh -s project                     # once, before --project
-  python3 tools/setup_github.py --project        # also create the Project board and add the issues
+  python3 infra/scripts/setup_github.py --project        # also create the Project board and add the issues
 """
 import argparse
 import json
@@ -20,8 +20,8 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = yaml.safe_load((ROOT / "tools" / "bundles.yaml").read_text())
+ROOT = Path(__file__).resolve().parents[2]
+DATA = yaml.safe_load((ROOT / "infra" / "bundles.yaml").read_text())
 LABELS = yaml.safe_load((ROOT / ".github" / "labels.yml").read_text())
 ORG, REPO = DATA["github"]["org"], DATA["github"]["repo"]
 FULL = f"{ORG}/{REPO}"

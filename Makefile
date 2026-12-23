@@ -7,13 +7,13 @@ help:
 	@echo "make nda         run the NDA guard over every tracked file"
 
 docs:
-	python3 tools/gen_docs.py && mkdocs build --strict
+	python3 infra/scripts/gen_docs.py && mkdocs build --strict -f infra/mkdocs.yml
 
 docs-serve:
-	python3 tools/gen_docs.py && mkdocs serve
+	python3 infra/scripts/gen_docs.py && mkdocs serve -f infra/mkdocs.yml
 
 docs-check:
-	python3 tools/gen_docs.py --check && mkdocs build --strict
+	python3 infra/scripts/gen_docs.py --check && mkdocs build --strict -f infra/mkdocs.yml
 
 nda:
-	python3 tools/nda_guard.py
+	python3 infra/scripts/nda_guard.py

@@ -1,5 +1,5 @@
 name: Bundle tracking
-description: Tracking issue for one bundle (tools/setup_github.py creates these)
+description: Tracking issue for one bundle (infra/scripts/setup_github.py creates these)
 labels: [bundle]
 body:
   - type: input

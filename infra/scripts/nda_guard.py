@@ -4,19 +4,19 @@
 This repo is public. The PDK, and anything produced from it, stays on the UCLA
 server under the NDA (see docs/nda.md). This check is a seatbelt, not a
 guarantee: it blocks file types that only come out of the PDK flow, and text
-that matches the patterns in tools/nda_patterns.txt.
+that matches the patterns in infra/nda_patterns.txt.
 
 Usage:
-  python3 tools/nda_guard.py            # check every tracked file
-  python3 tools/nda_guard.py FILE ...   # check only these files
+  python3 infra/scripts/nda_guard.py            # check every tracked file
+  python3 infra/scripts/nda_guard.py FILE ...   # check only these files
 """
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-PATTERNS = ROOT / "tools" / "nda_patterns.txt"
+ROOT = Path(__file__).resolve().parents[2]
+PATTERNS = ROOT / "infra" / "nda_patterns.txt"
 
 # File types that only come from the PDK or from running our design through it.
 BLOCKED_SUFFIXES = {
@@ -25,7 +25,7 @@ BLOCKED_SUFFIXES = {
     ".cdl", ".scs", ".svrf", ".cal", ".rul", ".drc", ".lvs",
 }
 # Files allowed to mention the patterns (they describe the rule itself).
-EXEMPT = {"tools/nda_patterns.txt", "tools/nda_guard.py", "docs/nda.md"}
+EXEMPT = {"infra/nda_patterns.txt", "infra/scripts/nda_guard.py", "docs/nda.md"}
 MAX_TEXT_BYTES = 2_000_000
 
 
@@ -50,7 +50,7 @@ def load_patterns():
             try:
                 pats.append(re.compile(line, re.IGNORECASE))
             except re.error as e:
-                sys.exit(f"tools/nda_patterns.txt:{n}: bad pattern: {e}")
+                sys.exit(f"infra/nda_patterns.txt:{n}: bad pattern: {e}")
     return pats
 
 

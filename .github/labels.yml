@@ -1,4 +1,4 @@
-# Labels for BruinTapeout/boba. tools/setup_github.py creates or updates these.
+# Labels for BruinTapeout/boba. infra/scripts/setup_github.py creates or updates these.
 - {name: bundle, color: "c9774a", description: "Tracking issue for one bundle"}
 - {name: decision, color: "1f4fe0", description: "An architecture decision the chip lead answers"}
 - {name: spec-change, color: "8250df", description: "Changes a frozen interface or spec page"}

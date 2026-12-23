@@ -1,5 +1,5 @@
 # Single source of truth for boba's bundles, interfaces, decisions and milestones.
-# tools/gen_docs.py builds the spec index pages from this file, and tools/setup_github.py
+# infra/scripts/gen_docs.py builds the spec index pages from this file, and infra/scripts/setup_github.py
 # builds labels, milestones and tracking issues from it. Edit here, then run `make docs`.
 # Mirrors the Boba bundle plan as of Dec 22, 2026.
 chip: boba
