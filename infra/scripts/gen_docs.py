@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build boba's bundle spec pages and site navigation from infra/bundles.yaml.
 
-  * The bundle index, the rtl/<group>/README.md files and the nav block in
-    infra/mkdocs.yml are regenerated every run. Don't edit them by hand.
+  * The bundle index and the nav block in infra/mkdocs.yml are regenerated
+    every run. Don't edit them by hand.
   * Each bundle's spec page is written only if it's missing. After that it
     belongs to its owner and this script never touches it again.
 
@@ -133,15 +133,6 @@ def spec_index(data):
     return "\n".join(out)
 
 
-def rtl_readme(data, g):
-    bs = [b for b in data["bundles"] if b["group"] == g["key"] and b["folder"].startswith("rtl/")]
-    out = [MARK, f"# {title(g['name'])}", "", "| Folder | Bundle | Spec |", "|---|---|---|"]
-    for b in bs:
-        out.append(f"| `{b['slug']}/` | {b['name']} | [{spec_path(data, b).name}](../../{spec_path(data, b).as_posix()}) |")
-    out += ["", "Each bundle folder is created by its owner's first pull request."]
-    return "\n".join(out) + "\n"
-
-
 def nav(data):
     groups = [{title(g["name"]): [{title(b["name"]): spec_path(data, b).relative_to("docs").as_posix()}
                                   for b in data["bundles"] if b["group"] == g["key"]]}
@@ -167,9 +158,6 @@ def main():
     data = load()
 
     always = {MKDOCS: with_nav(data), Path("docs/spec/index.md"): spec_index(data)}
-    for g in data["groups"]:
-        if any(b["folder"].startswith("rtl/") and b["group"] == g["key"] for b in data["bundles"]):
-            always[Path("rtl") / g["folder"] / "README.md"] = rtl_readme(data, g)
     once = {spec_path(data, b): bundle_page(data, b) for b in data["bundles"]}
 
     problems, wrote = [], 0

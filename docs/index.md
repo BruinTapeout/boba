@@ -76,7 +76,5 @@ Work on a branch and open a pull request titled with your bundle's folder, like 
 |---|---|
 | `rtl/<group>/<bundle>/` | RTL for one bundle |
 | `dv/` | Testbenches and behavioral models |
-| `sw/` | Startup code and test programs |
-| `fpga/` | The FPGA prototype |
 | `docs/` | This site |
 | `infra/` | Scripts and configuration you rarely need to open |
