@@ -1,0 +1,20 @@
+#!/bin/sh
+# boba pre-commit hook: refuse commits that contain anything derived from the TSMC PDK.
+# Install in your clone with `make hooks`. On the UCLA server, the admin can enable it for
+# every account at once:  git config --system core.hooksPath /path/to/boba/infra/hooks
+# Repos without infra/scripts/nda_guard.py (anything that isn't boba) are left alone.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+guard="$root/infra/scripts/nda_guard.py"
+[ -f "$guard" ] || exit 0
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -n "$files" ] || exit 0
+# shellcheck disable=SC2086
+if ! printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 python3 "$guard" >/tmp/boba-nda-$$.txt 2>&1; then
+  cat /tmp/boba-nda-$$.txt; rm -f /tmp/boba-nda-$$.txt
+  echo
+  echo "Commit blocked by the NDA guard. Unstage those files (git restore --staged <file>)."
+  echo "If PDK data was already pushed anywhere, tell the PD lead now."
+  exit 1
+fi
+rm -f /tmp/boba-nda-$$.txt
+exit 0
