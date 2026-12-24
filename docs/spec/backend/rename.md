@@ -1,30 +1,33 @@
-# Decode & Core Debug Hooks
+# Rename: RAT, Free List & Recovery
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Core Frontend</b></div>
+<div><span>Group</span><b>Backend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/core-frontend/decode/</code></b></div>
+<div><span>Folder</span><b><code>rtl/backend/rename/</code></b></div>
 <div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
 <div><span>Stage 1 Due</span><b>Mar 5</b></div>
 </div>
 
+!!! note
+    If another person joins, split this next: RAT and recovery, then free list.
+
 ## Scope
 
-The full Stage 1 ISA subset, including multiply/divide and CSR instructions, with an illegal-instruction flag. Then the core's debug hooks: a halt request that stops fetch and lets the ROB drain, resume, single-step (retire one instruction, then halt), and the current PC and halt status readable over the bus.
+Register alias table, free list, rename logic and RAT recovery on a flush at retire.
 
 ## Stub
 
-Due Jan 25: ALU and immediate instructions.
+Due Jan 25: RAT and free list for ALU instructions.
 
 ## Later Stages
 
-Custom instructions if the accelerator couples to the core; the full debug module ([debug module](../../spec/optional/debug_module.md)) builds on these hooks.
+Checkpointed recovery for early redirect.
 
 ## Depends On
 
-Fetch from [fetch](../../spec/core-frontend/pc_icache.md); packet to rename; single-step support in retire ([ROB](../../spec/core-backend/rob.md)); halt and resume from JTAG ([JTAG](../../spec/platform/jtag.md)) through the debug hooks; the ISA subset decision.
+Packet from decode; free-list return from retire ([ROB](../../spec/backend/rob.md)); stall from dispatch; flush.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

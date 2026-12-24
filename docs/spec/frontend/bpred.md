@@ -1,30 +1,34 @@
-# PC Unit & L1 I-Cache
+# Branch Predictor: BTB & BHT
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Core Frontend</b></div>
+<div><span>Group</span><b>Frontend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/core-frontend/pc_icache/</code></b></div>
-<div><span>Estimate</span><b>6 weeks</b></div>
+<div><span>Folder</span><b><code>rtl/frontend/bpred/</code></b></div>
+<div><span>Estimate</span><b>3 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
-<div><span>Stage 1 Due</span><b>Mar 5</b></div>
+<div><span>Stage 1 Due</span><b>Feb 26</b></div>
 </div>
 
 ## Scope
 
-PC generation, the L1 I-cache with the agreed cache geometry refilling through the arbiter, fetch into decode, redirect on a flush from retire, a predictor lookup on every fetch, and stopping fetch on a debug halt.
+Branch target buffer and branch history table with the agreed sizes and indexing, updated from resolved branches.
 
 ## Stub
 
-Due Jan 25: sequential fetch through a pass-through I$ to a behavioral memory.
+Due Jan 25: predict not-taken behind the real interface.
+
+## Stretch Goal
+
+Feb 26 to Apr 16: A return-address stack, or a second predictor switchable with the BHT, behind an enable bit that defaults off. It turns on only if it passes the Apr 23 gate.
 
 ## Later Stages
 
-Prefetch and early redirect with checkpoints.
+Fancier prediction belongs to Stage 3.
 
 ## Depends On
 
-Arbiter refill port; flush/redirect; predictor interface ([branch predictor](../../spec/core-frontend/bpred.md)); decode ([decode](../../spec/core-frontend/decode.md)); halt from the debug hooks.
+Lookup from [fetch](../../spec/frontend/pc_icache.md); resolution from [integer execute](../../spec/backend/int_exec.md); flush.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

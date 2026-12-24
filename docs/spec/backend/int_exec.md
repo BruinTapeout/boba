@@ -1,34 +1,30 @@
-# Branch Predictor: BTB & BHT
+# Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Core Frontend</b></div>
+<div><span>Group</span><b>Backend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/core-frontend/bpred/</code></b></div>
-<div><span>Estimate</span><b>3 weeks</b></div>
+<div><span>Folder</span><b><code>rtl/backend/int_exec/</code></b></div>
+<div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
-<div><span>Stage 1 Due</span><b>Feb 26</b></div>
+<div><span>Stage 1 Due</span><b>Mar 5</b></div>
 </div>
 
 ## Scope
 
-Branch target buffer and branch history table with the agreed sizes and indexing, updated from resolved branches.
+ALU, a pipelined multiplier and a divider, branch resolution and mispredict detection, with the predictor update and the mispredict flag to retire.
 
 ## Stub
 
-Due Jan 25: predict not-taken behind the real interface.
-
-## Stretch Goal
-
-Feb 26 to Apr 16: A return-address stack, or a second predictor switchable with the BHT, behind an enable bit that defaults off. It turns on only if it passes the Apr 23 gate.
+Due Jan 25: ALU operations, with a behavioral multiply behind the real interface.
 
 ## Later Stages
 
-Fancier prediction belongs to Stage 3.
+A faster divider if timing allows.
 
 ## Depends On
 
-Lookup from [fetch](../../spec/core-frontend/pc_icache.md); resolution from [integer execute](../../spec/execute/int_exec.md); flush.
+Issue port; writeback to [register file](../../spec/backend/prf_bypass.md); predictor update ([branch predictor](../../spec/frontend/bpred.md)); mispredict to [ROB](../../spec/backend/rob.md); the ISA subset decision.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

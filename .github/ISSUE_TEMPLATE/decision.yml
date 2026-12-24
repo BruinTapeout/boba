@@ -1,6 +1,6 @@
 name: Decision
 description: An architecture question the chip lead needs to answer
-labels: [decision]
+title: "Decision: "
 body:
   - type: textarea
     id: question

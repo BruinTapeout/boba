@@ -22,7 +22,7 @@ A research-hook candidate: performance with it on and off is measurable on silic
 
 ## Depends On
 
-[Load queue](../../spec/memory/load_queue.md)'s violation check; [ROB](../../spec/core-backend/rob.md)'s flush; addresses from [AGU](../../spec/memory/agu_mmio.md); counters from [performance counters](../../spec/execute/perf_trace.md).
+[Load queue](../../spec/memory/load_queue.md)'s violation check; [ROB](../../spec/backend/rob.md)'s flush; addresses from [AGU](../../spec/memory/agu_mmio.md); counters from [performance counters](../../spec/backend/perf_trace.md).
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

@@ -1,10 +1,10 @@
 # Performance Counters & Trace Buffer
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Execute & CSRs</b></div>
+<div><span>Group</span><b>Backend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/execute/perf_trace/</code></b></div>
+<div><span>Folder</span><b><code>rtl/backend/perf_trace/</code></b></div>
 <div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
 <div><span>Stage 1 Due</span><b>Mar 5</b></div>
@@ -24,7 +24,7 @@ More events as Stage 2 features land, such as the memory dependence predictor's 
 
 ## Depends On
 
-Event signals from every group; CSR access through [CSRs](../../spec/execute/csr_trap.md); the agreed event list; commit log from [dispatch](../../spec/core-backend/dispatch.md); a bus slave port; the watchdog from [AGU](../../spec/memory/agu_mmio.md); JTAG reads through [JTAG](../../spec/platform/jtag.md); area from PD.
+Event signals from every group; CSR access through [CSRs](../../spec/backend/csr_trap.md); the agreed event list; commit log from [dispatch](../../spec/backend/dispatch.md); a bus slave port; the watchdog from [AGU](../../spec/memory/agu_mmio.md); JTAG reads through [JTAG](../../spec/soc/jtag.md); area from PD.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

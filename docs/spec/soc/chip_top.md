@@ -1,30 +1,24 @@
-# UART
+# Chip Top & Integration
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Peripherals</b></div>
+<div><span>Group</span><b>SoC</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/peripherals/uart/</code></b></div>
-<div><span>Estimate</span><b>3 weeks</b></div>
-<div><span>Stub Due</span><b>Jan 25</b></div>
-<div><span>Stage 1 Due</span><b>Feb 26</b></div>
+<div><span>Folder</span><b><code>rtl/soc/chip_top/</code></b></div>
+<div><span>Stage 1 Due</span><b>Apr 2</b></div>
 </div>
 
 ## Scope
 
-UART transmit and receive with FIFOs as a Wishbone slave, with an interrupt line.
-
-## Stub
-
-Due Jan 25: registers readable and writable over the bus model.
+Owned by the chip lead, who also steps into whichever bundle falls behind: the chip top, the pad-facing ports with PD, integration of every group, and the M5 test.
 
 ## Later Stages
 
-Owner moves to PD around April.
+Integration of any Stage 2 features that pass the gate.
 
 ## Depends On
 
-Peripheral interface standard; bus model; interrupt line.
+Every group's Stage 1 RTL; pad plan from PD.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

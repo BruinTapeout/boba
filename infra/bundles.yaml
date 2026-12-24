@@ -3,27 +3,18 @@
 # In text fields, [[folder]] links to another bundle by its short name. Edit here, then run `make docs`.
 chip: boba
 groups:
-- key: core-fe
-  name: Core frontend
-  folder: core-frontend
-- key: core-be
-  name: Core backend
-  folder: core-backend
-- key: core-ex
-  name: Execute & CSRs
-  folder: execute
-- key: mem
+- key: frontend
+  name: Frontend
+  folder: frontend
+- key: backend
+  name: Backend
+  folder: backend
+- key: memory
   name: Memory
   folder: memory
-- key: plat
-  name: Platform
-  folder: platform
-- key: periph
-  name: Peripherals
-  folder: peripherals
-- key: chip
-  name: Chip top & FPGA
-  folder: chip-top
+- key: soc
+  name: SoC
+  folder: soc
 - key: opt
   name: Optional
   folder: optional
@@ -31,8 +22,8 @@ bundles:
 - slug: pc_icache
   name: PC unit & L1 I-cache
   short: fetch
-  group: core-fe
-  folder: rtl/core-frontend/pc_icache
+  group: frontend
+  folder: rtl/frontend/pc_icache
   owner:
   dv_owner:
   risk: High
@@ -50,8 +41,8 @@ bundles:
 - slug: bpred
   name: 'Branch predictor: BTB & BHT'
   short: branch predictor
-  group: core-fe
-  folder: rtl/core-frontend/bpred
+  group: frontend
+  folder: rtl/frontend/bpred
   owner:
   dv_owner:
   risk: Low
@@ -73,8 +64,8 @@ bundles:
 - slug: decode
   name: Decode & core debug hooks
   short: decode
-  group: core-fe
-  folder: rtl/core-frontend/decode
+  group: frontend
+  folder: rtl/frontend/decode
   owner:
   dv_owner:
   risk: Med
@@ -94,8 +85,8 @@ bundles:
 - slug: rename
   name: 'Rename: RAT, free list & recovery'
   short: rename
-  group: core-be
-  folder: rtl/core-backend/rename
+  group: backend
+  folder: rtl/backend/rename
   owner:
   dv_owner:
   risk: High
@@ -112,8 +103,8 @@ bundles:
 - slug: dispatch
   name: Dispatch & commit log
   short: dispatch
-  group: core-be
-  folder: rtl/core-backend/dispatch
+  group: backend
+  folder: rtl/backend/dispatch
   owner:
   dv_owner:
   risk: Med
@@ -136,8 +127,8 @@ bundles:
 - slug: issue_queue
   name: 'Issue queue: wakeup & select'
   short: issue queue
-  group: core-be
-  folder: rtl/core-backend/issue_queue
+  group: backend
+  folder: rtl/backend/issue_queue
   owner:
   dv_owner:
   risk: High
@@ -154,8 +145,8 @@ bundles:
 - slug: rob
   name: ROB, retire & flush
   short: ROB
-  group: core-be
-  folder: rtl/core-backend/rob
+  group: backend
+  folder: rtl/backend/rob
   owner:
   dv_owner:
   risk: High
@@ -176,8 +167,8 @@ bundles:
 - slug: prf_bypass
   name: Physical register file & bypass
   short: register file
-  group: core-ex
-  folder: rtl/execute/prf_bypass
+  group: backend
+  folder: rtl/backend/prf_bypass
   owner:
   dv_owner:
   risk: Med
@@ -193,8 +184,8 @@ bundles:
 - slug: int_exec
   name: 'Integer execute: ALU, pipelined mul/div, mispredict detection'
   short: integer execute
-  group: core-ex
-  folder: rtl/execute/int_exec
+  group: backend
+  folder: rtl/backend/int_exec
   owner:
   dv_owner:
   risk: Med
@@ -212,8 +203,8 @@ bundles:
 - slug: csr_trap
   name: CSRs, traps & interrupt tables
   short: CSRs
-  group: core-ex
-  folder: rtl/execute/csr_trap
+  group: backend
+  folder: rtl/backend/csr_trap
   owner:
   dv_owner:
   risk: High
@@ -229,8 +220,8 @@ bundles:
 - slug: perf_trace
   name: Performance counters & trace buffer
   short: performance counters
-  group: core-ex
-  folder: rtl/execute/perf_trace
+  group: backend
+  folder: rtl/backend/perf_trace
   owner:
   dv_owner:
   risk: Med
@@ -253,7 +244,7 @@ bundles:
 - slug: load_queue
   name: Load queue
   short: load queue
-  group: mem
+  group: memory
   folder: rtl/memory/load_queue
   owner:
   dv_owner:
@@ -273,7 +264,7 @@ bundles:
 - slug: store_queue
   name: Store queue
   short: store queue
-  group: mem
+  group: memory
   folder: rtl/memory/store_queue
   owner:
   dv_owner:
@@ -290,7 +281,7 @@ bundles:
 - slug: agu_mmio
   name: AGU, MMIO path & chicken bits
   short: AGU
-  group: mem
+  group: memory
   folder: rtl/memory/agu_mmio
   owner:
   dv_owner:
@@ -313,7 +304,7 @@ bundles:
 - slug: dcache
   name: L1 D-cache
   short: D-cache
-  group: mem
+  group: memory
   folder: rtl/memory/dcache
   owner:
   dv_owner:
@@ -331,7 +322,7 @@ bundles:
 - slug: mem_arbiter
   name: Memory arbiter, main memory & SRAM wrapper
   short: memory arbiter
-  group: mem
+  group: memory
   folder: rtl/memory/mem_arbiter
   owner:
   dv_owner:
@@ -349,8 +340,8 @@ bundles:
 - slug: wishbone
   name: Wishbone bus
   short: Wishbone bus
-  group: plat
-  folder: rtl/platform/wishbone
+  group: soc
+  folder: rtl/soc/wishbone
   owner:
   dv_owner:
   risk: Med
@@ -367,8 +358,8 @@ bundles:
 - slug: clk_rst_boot
   name: Clock, reset & boot
   short: clock, reset & boot
-  group: plat
-  folder: rtl/platform/clk_rst_boot
+  group: soc
+  folder: rtl/soc/clk_rst_boot
   owner:
   dv_owner:
   risk: Med
@@ -385,8 +376,8 @@ bundles:
 - slug: jtag
   name: JTAG debug
   short: JTAG
-  group: plat
-  folder: rtl/platform/jtag
+  group: soc
+  folder: rtl/soc/jtag
   owner:
   dv_owner:
   risk: High
@@ -404,8 +395,8 @@ bundles:
 - slug: gpio_timer
   name: GPIO & timer
   short: GPIO & timer
-  group: periph
-  folder: rtl/peripherals/gpio_timer
+  group: soc
+  folder: rtl/soc/gpio_timer
   owner:
   dv_owner:
   risk: Low
@@ -421,8 +412,8 @@ bundles:
 - slug: uart
   name: UART
   short: UART
-  group: periph
-  folder: rtl/peripherals/uart
+  group: soc
+  folder: rtl/soc/uart
   owner:
   dv_owner:
   risk: Low
@@ -438,7 +429,7 @@ bundles:
 - slug: fpga
   name: FPGA prototype
   short: FPGA prototype
-  group: chip
+  group: soc
   folder: fpga
   owner:
   dv_owner:
@@ -457,8 +448,8 @@ bundles:
 - slug: chip_top
   name: Chip top & integration
   short: chip top
-  group: chip
-  folder: rtl/chip-top/chip_top
+  group: soc
+  folder: rtl/soc/chip_top
   owner:
   dv_owner:
   risk: Med

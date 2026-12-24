@@ -1,10 +1,10 @@
-# Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection
+# Decode & Core Debug Hooks
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Execute & CSRs</b></div>
+<div><span>Group</span><b>Frontend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/execute/int_exec/</code></b></div>
+<div><span>Folder</span><b><code>rtl/frontend/decode/</code></b></div>
 <div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
 <div><span>Stage 1 Due</span><b>Mar 5</b></div>
@@ -12,19 +12,19 @@
 
 ## Scope
 
-ALU, a pipelined multiplier and a divider, branch resolution and mispredict detection, with the predictor update and the mispredict flag to retire.
+The full Stage 1 ISA subset, including multiply/divide and CSR instructions, with an illegal-instruction flag. Then the core's debug hooks: a halt request that stops fetch and lets the ROB drain, resume, single-step (retire one instruction, then halt), and the current PC and halt status readable over the bus.
 
 ## Stub
 
-Due Jan 25: ALU operations, with a behavioral multiply behind the real interface.
+Due Jan 25: ALU and immediate instructions.
 
 ## Later Stages
 
-A faster divider if timing allows.
+Custom instructions if the accelerator couples to the core; the full debug module ([debug module](../../spec/optional/debug_module.md)) builds on these hooks.
 
 ## Depends On
 
-Issue port; writeback to [register file](../../spec/execute/prf_bypass.md); predictor update ([branch predictor](../../spec/core-frontend/bpred.md)); mispredict to [ROB](../../spec/core-backend/rob.md); the ISA subset decision.
+Fetch from [fetch](../../spec/frontend/pc_icache.md); packet to rename; single-step support in retire ([ROB](../../spec/backend/rob.md)); halt and resume from JTAG ([JTAG](../../spec/soc/jtag.md)) through the debug hooks; the ISA subset decision.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

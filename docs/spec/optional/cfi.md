@@ -22,7 +22,7 @@ A research-hook candidate: attacks blocked with it on and off are measurable on 
 
 ## Depends On
 
-Decode ([decode](../../spec/core-frontend/decode.md)), retire ([ROB](../../spec/core-backend/rob.md)), CSRs and traps ([CSRs](../../spec/execute/csr_trap.md)).
+Decode ([decode](../../spec/frontend/decode.md)), retire ([ROB](../../spec/backend/rob.md)), CSRs and traps ([CSRs](../../spec/backend/csr_trap.md)).
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

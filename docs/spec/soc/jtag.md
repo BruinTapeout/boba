@@ -1,33 +1,33 @@
-# Wishbone Bus
+# JTAG Debug
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Platform</b></div>
+<div><span>Group</span><b>SoC</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/platform/wishbone/</code></b></div>
-<div><span>Estimate</span><b>3 weeks</b></div>
-<div><span>Stub Due</span><b>Jan 11</b></div>
-<div><span>Stage 1 Due</span><b>Feb 12</b></div>
+<div><span>Folder</span><b><code>rtl/soc/jtag/</code></b></div>
+<div><span>Estimate</span><b>6 weeks</b></div>
+<div><span>Stub Due</span><b>Jan 25</b></div>
+<div><span>Stage 1 Due</span><b>Mar 5</b></div>
 </div>
 
 !!! note
-    Its model is due Jan 11, two weeks before everyone else's stub. Make this owner the Platform lead.
+    Hardest Platform bundle: give it your strongest person.
 
 ## Scope
 
-Wishbone interconnect, address decode from the memory map, and an error response for unmapped addresses.
+If the minimal JTAG option is chosen: a JTAG TAP that drives the Wishbone bus as a master to load main memory, poke registers and hold or release the core's reset.
 
 ## Stub
 
-Due Jan 11: interface spec and behavioral model.
+Due Jan 25: TAP controller reading an ID register.
 
 ## Later Stages
 
-Formal proofs of the arbiter; more masters if the accelerator joins.
+A full debug module (halt, single-step) in Stage 2, with debug mode in retire.
 
 ## Depends On
 
-Memory map. Everything on the bus depends on this bundle.
+Wishbone master port; path into main memory; pins with PD.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

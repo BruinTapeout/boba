@@ -61,36 +61,33 @@ nav:
 - NDA Boundary: nda.md
 - Bundle Specs:
   - spec/index.md
-  - Core Frontend:
-    - PC Unit & L1 I-Cache: spec/core-frontend/pc_icache.md
-    - 'Branch Predictor: BTB & BHT': spec/core-frontend/bpred.md
-    - Decode & Core Debug Hooks: spec/core-frontend/decode.md
-  - Core Backend:
-    - 'Rename: RAT, Free List & Recovery': spec/core-backend/rename.md
-    - Dispatch & Commit Log: spec/core-backend/dispatch.md
-    - 'Issue Queue: Wakeup & Select': spec/core-backend/issue_queue.md
-    - ROB, Retire & Flush: spec/core-backend/rob.md
-  - Execute & CSRs:
-    - Physical Register File & Bypass: spec/execute/prf_bypass.md
-    - 'Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection': spec/execute/int_exec.md
-    - CSRs, Traps & Interrupt Tables: spec/execute/csr_trap.md
-    - Performance Counters & Trace Buffer: spec/execute/perf_trace.md
+  - Frontend:
+    - PC Unit & L1 I-Cache: spec/frontend/pc_icache.md
+    - 'Branch Predictor: BTB & BHT': spec/frontend/bpred.md
+    - Decode & Core Debug Hooks: spec/frontend/decode.md
+  - Backend:
+    - 'Rename: RAT, Free List & Recovery': spec/backend/rename.md
+    - Dispatch & Commit Log: spec/backend/dispatch.md
+    - 'Issue Queue: Wakeup & Select': spec/backend/issue_queue.md
+    - ROB, Retire & Flush: spec/backend/rob.md
+    - Physical Register File & Bypass: spec/backend/prf_bypass.md
+    - 'Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection': spec/backend/int_exec.md
+    - CSRs, Traps & Interrupt Tables: spec/backend/csr_trap.md
+    - Performance Counters & Trace Buffer: spec/backend/perf_trace.md
   - Memory:
     - Load Queue: spec/memory/load_queue.md
     - Store Queue: spec/memory/store_queue.md
     - AGU, MMIO Path & Chicken Bits: spec/memory/agu_mmio.md
     - L1 D-Cache: spec/memory/dcache.md
     - Memory Arbiter, Main Memory & SRAM Wrapper: spec/memory/mem_arbiter.md
-  - Platform:
-    - Wishbone Bus: spec/platform/wishbone.md
-    - Clock, Reset & Boot: spec/platform/clk_rst_boot.md
-    - JTAG Debug: spec/platform/jtag.md
-  - Peripherals:
-    - GPIO & Timer: spec/peripherals/gpio_timer.md
-    - UART: spec/peripherals/uart.md
-  - Chip Top & FPGA:
-    - FPGA Prototype: spec/chip-top/fpga.md
-    - Chip Top & Integration: spec/chip-top/chip_top.md
+  - SoC:
+    - Wishbone Bus: spec/soc/wishbone.md
+    - Clock, Reset & Boot: spec/soc/clk_rst_boot.md
+    - JTAG Debug: spec/soc/jtag.md
+    - GPIO & Timer: spec/soc/gpio_timer.md
+    - UART: spec/soc/uart.md
+    - FPGA Prototype: spec/soc/fpga.md
+    - Chip Top & Integration: spec/soc/chip_top.md
   - Optional:
     - 'Accelerator: 2:4 Sparse Matmul Engine': spec/optional/sparse_matmul.md
     - I-Cache Next-Line Prefetcher: spec/optional/icache_prefetch.md

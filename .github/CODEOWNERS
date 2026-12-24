@@ -20,29 +20,29 @@
 
 # Per-bundle owners. Uncomment and fill in GitHub usernames as owners are assigned:
 # the bundle owner and the group lead. The DV approval comes from the ruleset.
-# /rtl/core-frontend/pc_icache/                     @owner @group-lead      # PC unit & L1 I-cache
-# /rtl/core-frontend/bpred/                         @owner @group-lead      # Branch predictor: BTB & BHT
-# /rtl/core-frontend/decode/                        @owner @group-lead      # Decode & core debug hooks
-# /rtl/core-backend/rename/                         @owner @group-lead      # Rename: RAT, free list & recovery
-# /rtl/core-backend/dispatch/                       @owner @group-lead      # Dispatch & commit log
-# /rtl/core-backend/issue_queue/                    @owner @group-lead      # Issue queue: wakeup & select
-# /rtl/core-backend/rob/                            @owner @group-lead      # ROB, retire & flush
-# /rtl/execute/prf_bypass/                          @owner @group-lead      # Physical register file & bypass
-# /rtl/execute/int_exec/                            @owner @group-lead      # Integer execute: ALU, pipelined mul/div, mispredict detection
-# /rtl/execute/csr_trap/                            @owner @group-lead      # CSRs, traps & interrupt tables
-# /rtl/execute/perf_trace/                          @owner @group-lead      # Performance counters & trace buffer
+# /rtl/frontend/pc_icache/                          @owner @group-lead      # PC unit & L1 I-cache
+# /rtl/frontend/bpred/                              @owner @group-lead      # Branch predictor: BTB & BHT
+# /rtl/frontend/decode/                             @owner @group-lead      # Decode & core debug hooks
+# /rtl/backend/rename/                              @owner @group-lead      # Rename: RAT, free list & recovery
+# /rtl/backend/dispatch/                            @owner @group-lead      # Dispatch & commit log
+# /rtl/backend/issue_queue/                         @owner @group-lead      # Issue queue: wakeup & select
+# /rtl/backend/rob/                                 @owner @group-lead      # ROB, retire & flush
+# /rtl/backend/prf_bypass/                          @owner @group-lead      # Physical register file & bypass
+# /rtl/backend/int_exec/                            @owner @group-lead      # Integer execute: ALU, pipelined mul/div, mispredict detection
+# /rtl/backend/csr_trap/                            @owner @group-lead      # CSRs, traps & interrupt tables
+# /rtl/backend/perf_trace/                          @owner @group-lead      # Performance counters & trace buffer
 # /rtl/memory/load_queue/                           @owner @group-lead      # Load queue
 # /rtl/memory/store_queue/                          @owner @group-lead      # Store queue
 # /rtl/memory/agu_mmio/                             @owner @group-lead      # AGU, MMIO path & chicken bits
 # /rtl/memory/dcache/                               @owner @group-lead      # L1 D-cache
 # /rtl/memory/mem_arbiter/                          @owner @group-lead      # Memory arbiter, main memory & SRAM wrapper
-# /rtl/platform/wishbone/                           @owner @group-lead      # Wishbone bus
-# /rtl/platform/clk_rst_boot/                       @owner @group-lead      # Clock, reset & boot
-# /rtl/platform/jtag/                               @owner @group-lead      # JTAG debug
-# /rtl/peripherals/gpio_timer/                      @owner @group-lead      # GPIO & timer
-# /rtl/peripherals/uart/                            @owner @group-lead      # UART
+# /rtl/soc/wishbone/                                @owner @group-lead      # Wishbone bus
+# /rtl/soc/clk_rst_boot/                            @owner @group-lead      # Clock, reset & boot
+# /rtl/soc/jtag/                                    @owner @group-lead      # JTAG debug
+# /rtl/soc/gpio_timer/                              @owner @group-lead      # GPIO & timer
+# /rtl/soc/uart/                                    @owner @group-lead      # UART
 # /fpga/                                            @owner @group-lead      # FPGA prototype
-# /rtl/chip-top/chip_top/                           @owner @group-lead      # Chip top & integration
+# /rtl/soc/chip_top/                                @owner @group-lead      # Chip top & integration
 # /rtl/optional/sparse_matmul/                      @owner @group-lead      # Accelerator: 2:4 sparse matmul engine
 # /rtl/optional/icache_prefetch/                    @owner @group-lead      # I-cache next-line prefetcher
 # /rtl/optional/dcache_stride_prefetch/             @owner @group-lead      # D-cache stride prefetcher

@@ -14,7 +14,7 @@
 
 ## Scope
 
-Halt, resume, single-step and register access through the JTAG TAP, on top of [JTAG](../../spec/platform/jtag.md)'s Stage 1 bus master.
+Halt, resume, single-step and register access through the JTAG TAP, on top of [JTAG](../../spec/soc/jtag.md)'s Stage 1 bus master.
 
 ## Later Stages
 
@@ -22,7 +22,7 @@ Hardware breakpoints.
 
 ## Depends On
 
-[JTAG](../../spec/platform/jtag.md)'s TAP; the core debug hooks ([decode](../../spec/core-frontend/decode.md)); debug CSRs ([CSRs](../../spec/execute/csr_trap.md)).
+[JTAG](../../spec/soc/jtag.md)'s TAP; the core debug hooks ([decode](../../spec/frontend/decode.md)); debug CSRs ([CSRs](../../spec/backend/csr_trap.md)).
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

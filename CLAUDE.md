@@ -5,8 +5,8 @@ boba is a student chip: an out-of-order RISC-V core and SoC on a TSMC 180nm shut
 ## Hard rules
 
 1. **NDA.** Never write, paste, summarize or commit anything derived from the TSMC PDK or Muse's NDA material: standard-cell or SRAM macro names, `.lib/.lef/.gds/.sdf/.spef` content, datasheets, DRC/LVS or timing reports from the TSMC flow. If someone pastes such content, stop and say it can't be used here. `infra/scripts/nda_guard.py` runs in CI.
-2. **Architecture belongs to the owners.** Don't choose microarchitecture, structure sizes, widths, protocols or timing for a bundle. Open decisions are GitHub issues labelled `decision`. If a change needs a decision that isn't made, say which one and stop.
-3. **Interfaces between bundles change only with the producer's and every consumer's agreement**, through a PR labelled `spec-change`.
+2. **Architecture belongs to the owners.** Don't choose microarchitecture, structure sizes, widths, protocols or timing for a bundle. If a change needs an architecture decision that hasn't been made, say which one and stop; the chip lead makes the call.
+3. **Interfaces between bundles change only with the producer's and every consumer's agreement**, through a PR whose title starts with `spec-change:` and that tags all of them.
 
 ## Where things are
 

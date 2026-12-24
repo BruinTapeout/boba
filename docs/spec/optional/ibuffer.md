@@ -22,7 +22,7 @@ Wider fetch if counters show the frontend starving the core.
 
 ## Depends On
 
-The [fetch](../../spec/core-frontend/pc_icache.md) to [decode](../../spec/core-frontend/decode.md) boundary; counters from [performance counters](../../spec/execute/perf_trace.md) to measure it.
+The [fetch](../../spec/frontend/pc_icache.md) to [decode](../../spec/frontend/decode.md) boundary; counters from [performance counters](../../spec/backend/perf_trace.md) to measure it.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

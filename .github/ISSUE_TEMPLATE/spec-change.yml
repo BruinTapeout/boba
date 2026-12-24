@@ -1,6 +1,6 @@
 name: Spec change
 description: Change a frozen interface or a bundle's agreed scope
-labels: [spec-change]
+title: "Spec change: "
 body:
   - type: input
     id: iface

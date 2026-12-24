@@ -1,30 +1,30 @@
-# Clock, Reset & Boot
+# Issue Queue: Wakeup & Select
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Platform</b></div>
+<div><span>Group</span><b>Backend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/platform/clk_rst_boot/</code></b></div>
-<div><span>Estimate</span><b>4 weeks</b></div>
+<div><span>Folder</span><b><code>rtl/backend/issue_queue/</code></b></div>
+<div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
-<div><span>Stage 1 Due</span><b>Feb 26</b></div>
+<div><span>Stage 1 Due</span><b>Mar 5</b></div>
 </div>
 
 ## Scope
 
-Reset synchronizers and sequencing, clock input and any dividers, core reset hold and release, and the boot ROM and boot sequence.
+Issue-queue entries, wakeup on tag broadcast, and select per functional unit, including issue of loads and stores to the AGU.
 
 ## Stub
 
-Due Jan 25: reset synchronizers and reset sequencing.
+Due Jan 25: one queue, ALU instructions only.
 
 ## Later Stages
 
-Clock gating, if power matters.
+More queues or wider select as sizes grow.
 
 ## Depends On
 
-Clock source with PD; the boot source decision; reset control from JTAG.
+Allocation from [dispatch](../../spec/backend/dispatch.md); issue port to the units.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

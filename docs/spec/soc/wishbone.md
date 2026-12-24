@@ -1,30 +1,33 @@
-# Issue Queue: Wakeup & Select
+# Wishbone Bus
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Core Backend</b></div>
+<div><span>Group</span><b>SoC</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/core-backend/issue_queue/</code></b></div>
-<div><span>Estimate</span><b>5 weeks</b></div>
-<div><span>Stub Due</span><b>Jan 25</b></div>
-<div><span>Stage 1 Due</span><b>Mar 5</b></div>
+<div><span>Folder</span><b><code>rtl/soc/wishbone/</code></b></div>
+<div><span>Estimate</span><b>3 weeks</b></div>
+<div><span>Stub Due</span><b>Jan 11</b></div>
+<div><span>Stage 1 Due</span><b>Feb 12</b></div>
 </div>
+
+!!! note
+    Its model is due Jan 11, two weeks before everyone else's stub. Make this owner the Platform lead.
 
 ## Scope
 
-Issue-queue entries, wakeup on tag broadcast, and select per functional unit, including issue of loads and stores to the AGU.
+Wishbone interconnect, address decode from the memory map, and an error response for unmapped addresses.
 
 ## Stub
 
-Due Jan 25: one queue, ALU instructions only.
+Due Jan 11: interface spec and behavioral model.
 
 ## Later Stages
 
-More queues or wider select as sizes grow.
+Formal proofs of the arbiter; more masters if the accelerator joins.
 
 ## Depends On
 
-Allocation from [dispatch](../../spec/core-backend/dispatch.md); issue port to the units.
+Memory map. Everything on the bus depends on this bundle.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

@@ -24,7 +24,7 @@ Stage 2: the ordering-violation check that the memory dependence predictor ([mem
 
 ## Depends On
 
-Allocation from [dispatch](../../spec/core-backend/dispatch.md); addresses from the AGU; the store queue; D$ read port; writeback to [register file](../../spec/execute/prf_bypass.md).
+Allocation from [dispatch](../../spec/backend/dispatch.md); addresses from the AGU; the store queue; D$ read port; writeback to [register file](../../spec/backend/prf_bypass.md).
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
