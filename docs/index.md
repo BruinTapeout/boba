@@ -47,10 +47,7 @@ Before you write or paste anything, read the [NDA Boundary](nda.md). It's short,
 
 ```sh
 git clone https://github.com/BruinTapeout/boba.git
-cd boba && make hooks
 ```
-
-`make hooks` stops a commit that contains PDK data before it can leave your machine.
 
 The shared toolchain arrives before kickoff week. Until then, Git is all you need.
 </div>
