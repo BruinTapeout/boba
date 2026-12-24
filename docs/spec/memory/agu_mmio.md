@@ -24,7 +24,7 @@ More bits as optional bundles land.
 
 ## Depends On
 
-Issue port; memory map; queues; head-of-ROB signal from retire ([ROB](../../spec/core-backend/rob.md)); arbiter MMIO port; a disable input in every unit that has a switch; the bit list.
+Issue port; memory map; queues; head-of-ROB signal from retire ([ROB](../../spec/backend/rob.md)); arbiter MMIO port; a disable input in every unit that has a switch; the bit list.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

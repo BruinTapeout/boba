@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Spec and process docs
     url: https://bruintapeout.github.io/boba/
-    about: Read the bundle spec and interface pages before asking.
+    about: Read the Getting Started guide and your bundle's spec page before asking.

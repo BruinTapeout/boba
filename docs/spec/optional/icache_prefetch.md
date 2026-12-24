@@ -22,7 +22,7 @@ Smarter prefetch only if counters show it pays.
 
 ## Depends On
 
-[Fetch](../../spec/core-frontend/pc_icache.md)'s refill path; arbiter; counters from [performance counters](../../spec/execute/perf_trace.md) to measure it.
+[Fetch](../../spec/frontend/pc_icache.md)'s refill path; arbiter; counters from [performance counters](../../spec/backend/perf_trace.md) to measure it.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

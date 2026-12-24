@@ -10,16 +10,14 @@ boba is BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, 
 |---|---|
 | `rtl/<group>/<bundle>/` | RTL for one bundle; its spec page is `docs/spec/<group>/<bundle>.md` |
 | `dv/` | Testbenches, behavioral models, test lists |
-| `sw/` | Startup code, linker scripts, test programs |
-| `fpga/` | FPGA prototype: board wrapper, constraints, scripts |
 | `docs/` | The docs site: getting started, NDA boundary, bundle specs |
 | `infra/` | Plumbing you rarely open: bundle data (`bundles.yaml`), scripts, docs config |
 
 ## Rules that matter on day one
 
 1. **NDA:** nothing derived from the TSMC PDK goes in this repo: no cell names, `.lib`, `.lef`, `.gds`, `.sdf`, SRAM datasheets or reports from the TSMC flow. CI blocks the obvious cases. See [docs/nda.md](docs/nda.md).
-2. **Everything through a PR.** CI must be green; code owners and a DV reviewer approve RTL.
-3. **Architecture decisions are GitHub issues labelled `decision`.** If your change needs one that isn't made, open a Decision issue instead of guessing.
+2. **Everything through a PR.** CI must be green; a lead approves every PR, and DV also approves RTL.
+3. **Don't guess at architecture.** If your change needs a decision that hasn't been made, open a Decision issue and ask the chip lead.
 
 ## Working on the docs
 
@@ -28,4 +26,4 @@ pip install -r infra/requirements-docs.txt
 make docs-serve        # http://127.0.0.1:8000
 ```
 
-The shared toolchain and `make lint` / `make test` arrive before kickoff week.
+To check RTL before you push, install Verilator 5.020 and run `make lint`; CI runs the same check.

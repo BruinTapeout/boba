@@ -49,7 +49,7 @@ Before you write or paste anything, read the [NDA Boundary](nda.md). It's short,
 git clone https://github.com/BruinTapeout/boba.git
 ```
 
-The shared toolchain arrives before kickoff week. Until then, Git is all you need.
+To check RTL before you push, install Verilator 5.020 and run `make lint`. CI runs the same check on every pull request.
 </div>
 
 <div class="boba-step" markdown>
@@ -65,7 +65,7 @@ Your bundle has a page under [Bundle Specs](spec/index.md) with its scope and de
 
 ### Make a Change
 
-Work on a branch and open a pull request titled with your bundle's folder, like `dcache: add refill FSM`. The docs must build and the NDA guard must pass. A lead approves every pull request, DV also approves anything under `rtl/`, and it's squash-merged into `main`.
+Work on a branch and open a pull request titled with your bundle's folder, like `dcache: add refill FSM`. CI lints your RTL, builds the docs and runs the NDA guard. A lead approves every pull request, DV also approves anything under `rtl/`, and it's squash-merged into `main`.
 </div>
 
 </div>
@@ -76,7 +76,5 @@ Work on a branch and open a pull request titled with your bundle's folder, like 
 |---|---|
 | `rtl/<group>/<bundle>/` | RTL for one bundle |
 | `dv/` | Testbenches and behavioral models |
-| `sw/` | Startup code and test programs |
-| `fpga/` | The FPGA prototype |
 | `docs/` | This site |
 | `infra/` | Scripts and configuration you rarely need to open |

@@ -1,10 +1,10 @@
 # Physical Register File & Bypass
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Execute & CSRs</b></div>
+<div><span>Group</span><b>Backend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/execute/prf_bypass/</code></b></div>
+<div><span>Folder</span><b><code>rtl/backend/prf_bypass/</code></b></div>
 <div><span>Estimate</span><b>4 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
 <div><span>Stage 1 Due</span><b>Feb 26</b></div>
@@ -24,7 +24,7 @@ More ports as the width grows.
 
 ## Depends On
 
-Issue port; writebacks from [integer execute](../../spec/execute/int_exec.md) and the load queue.
+Issue port; writebacks from [integer execute](../../spec/backend/int_exec.md) and the load queue.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

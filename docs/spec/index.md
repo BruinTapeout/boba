@@ -3,31 +3,26 @@
 
 Every bundle has a page with its scope and dependencies. Owners fill in the design sections as the work goes.
 
-## Core Frontend
+## Frontend
 
 | Bundle | Owner | Stub | Stage 1 |
 |---|---|---|---|
-| [PC Unit & L1 I-Cache](core-frontend/pc_icache.md) | Unassigned | Jan 25 | Mar 5 |
-| [Branch Predictor: BTB & BHT](core-frontend/bpred.md) | Unassigned | Jan 25 | Feb 26 |
-| [Decode & Core Debug Hooks](core-frontend/decode.md) | Unassigned | Jan 25 | Mar 5 |
+| [PC Unit & L1 I-Cache](frontend/pc_icache.md) | Unassigned | Jan 25 | Mar 5 |
+| [Branch Predictor: BTB & BHT](frontend/bpred.md) | Unassigned | Jan 25 | Feb 26 |
+| [Decode & Core Debug Hooks](frontend/decode.md) | Unassigned | Jan 25 | Mar 5 |
 
-## Core Backend
-
-| Bundle | Owner | Stub | Stage 1 |
-|---|---|---|---|
-| [Rename: RAT, Free List & Recovery](core-backend/rename.md) | Unassigned | Jan 25 | Mar 5 |
-| [Dispatch & Commit Log](core-backend/dispatch.md) | Unassigned | Jan 25 | Mar 5 |
-| [Issue Queue: Wakeup & Select](core-backend/issue_queue.md) | Unassigned | Jan 25 | Mar 5 |
-| [ROB, Retire & Flush](core-backend/rob.md) | Unassigned | Jan 25 | Mar 5 |
-
-## Execute & CSRs
+## Backend
 
 | Bundle | Owner | Stub | Stage 1 |
 |---|---|---|---|
-| [Physical Register File & Bypass](execute/prf_bypass.md) | Unassigned | Jan 25 | Feb 26 |
-| [Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection](execute/int_exec.md) | Unassigned | Jan 25 | Mar 5 |
-| [CSRs, Traps & Interrupt Tables](execute/csr_trap.md) | Unassigned | Jan 25 | Mar 5 |
-| [Performance Counters & Trace Buffer](execute/perf_trace.md) | Unassigned | Jan 25 | Mar 5 |
+| [Rename: RAT, Free List & Recovery](backend/rename.md) | Unassigned | Jan 25 | Mar 5 |
+| [Dispatch & Commit Log](backend/dispatch.md) | Unassigned | Jan 25 | Mar 5 |
+| [Issue Queue: Wakeup & Select](backend/issue_queue.md) | Unassigned | Jan 25 | Mar 5 |
+| [ROB, Retire & Flush](backend/rob.md) | Unassigned | Jan 25 | Mar 5 |
+| [Physical Register File & Bypass](backend/prf_bypass.md) | Unassigned | Jan 25 | Feb 26 |
+| [Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection](backend/int_exec.md) | Unassigned | Jan 25 | Mar 5 |
+| [CSRs, Traps & Interrupt Tables](backend/csr_trap.md) | Unassigned | Jan 25 | Mar 5 |
+| [Performance Counters & Trace Buffer](backend/perf_trace.md) | Unassigned | Jan 25 | Mar 5 |
 
 ## Memory
 
@@ -39,27 +34,17 @@ Every bundle has a page with its scope and dependencies. Owners fill in the desi
 | [L1 D-Cache](memory/dcache.md) | Unassigned | Jan 25 | Mar 5 |
 | [Memory Arbiter, Main Memory & SRAM Wrapper](memory/mem_arbiter.md) | Unassigned | Jan 25 | Feb 26 |
 
-## Platform
+## SoC
 
 | Bundle | Owner | Stub | Stage 1 |
 |---|---|---|---|
-| [Wishbone Bus](platform/wishbone.md) | Unassigned | Jan 11 | Feb 12 |
-| [Clock, Reset & Boot](platform/clk_rst_boot.md) | Unassigned | Jan 25 | Feb 26 |
-| [JTAG Debug](platform/jtag.md) | Unassigned | Jan 25 | Mar 5 |
-
-## Peripherals
-
-| Bundle | Owner | Stub | Stage 1 |
-|---|---|---|---|
-| [GPIO & Timer](peripherals/gpio_timer.md) | Unassigned | Jan 25 | Feb 26 |
-| [UART](peripherals/uart.md) | Unassigned | Jan 25 | Feb 26 |
-
-## Chip Top & FPGA
-
-| Bundle | Owner | Stub | Stage 1 |
-|---|---|---|---|
-| [FPGA Prototype](chip-top/fpga.md) | Unassigned | Jan 25 | Apr 16 |
-| [Chip Top & Integration](chip-top/chip_top.md) | Unassigned |  | Apr 2 |
+| [Wishbone Bus](soc/wishbone.md) | Unassigned | Jan 11 | Feb 12 |
+| [Clock, Reset & Boot](soc/clk_rst_boot.md) | Unassigned | Jan 25 | Feb 26 |
+| [JTAG Debug](soc/jtag.md) | Unassigned | Jan 25 | Mar 5 |
+| [GPIO & Timer](soc/gpio_timer.md) | Unassigned | Jan 25 | Feb 26 |
+| [UART](soc/uart.md) | Unassigned | Jan 25 | Feb 26 |
+| [FPGA Prototype](soc/fpga.md) | Unassigned | Jan 25 | Apr 16 |
+| [Chip Top & Integration](soc/chip_top.md) | Unassigned |  | Apr 2 |
 
 ## Optional
 

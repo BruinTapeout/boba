@@ -24,7 +24,7 @@ Forwarding to loads in Stage 2.
 
 ## Depends On
 
-Allocation from [dispatch](../../spec/core-backend/dispatch.md); addresses from the AGU; retire signal ([ROB](../../spec/core-backend/rob.md)); D$ write port.
+Allocation from [dispatch](../../spec/backend/dispatch.md); addresses from the AGU; retire signal ([ROB](../../spec/backend/rob.md)); D$ write port.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

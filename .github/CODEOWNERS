@@ -1,54 +1,13 @@
-# Code owners for BruinTapeout/boba. The last matching pattern wins.
-# Any one listed owner's approval satisfies a line; the repository ruleset adds the
-# required boba-dv approval on rtl/, so RTL changes need two people.
+# Code owners for BruinTapeout/boba. The main ruleset already requires a lead on every
+# change and DV on rtl/. These lines add one more gate: changes to CI, scripts and repo
+# plumbing also need the infra team, so nobody can loosen the checks in their own PR.
+# The last matching pattern wins.
 
-*                       @BruinTapeout/boba-leads
-/rtl/                   @BruinTapeout/boba-rtl
-/fpga/                  @BruinTapeout/boba-rtl
-/dv/                    @BruinTapeout/boba-dv
-/sw/                    @BruinTapeout/boba-dv @BruinTapeout/boba-rtl
-/docs/                  @BruinTapeout/boba-leads
-/docs/spec/             @BruinTapeout/boba-rtl @BruinTapeout/boba-leads
-/docs/interfaces/       @BruinTapeout/boba-leads
-/docs/decisions.md      @BruinTapeout/boba-leads
-/infra/                 @BruinTapeout/boba-infra
-/infra/bundles.yaml     @BruinTapeout/boba-leads
-/.github/               @BruinTapeout/boba-infra
-/Makefile               @BruinTapeout/boba-infra
-/CLAUDE.md              @BruinTapeout/boba-infra
-/.github/CODEOWNERS     @BruinTapeout/boba-leads
+/.github/              @BruinTapeout/boba-infra
+/infra/                @BruinTapeout/boba-infra
+/Makefile              @BruinTapeout/boba-infra
+/CLAUDE.md             @BruinTapeout/boba-infra
 
-# Per-bundle owners. Uncomment and fill in GitHub usernames as owners are assigned:
-# the bundle owner and the group lead. The DV approval comes from the ruleset.
-# /rtl/core-frontend/pc_icache/                     @owner @group-lead      # PC unit & L1 I-cache
-# /rtl/core-frontend/bpred/                         @owner @group-lead      # Branch predictor: BTB & BHT
-# /rtl/core-frontend/decode/                        @owner @group-lead      # Decode & core debug hooks
-# /rtl/core-backend/rename/                         @owner @group-lead      # Rename: RAT, free list & recovery
-# /rtl/core-backend/dispatch/                       @owner @group-lead      # Dispatch & commit log
-# /rtl/core-backend/issue_queue/                    @owner @group-lead      # Issue queue: wakeup & select
-# /rtl/core-backend/rob/                            @owner @group-lead      # ROB, retire & flush
-# /rtl/execute/prf_bypass/                          @owner @group-lead      # Physical register file & bypass
-# /rtl/execute/int_exec/                            @owner @group-lead      # Integer execute: ALU, pipelined mul/div, mispredict detection
-# /rtl/execute/csr_trap/                            @owner @group-lead      # CSRs, traps & interrupt tables
-# /rtl/execute/perf_trace/                          @owner @group-lead      # Performance counters & trace buffer
-# /rtl/memory/load_queue/                           @owner @group-lead      # Load queue
-# /rtl/memory/store_queue/                          @owner @group-lead      # Store queue
-# /rtl/memory/agu_mmio/                             @owner @group-lead      # AGU, MMIO path & chicken bits
-# /rtl/memory/dcache/                               @owner @group-lead      # L1 D-cache
-# /rtl/memory/mem_arbiter/                          @owner @group-lead      # Memory arbiter, main memory & SRAM wrapper
-# /rtl/platform/wishbone/                           @owner @group-lead      # Wishbone bus
-# /rtl/platform/clk_rst_boot/                       @owner @group-lead      # Clock, reset & boot
-# /rtl/platform/jtag/                               @owner @group-lead      # JTAG debug
-# /rtl/peripherals/gpio_timer/                      @owner @group-lead      # GPIO & timer
-# /rtl/peripherals/uart/                            @owner @group-lead      # UART
-# /fpga/                                            @owner @group-lead      # FPGA prototype
-# /rtl/chip-top/chip_top/                           @owner @group-lead      # Chip top & integration
-# /rtl/optional/sparse_matmul/                      @owner @group-lead      # Accelerator: 2:4 sparse matmul engine
-# /rtl/optional/icache_prefetch/                    @owner @group-lead      # I-cache next-line prefetcher
-# /rtl/optional/dcache_stride_prefetch/             @owner @group-lead      # D-cache stride prefetcher
-# /rtl/optional/debug_module/                       @owner @group-lead      # Full debug module
-# /rtl/optional/cfi/                                @owner @group-lead      # Control-flow integrity: shadow stack & landing pads
-# /rtl/optional/spi/                                @owner @group-lead      # SPI controller
-# /rtl/optional/ibuffer/                            @owner @group-lead      # Instruction buffer (fetch queue)
-# /rtl/optional/mdp/                                @owner @group-lead      # Memory dependence predictor
-# /rtl/optional/dma/                                @owner @group-lead      # DMA engine
+# Bundle data (owners, dates, scope) is the leads' to edit.
+/infra/bundles.yaml    @BruinTapeout/boba-leads
+/.github/CODEOWNERS    @BruinTapeout/boba-leads

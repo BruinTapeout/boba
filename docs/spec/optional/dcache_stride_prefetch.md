@@ -22,7 +22,7 @@ Pairs naturally with the memory dependence predictor for a measured memory-syste
 
 ## Depends On
 
-[D-cache](../../spec/memory/dcache.md)'s refill path; arbiter; load PCs from [load queue](../../spec/memory/load_queue.md); counters from [performance counters](../../spec/execute/perf_trace.md).
+[D-cache](../../spec/memory/dcache.md)'s refill path; arbiter; load PCs from [load queue](../../spec/memory/load_queue.md); counters from [performance counters](../../spec/backend/perf_trace.md).
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

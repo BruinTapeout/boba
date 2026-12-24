@@ -1,10 +1,10 @@
 # ROB, Retire & Flush
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Core Backend</b></div>
+<div><span>Group</span><b>Backend</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/core-backend/rob/</code></b></div>
+<div><span>Folder</span><b><code>rtl/backend/rob/</code></b></div>
 <div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
 <div><span>Stage 1 Due</span><b>Mar 5</b></div>
@@ -12,7 +12,7 @@
 
 ## Scope
 
-Reorder buffer with in-order retire: completion and exception status from the units, mispredict flush at the head, trap entry with [CSRs](../../spec/execute/csr_trap.md), free-list return, the store-retire signal, the head-of-ROB signal [AGU](../../spec/memory/agu_mmio.md) uses for MMIO, single-step and drain support for the debug hooks, and the retire event the commit log ([dispatch](../../spec/core-backend/dispatch.md)) reads.
+Reorder buffer with in-order retire: completion and exception status from the units, mispredict flush at the head, trap entry with [CSRs](../../spec/backend/csr_trap.md), free-list return, the store-retire signal, the head-of-ROB signal [AGU](../../spec/memory/agu_mmio.md) uses for MMIO, single-step and drain support for the debug hooks, and the retire event the commit log ([dispatch](../../spec/backend/dispatch.md)) reads.
 
 ## Stub
 
@@ -24,7 +24,7 @@ Stage 2: flush on a memory-ordering violation for [memory dependence predictor](
 
 ## Depends On
 
-Allocation from [dispatch](../../spec/core-backend/dispatch.md); completion from execute and memory; flush/redirect out; trap reporting; retire event to the commit log.
+Allocation from [dispatch](../../spec/backend/dispatch.md); completion from execute and memory; flush/redirect out; trap reporting; retire event to the commit log.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

@@ -1,24 +1,30 @@
-# Chip Top & Integration
+# Clock, Reset & Boot
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Chip Top & FPGA</b></div>
+<div><span>Group</span><b>SoC</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/chip-top/chip_top/</code></b></div>
-<div><span>Stage 1 Due</span><b>Apr 2</b></div>
+<div><span>Folder</span><b><code>rtl/soc/clk_rst_boot/</code></b></div>
+<div><span>Estimate</span><b>4 weeks</b></div>
+<div><span>Stub Due</span><b>Jan 25</b></div>
+<div><span>Stage 1 Due</span><b>Feb 26</b></div>
 </div>
 
 ## Scope
 
-Owned by the chip lead, who also steps into whichever bundle falls behind: the chip top, the pad-facing ports with PD, integration of every group, and the M5 test.
+Reset synchronizers and sequencing, clock input and any dividers, core reset hold and release, and the boot ROM and boot sequence.
+
+## Stub
+
+Due Jan 25: reset synchronizers and reset sequencing.
 
 ## Later Stages
 
-Integration of any Stage 2 features that pass the gate.
+Clock gating, if power matters.
 
 ## Depends On
 
-Every group's Stage 1 RTL; pad plan from PD.
+Clock source with PD; the boot source decision; reset control from JTAG.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

@@ -22,7 +22,7 @@ Scatter-gather descriptors; feeding the accelerator ([accelerator](../../spec/op
 
 ## Depends On
 
-A master port on Wishbone with arbitration from [Wishbone bus](../../spec/platform/wishbone.md); main memory through the arbiter; an interrupt line; a D-cache flush or an uncached region ([D-cache](../../spec/memory/dcache.md)).
+A master port on Wishbone with arbitration from [Wishbone bus](../../spec/soc/wishbone.md); main memory through the arbiter; an interrupt line; a D-cache flush or an uncached region ([D-cache](../../spec/memory/dcache.md)).
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 

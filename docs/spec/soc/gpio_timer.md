@@ -1,33 +1,30 @@
-# Rename: RAT, Free List & Recovery
+# GPIO & Timer
 
 <div class="bundle-meta">
-<div><span>Group</span><b>Core Backend</b></div>
+<div><span>Group</span><b>SoC</b></div>
 <div><span>Owner</span><b>Unassigned</b></div>
 <div><span>DV Owner</span><b>Unassigned</b></div>
-<div><span>Folder</span><b><code>rtl/core-backend/rename/</code></b></div>
-<div><span>Estimate</span><b>5 weeks</b></div>
+<div><span>Folder</span><b><code>rtl/soc/gpio_timer/</code></b></div>
+<div><span>Estimate</span><b>3 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>
-<div><span>Stage 1 Due</span><b>Mar 5</b></div>
+<div><span>Stage 1 Due</span><b>Feb 26</b></div>
 </div>
-
-!!! note
-    If another person joins, split this next: RAT and recovery, then free list.
 
 ## Scope
 
-Register alias table, free list, rename logic and RAT recovery on a flush at retire.
+Wishbone slaves with generated registers: GPIO direction and data, and a timer with compare and an interrupt.
 
 ## Stub
 
-Due Jan 25: RAT and free list for ALU instructions.
+Due Jan 25: registers readable and writable over the bus model.
 
 ## Later Stages
 
-Checkpointed recovery for early redirect.
+Owner moves to PD around April.
 
 ## Depends On
 
-Packet from decode; free-list return from retire ([ROB](../../spec/core-backend/rob.md)); stall from dispatch; flush.
+Peripheral interface standard; bus model; interrupt line.
 
 <!-- Everything below is written by the bundle owner and reviewed by the group lead. -->
 
