@@ -25,7 +25,7 @@ boba is fabricated on TSMC's 180nm process through Muse Semiconductor. Everyone 
 
 Two checks catch mistakes before they spread:
 
-- **On the UCLA server:** a pre-commit check, on for every account, refuses any commit containing PDK file types or known PDK markers. That's where the PDK lives, so that's where it matters most: anything pushed to a public repository is public at once, even on a branch.
+- **On the UCLA server:** a pre-commit check, which the server admin turns on for every account, refuses any commit containing PDK file types or known PDK markers. That's where the PDK lives, so that's where it matters most: anything pushed to a public repository is public at once, even on a branch.
 - **On GitHub:** every pull request runs the same NDA guard. Neither check catches every mistake, so The Rule above is what counts.
 
 ## If Something Slips Through

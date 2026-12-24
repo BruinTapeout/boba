@@ -69,8 +69,7 @@ def linked(data, text, from_dir):
         b = data["bmap"][m.group(1)]
         rel = Path("../" * len(from_dir.parts)) / spec_path(data, b).relative_to("docs")
         name = b["short"]
-        start = m.start() == 0 or text[:m.start()].rstrip().endswith((".", ":", ";"))
-        if start and m.start() == 0:
+        if m.start() == 0:
             name = name[0].upper() + name[1:]
         return f"[{name}]({rel.as_posix()})"
     return REF.sub(rep, text or "")

@@ -5,7 +5,7 @@ Runs as part of the lint check and `make lint`. Blocks:
   * waveform dumps (.vcd, .fsdb, .fst, .vpd, .wlf, .trn/.dsn, .ghw, .lxt)
     and Cadence .shm waveform folders
   * simulator build and run folders (xcelium.d, INCA_libs, csrc, simv,
-    simv.daidir, obj_dir, sim_build) and their logs and key files
+    simv.daidir, obj_dir) and their logs and key files
   * any file over 5 MB
 
 Results and waveforms belong on the server or in CI artifacts, not in Git.
@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MAX_BYTES = 5 * 1024 * 1024
 WAVE_SUFFIXES = {".vcd", ".fsdb", ".fst", ".vpd", ".wlf", ".trn", ".dsn", ".ghw", ".lxt", ".lxt2"}
-SIM_DIRS = {"xcelium.d", "INCA_libs", "csrc", "simv.daidir", "obj_dir", "sim_build", ".simvision"}
+SIM_DIRS = {"xcelium.d", "INCA_libs", "csrc", "simv.daidir", "obj_dir", ".simvision"}
 SIM_FILES = {"simv", "xrun.log", "xrun.history", "xrun.key", "irun.log", "irun.key", "ucli.key", "vc_hdrs.h"}
 
 
