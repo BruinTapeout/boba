@@ -23,7 +23,12 @@ boba is fabricated on TSMC's 180nm process through Muse Semiconductor. Everyone 
 
 ## How It's Checked
 
-Every pull request runs the NDA guard, which rejects PDK file types and text that matches known PDK markers. It catches obvious mistakes, not every mistake, so The Rule above is what counts.
+Two checks catch mistakes before they spread:
+
+- **On your machine:** `make hooks` installs a pre-commit check that refuses any commit containing PDK file types or known PDK markers. On the UCLA server it is on for every account.
+- **On GitHub:** every pull request runs the same NDA guard.
+
+The local check matters most: anything pushed to a public repository is public at once, even on a branch. Neither check catches every mistake, so The Rule above is what counts.
 
 ## If Something Slips Through
 
