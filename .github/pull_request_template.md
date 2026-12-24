@@ -6,6 +6,6 @@
 ## Checklist
 - [ ] Spec page updated if ports, behavior or timing changed
 - [ ] If this changes an interface between bundles: title starts with `spec-change:`, and the producer and every consumer are tagged
-- [ ] Tests added or updated; smoke test passes locally
+- [ ] `make lint` passes locally; tests added or updated
 - [ ] Nothing derived from the TSMC PDK (see docs/nda.md)
 - [ ] DV owner requested as a reviewer
