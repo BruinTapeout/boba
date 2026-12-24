@@ -13,7 +13,7 @@ boba is BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, 
 | `sw/` | Startup code, linker scripts, test programs |
 | `fpga/` | FPGA prototype: board wrapper, constraints, scripts |
 | `docs/` | The docs site: getting started, NDA boundary, bundle specs |
-| `infra/` | Plumbing you rarely open: bundle data (`bundles.yaml`), scripts, docs config, open flows |
+| `infra/` | Plumbing you rarely open: bundle data (`bundles.yaml`), scripts, docs config |
 
 ## Rules that matter on day one
 

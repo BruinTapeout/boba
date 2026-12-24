@@ -1,7 +1,6 @@
 #!/bin/sh
 # boba pre-commit hook: refuse commits that contain anything derived from the TSMC PDK.
-# Install in your clone with `make hooks`. On the UCLA server, the admin can enable it for
-# every account at once:  git config --system core.hooksPath /path/to/boba/infra/hooks
+# Meant for the UCLA server, where the PDK lives. The admin enables it for every account:  git config --system core.hooksPath /path/to/boba/infra/hooks
 # Repos without infra/scripts/nda_guard.py (anything that isn't boba) are left alone.
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 guard="$root/infra/scripts/nda_guard.py"
