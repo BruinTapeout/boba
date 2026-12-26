@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build boba's bundle spec pages and site navigation from infra/bundles.yaml.
 
-  * The bundle index and the nav block in infra/mkdocs.yml are regenerated
-    every run. Don't edit them by hand.
+  * The bundle index, the nav block in infra/mkdocs.yml and the bundle list the
+    Regressions page reads (docs/assets/bundles.json) are regenerated every run.
+    Don't edit them by hand.
   * Each bundle's spec page is written only if it's missing. After that it
     belongs to its owner and this script never touches it again.
 
@@ -11,6 +12,7 @@ Usage:
   python3 infra/scripts/gen_docs.py --check  # exit 1 if anything generated is stale or missing
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -116,7 +118,7 @@ def bundle_page(data, b):
 # ---------- regenerated every run ----------
 
 def spec_index(data):
-    out = [MARK, "# Bundle Specs", "",
+    out = ["---", "title: Bundle Specs", "---", "", MARK, "# Bundle Specs", "",
            "Every bundle has a page with its scope and dependencies. Owners fill in the design sections as the work goes.", ""]
     for g in data["groups"]:
         opt = g["key"] == "opt"
@@ -135,9 +137,17 @@ def nav(data):
     groups = [{title(g["name"]): [{title(b["name"]): spec_path(data, b).relative_to("docs").as_posix()}
                                   for b in data["bundles"] if b["group"] == g["key"]]}
               for g in data["groups"]]
-    tree = [{"Getting Started": "index.md"}, {"NDA Boundary": "nda.md"},
+    tree = [{"Getting Started": "index.md"}, {"NDA Boundary": "nda.md"}, {"Regressions": "regressions.md"},
             {"Bundle Specs": ["spec/index.md", *groups]}]
     return yaml.safe_dump({"nav": tree}, sort_keys=False, allow_unicode=True, width=200)
+
+
+def bundles_json(data):
+    """The bundle list the Regressions page uses to name, group and link each result."""
+    rows = [{"slug": b["slug"], "name": title(b["name"]), "group": title(data["gmap"][b["group"]]["name"]),
+             "page": spec_path(data, b).relative_to("docs").with_suffix("").as_posix() + "/"}
+            for g in data["groups"] for b in data["bundles"] if b["group"] == g["key"]]
+    return json.dumps(rows, indent=1) + "\n"
 
 
 def with_nav(data):
@@ -155,7 +165,8 @@ def main():
     args = ap.parse_args()
     data = load()
 
-    always = {MKDOCS: with_nav(data), Path("docs/spec/index.md"): spec_index(data)}
+    always = {MKDOCS: with_nav(data), Path("docs/spec/index.md"): spec_index(data),
+              Path("docs/assets/bundles.json"): bundles_json(data)}
     once = {spec_path(data, b): bundle_page(data, b) for b in data["bundles"]}
 
     problems, wrote = [], 0
