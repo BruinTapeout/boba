@@ -42,9 +42,6 @@ theme:
 extra_css:
   - assets/boba.css
 
-extra_javascript:
-  - assets/regress.js
-
 plugins:
   - search
 
@@ -62,7 +59,6 @@ markdown_extensions:
 nav:
 - Getting Started: index.md
 - NDA Boundary: nda.md
-- Regressions: regressions.md
 - Bundle Specs:
   - spec/index.md
   - Frontend:
