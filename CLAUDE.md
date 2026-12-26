@@ -10,7 +10,7 @@ boba is a student chip: an out-of-order RISC-V core and SoC on a TSMC 180nm shut
 
 ## Where things are
 
-- Bundle data (names, owners, dates, scope): `infra/bundles.yaml`. Regenerate index pages with `make docs`.
+- Bundle data (names, dates, scope): `infra/bundles.yaml`. Regenerate index pages with `make docs`.
 - Bundle RTL: `rtl/<group>/<bundle>/`; its spec: `docs/spec/<group>/<bundle>.md`.
 - Scripts and docs config: `infra/`.
 

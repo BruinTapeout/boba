@@ -81,8 +81,7 @@ def bundle_page(data, b):
     g = data["gmap"][b["group"]]
     here = spec_path(data, b).parent.relative_to("docs")
     opt = b["group"] == "opt"
-    facts = [("Group", title(g["name"])), ("Owner", b.get("owner") or "Unassigned"),
-             ("DV Owner", b.get("dv_owner") or "Unassigned"), ("Folder", f"<code>{b['folder']}/</code>")]
+    facts = [("Group", title(g["name"])), ("Folder", f"<code>{b['folder']}/</code>")]
     if b.get("estimate_weeks"):
         facts.append(("Estimate", f"{b['estimate_weeks']} weeks"))
     if b.get("stub"):
@@ -122,12 +121,12 @@ def spec_index(data):
     for g in data["groups"]:
         opt = g["key"] == "opt"
         out += [f"## {title(g['name'])}", "",
-                "| Bundle | Owner | Earliest Start | Feature Complete |" if opt else "| Bundle | Owner | Stub | Stage 1 |",
-                "|---|---|---|---|"]
+                "| Bundle | Earliest Start | Feature Complete |" if opt else "| Bundle | Stub | Stage 1 |",
+                "|---|---|---|"]
         for b in (b for b in data["bundles"] if b["group"] == g["key"]):
             p = spec_path(data, b).relative_to("docs/spec").as_posix()
             mid = fmt(b.get("start")) if opt else (fmt(b["stub"]["due"]) if b.get("stub") else "")
-            out.append(f"| [{title(b['name'])}]({p}) | {b.get('owner') or 'Unassigned'} | {mid} | {fmt(b.get('due'))} |")
+            out.append(f"| [{title(b['name'])}]({p}) | {mid} | {fmt(b.get('due'))} |")
         out.append("")
     return "\n".join(out)
 

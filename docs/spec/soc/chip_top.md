@@ -2,8 +2,6 @@
 
 <div class="bundle-meta">
 <div><span>Group</span><b>SoC</b></div>
-<div><span>Owner</span><b>Unassigned</b></div>
-<div><span>DV Owner</span><b>Unassigned</b></div>
 <div><span>Folder</span><b><code>rtl/soc/chip_top/</code></b></div>
 <div><span>Stage 1 Due</span><b>Apr 2</b></div>
 </div>

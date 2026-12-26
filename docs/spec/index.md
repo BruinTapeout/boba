@@ -5,57 +5,57 @@ Every bundle has a page with its scope and dependencies. Owners fill in the desi
 
 ## Frontend
 
-| Bundle | Owner | Stub | Stage 1 |
-|---|---|---|---|
-| [PC Unit & L1 I-Cache](frontend/pc_icache.md) | Unassigned | Jan 25 | Mar 5 |
-| [Branch Predictor: BTB & BHT](frontend/bpred.md) | Unassigned | Jan 25 | Feb 26 |
-| [Decode & Core Debug Hooks](frontend/decode.md) | Unassigned | Jan 25 | Mar 5 |
+| Bundle | Stub | Stage 1 |
+|---|---|---|
+| [PC Unit & L1 I-Cache](frontend/pc_icache.md) | Jan 25 | Mar 5 |
+| [Branch Predictor: BTB & BHT](frontend/bpred.md) | Jan 25 | Feb 26 |
+| [Decode & Core Debug Hooks](frontend/decode.md) | Jan 25 | Mar 5 |
 
 ## Backend
 
-| Bundle | Owner | Stub | Stage 1 |
-|---|---|---|---|
-| [Rename: RAT, Free List & Recovery](backend/rename.md) | Unassigned | Jan 25 | Mar 5 |
-| [Dispatch & Commit Log](backend/dispatch.md) | Unassigned | Jan 25 | Mar 5 |
-| [Issue Queue: Wakeup & Select](backend/issue_queue.md) | Unassigned | Jan 25 | Mar 5 |
-| [ROB, Retire & Flush](backend/rob.md) | Unassigned | Jan 25 | Mar 5 |
-| [Physical Register File & Bypass](backend/prf_bypass.md) | Unassigned | Jan 25 | Feb 26 |
-| [Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection](backend/int_exec.md) | Unassigned | Jan 25 | Mar 5 |
-| [CSRs, Traps & Interrupt Tables](backend/csr_trap.md) | Unassigned | Jan 25 | Mar 5 |
-| [Performance Counters & Trace Buffer](backend/perf_trace.md) | Unassigned | Jan 25 | Mar 5 |
+| Bundle | Stub | Stage 1 |
+|---|---|---|
+| [Rename: RAT, Free List & Recovery](backend/rename.md) | Jan 25 | Mar 5 |
+| [Dispatch & Commit Log](backend/dispatch.md) | Jan 25 | Mar 5 |
+| [Issue Queue: Wakeup & Select](backend/issue_queue.md) | Jan 25 | Mar 5 |
+| [ROB, Retire & Flush](backend/rob.md) | Jan 25 | Mar 5 |
+| [Physical Register File & Bypass](backend/prf_bypass.md) | Jan 25 | Feb 26 |
+| [Integer Execute: ALU, Pipelined Mul/Div, Mispredict Detection](backend/int_exec.md) | Jan 25 | Mar 5 |
+| [CSRs, Traps & Interrupt Tables](backend/csr_trap.md) | Jan 25 | Mar 5 |
+| [Performance Counters & Trace Buffer](backend/perf_trace.md) | Jan 25 | Mar 5 |
 
 ## Memory
 
-| Bundle | Owner | Stub | Stage 1 |
-|---|---|---|---|
-| [Load Queue](memory/load_queue.md) | Unassigned | Jan 25 | Mar 5 |
-| [Store Queue](memory/store_queue.md) | Unassigned | Jan 25 | Mar 5 |
-| [AGU, MMIO Path & Chicken Bits](memory/agu_mmio.md) | Unassigned | Jan 25 | Mar 5 |
-| [L1 D-Cache](memory/dcache.md) | Unassigned | Jan 25 | Mar 5 |
-| [Memory Arbiter, Main Memory & SRAM Wrapper](memory/mem_arbiter.md) | Unassigned | Jan 25 | Feb 26 |
+| Bundle | Stub | Stage 1 |
+|---|---|---|
+| [Load Queue](memory/load_queue.md) | Jan 25 | Mar 5 |
+| [Store Queue](memory/store_queue.md) | Jan 25 | Mar 5 |
+| [AGU, MMIO Path & Chicken Bits](memory/agu_mmio.md) | Jan 25 | Mar 5 |
+| [L1 D-Cache](memory/dcache.md) | Jan 25 | Mar 5 |
+| [Memory Arbiter, Main Memory & SRAM Wrapper](memory/mem_arbiter.md) | Jan 25 | Feb 26 |
 
 ## SoC
 
-| Bundle | Owner | Stub | Stage 1 |
-|---|---|---|---|
-| [Wishbone Bus](soc/wishbone.md) | Unassigned | Jan 11 | Feb 12 |
-| [Clock, Reset & Boot](soc/clk_rst_boot.md) | Unassigned | Jan 25 | Feb 26 |
-| [JTAG Debug](soc/jtag.md) | Unassigned | Jan 25 | Mar 5 |
-| [GPIO & Timer](soc/gpio_timer.md) | Unassigned | Jan 25 | Feb 26 |
-| [UART](soc/uart.md) | Unassigned | Jan 25 | Feb 26 |
-| [FPGA Prototype](soc/fpga.md) | Unassigned | Jan 25 | Apr 16 |
-| [Chip Top & Integration](soc/chip_top.md) | Unassigned |  | Apr 2 |
+| Bundle | Stub | Stage 1 |
+|---|---|---|
+| [Wishbone Bus](soc/wishbone.md) | Jan 11 | Feb 12 |
+| [Clock, Reset & Boot](soc/clk_rst_boot.md) | Jan 25 | Feb 26 |
+| [JTAG Debug](soc/jtag.md) | Jan 25 | Mar 5 |
+| [GPIO & Timer](soc/gpio_timer.md) | Jan 25 | Feb 26 |
+| [UART](soc/uart.md) | Jan 25 | Feb 26 |
+| [FPGA Prototype](soc/fpga.md) | Jan 25 | Apr 16 |
+| [Chip Top & Integration](soc/chip_top.md) |  | Apr 2 |
 
 ## Optional
 
-| Bundle | Owner | Earliest Start | Feature Complete |
-|---|---|---|---|
-| [Accelerator: 2:4 Sparse Matmul Engine](optional/sparse_matmul.md) | Unassigned | Mar 8 | Apr 16 |
-| [I-Cache Next-Line Prefetcher](optional/icache_prefetch.md) | Unassigned | Mar 8 | Apr 16 |
-| [D-Cache Stride Prefetcher](optional/dcache_stride_prefetch.md) | Unassigned | Mar 8 | Apr 16 |
-| [Full Debug Module](optional/debug_module.md) | Unassigned | Mar 8 | Apr 16 |
-| [Control-Flow Integrity: Shadow Stack & Landing Pads](optional/cfi.md) | Unassigned | Mar 8 | Apr 16 |
-| [SPI Controller](optional/spi.md) | Unassigned | Mar 8 | Apr 16 |
-| [Instruction Buffer (Fetch Queue)](optional/ibuffer.md) | Unassigned | Mar 8 | Apr 16 |
-| [Memory Dependence Predictor](optional/mdp.md) | Unassigned | Mar 8 | Apr 16 |
-| [DMA Engine](optional/dma.md) | Unassigned | Mar 8 | Apr 16 |
+| Bundle | Earliest Start | Feature Complete |
+|---|---|---|
+| [Accelerator: 2:4 Sparse Matmul Engine](optional/sparse_matmul.md) | Mar 8 | Apr 16 |
+| [I-Cache Next-Line Prefetcher](optional/icache_prefetch.md) | Mar 8 | Apr 16 |
+| [D-Cache Stride Prefetcher](optional/dcache_stride_prefetch.md) | Mar 8 | Apr 16 |
+| [Full Debug Module](optional/debug_module.md) | Mar 8 | Apr 16 |
+| [Control-Flow Integrity: Shadow Stack & Landing Pads](optional/cfi.md) | Mar 8 | Apr 16 |
+| [SPI Controller](optional/spi.md) | Mar 8 | Apr 16 |
+| [Instruction Buffer (Fetch Queue)](optional/ibuffer.md) | Mar 8 | Apr 16 |
+| [Memory Dependence Predictor](optional/mdp.md) | Mar 8 | Apr 16 |
+| [DMA Engine](optional/dma.md) | Mar 8 | Apr 16 |

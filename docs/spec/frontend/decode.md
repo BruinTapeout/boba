@@ -2,8 +2,6 @@
 
 <div class="bundle-meta">
 <div><span>Group</span><b>Frontend</b></div>
-<div><span>Owner</span><b>Unassigned</b></div>
-<div><span>DV Owner</span><b>Unassigned</b></div>
 <div><span>Folder</span><b><code>rtl/frontend/decode/</code></b></div>
 <div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 25</b></div>

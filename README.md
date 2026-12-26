@@ -17,7 +17,7 @@ boba is BruinTapeout's 2026–27 chip: an out-of-order RISC-V core with caches, 
 
 1. **NDA:** nothing derived from the TSMC PDK goes in this repo: no cell names, `.lib`, `.lef`, `.gds`, `.sdf`, SRAM datasheets or reports from the TSMC flow. CI blocks the obvious cases. See [docs/nda.md](docs/nda.md).
 2. **Everything through a PR.** CI must be green; a lead approves every PR, and DV also approves RTL.
-3. **Don't guess at architecture.** If your change needs a decision that hasn't been made, open a Decision issue and ask the chip lead.
+3. **Don't guess at architecture.** If your change needs a decision that hasn't been made, ask the chip lead before building on a guess.
 
 ## Working on the docs
 

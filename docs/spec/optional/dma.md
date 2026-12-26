@@ -2,8 +2,6 @@
 
 <div class="bundle-meta">
 <div><span>Group</span><b>Optional</b></div>
-<div><span>Owner</span><b>Unassigned</b></div>
-<div><span>DV Owner</span><b>Unassigned</b></div>
 <div><span>Folder</span><b><code>rtl/optional/dma/</code></b></div>
 <div><span>Estimate</span><b>5 weeks</b></div>
 <div><span>Feature Complete</span><b>Apr 16</b></div>

@@ -23,8 +23,6 @@ bundles:
   short: fetch
   group: frontend
   folder: rtl/frontend/pc_icache
-  owner:
-  dv_owner:
   estimate_weeks: 6
   start: '2027-01-04'
   due: '2027-03-05'
@@ -41,8 +39,6 @@ bundles:
   short: branch predictor
   group: frontend
   folder: rtl/frontend/bpred
-  owner:
-  dv_owner:
   estimate_weeks: 3
   start: '2027-01-04'
   due: '2027-02-26'
@@ -63,8 +59,6 @@ bundles:
   short: decode
   group: frontend
   folder: rtl/frontend/decode
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -83,8 +77,6 @@ bundles:
   short: rename
   group: backend
   folder: rtl/backend/rename
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -100,8 +92,6 @@ bundles:
   short: dispatch
   group: backend
   folder: rtl/backend/dispatch
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -123,8 +113,6 @@ bundles:
   short: issue queue
   group: backend
   folder: rtl/backend/issue_queue
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -140,8 +128,6 @@ bundles:
   short: ROB
   group: backend
   folder: rtl/backend/rob
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -161,8 +147,6 @@ bundles:
   short: register file
   group: backend
   folder: rtl/backend/prf_bypass
-  owner:
-  dv_owner:
   estimate_weeks: 4
   start: '2027-01-04'
   due: '2027-02-26'
@@ -177,8 +161,6 @@ bundles:
   short: integer execute
   group: backend
   folder: rtl/backend/int_exec
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -195,8 +177,6 @@ bundles:
   short: CSRs
   group: backend
   folder: rtl/backend/csr_trap
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -211,8 +191,6 @@ bundles:
   short: performance counters
   group: backend
   folder: rtl/backend/perf_trace
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -234,8 +212,6 @@ bundles:
   short: load queue
   group: memory
   folder: rtl/memory/load_queue
-  owner:
-  dv_owner:
   estimate_weeks: 4
   start: '2027-01-04'
   due: '2027-03-05'
@@ -253,8 +229,6 @@ bundles:
   short: store queue
   group: memory
   folder: rtl/memory/store_queue
-  owner:
-  dv_owner:
   estimate_weeks: 4
   start: '2027-01-04'
   due: '2027-03-05'
@@ -269,8 +243,6 @@ bundles:
   short: AGU
   group: memory
   folder: rtl/memory/agu_mmio
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -291,8 +263,6 @@ bundles:
   short: D-cache
   group: memory
   folder: rtl/memory/dcache
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-01-04'
   due: '2027-03-05'
@@ -308,8 +278,6 @@ bundles:
   short: memory arbiter
   group: memory
   folder: rtl/memory/mem_arbiter
-  owner:
-  dv_owner:
   estimate_weeks: 4
   start: '2027-01-04'
   due: '2027-02-26'
@@ -325,8 +293,6 @@ bundles:
   short: Wishbone bus
   group: soc
   folder: rtl/soc/wishbone
-  owner:
-  dv_owner:
   estimate_weeks: 3
   start: '2027-01-04'
   due: '2027-02-12'
@@ -342,8 +308,6 @@ bundles:
   short: clock, reset & boot
   group: soc
   folder: rtl/soc/clk_rst_boot
-  owner:
-  dv_owner:
   estimate_weeks: 4
   start: '2027-01-04'
   due: '2027-02-26'
@@ -359,8 +323,6 @@ bundles:
   short: JTAG
   group: soc
   folder: rtl/soc/jtag
-  owner:
-  dv_owner:
   estimate_weeks: 6
   start: '2027-01-04'
   due: '2027-03-05'
@@ -377,8 +339,6 @@ bundles:
   short: GPIO & timer
   group: soc
   folder: rtl/soc/gpio_timer
-  owner:
-  dv_owner:
   estimate_weeks: 3
   start: '2027-01-04'
   due: '2027-02-26'
@@ -393,8 +353,6 @@ bundles:
   short: UART
   group: soc
   folder: rtl/soc/uart
-  owner:
-  dv_owner:
   estimate_weeks: 3
   start: '2027-01-04'
   due: '2027-02-26'
@@ -409,8 +367,6 @@ bundles:
   short: FPGA prototype
   group: soc
   folder: fpga
-  owner:
-  dv_owner:
   estimate_weeks: 6
   start: '2027-01-04'
   due: '2027-04-16'
@@ -427,8 +383,6 @@ bundles:
   short: chip top
   group: soc
   folder: rtl/soc/chip_top
-  owner:
-  dv_owner:
   estimate_weeks: 0
   start: '2027-02-01'
   due: '2027-04-02'
@@ -441,8 +395,6 @@ bundles:
   short: accelerator
   group: opt
   folder: rtl/optional/sparse_matmul
-  owner:
-  dv_owner:
   estimate_weeks: 8
   start: '2027-03-08'
   due: '2027-04-16'
@@ -456,8 +408,6 @@ bundles:
   short: I-cache prefetcher
   group: opt
   folder: rtl/optional/icache_prefetch
-  owner:
-  dv_owner:
   estimate_weeks: 3
   start: '2027-03-08'
   due: '2027-04-16'
@@ -469,8 +419,6 @@ bundles:
   short: D-cache prefetcher
   group: opt
   folder: rtl/optional/dcache_stride_prefetch
-  owner:
-  dv_owner:
   estimate_weeks: 4
   start: '2027-03-08'
   due: '2027-04-16'
@@ -482,8 +430,6 @@ bundles:
   short: debug module
   group: opt
   folder: rtl/optional/debug_module
-  owner:
-  dv_owner:
   estimate_weeks: 6
   start: '2027-03-08'
   due: '2027-04-16'
@@ -495,8 +441,6 @@ bundles:
   short: CFI
   group: opt
   folder: rtl/optional/cfi
-  owner:
-  dv_owner:
   estimate_weeks: 6
   start: '2027-03-08'
   due: '2027-04-16'
@@ -509,8 +453,6 @@ bundles:
   short: SPI
   group: opt
   folder: rtl/optional/spi
-  owner:
-  dv_owner:
   estimate_weeks: 3
   start: '2027-03-08'
   due: '2027-04-16'
@@ -522,8 +464,6 @@ bundles:
   short: instruction buffer
   group: opt
   folder: rtl/optional/ibuffer
-  owner:
-  dv_owner:
   estimate_weeks: 3
   start: '2027-03-08'
   due: '2027-04-16'
@@ -536,8 +476,6 @@ bundles:
   short: memory dependence predictor
   group: opt
   folder: rtl/optional/mdp
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-03-08'
   due: '2027-04-16'
@@ -551,8 +489,6 @@ bundles:
   short: DMA
   group: opt
   folder: rtl/optional/dma
-  owner:
-  dv_owner:
   estimate_weeks: 5
   start: '2027-03-08'
   due: '2027-04-16'
