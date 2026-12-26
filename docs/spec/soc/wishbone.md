@@ -2,8 +2,6 @@
 
 <div class="bundle-meta">
 <div><span>Group</span><b>SoC</b></div>
-<div><span>Owner</span><b>Unassigned</b></div>
-<div><span>DV Owner</span><b>Unassigned</b></div>
 <div><span>Folder</span><b><code>rtl/soc/wishbone/</code></b></div>
 <div><span>Estimate</span><b>3 weeks</b></div>
 <div><span>Stub Due</span><b>Jan 11</b></div>
