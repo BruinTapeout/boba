@@ -21,6 +21,7 @@ simv.daidir/
 *.history
 .simvision/
 *.log
+scratch/
 
 # PDK-derived files never belong here (infra/scripts/nda_guard.py also blocks them)
 *.lib

@@ -1,0 +1,9 @@
+// Every testbench in the nightly regression. Add yours to use_cfgs.
+{
+  name: boba
+  flow: sim
+  import_cfgs: ["{proj_root}/dv/dvsim/common_sim_cfg.hjson"]
+  use_cfgs: [
+    "{proj_root}/dv/smoke/smoke_sim_cfg.hjson"
+  ]
+}
