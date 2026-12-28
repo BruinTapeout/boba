@@ -1,0 +1,72 @@
+// Copyright lowRISC contributors (OpenTitan project).
+// Licensed under the Apache License, Version 2.0, see LICENSE in this folder for details.
+// SPDX-License-Identifier: Apache-2.0
+// Modified for boba.
+
+// Shared by every bundle. Each testbench's hjson imports this file.
+{
+  flow:           sim
+  tool:           xcelium
+  project:        boba
+  flow_makefile:  "{proj_root}/dv/dvsim/sim.mk"
+  import_cfgs:    ["{proj_root}/dv/dvsim/{tool}.hjson"]
+
+  // Output layout
+  scratch_base_path: "{scratch_root}/{branch}"
+  scratch_path:      "{scratch_base_path}/{dut}-{flow}-{tool}"
+  build_dir:         "{scratch_path}/{build_mode}"
+  run_dir_name:      "{index}.{test}"
+  run_dir:           "{scratch_path}/{run_dir_name}/latest"
+
+  // dvsim requires all of these keys, even when unused.
+  // Filelist generator: empty because we use plain .f files.
+  sv_flist_gen_cmd:  ""
+  sv_flist_gen_opts: []
+  sv_flist_gen_dir:  "{build_dir}"
+  // Coverage: paths only. Collection isn't set up yet, so don't pass --cov.
+  cov_db_dir:        "{scratch_path}/coverage/{build_mode}"
+  cov_db_test_dir:   "{cov_db_dir}/{run_dir_name}.{svseed}"
+  // Software images for CPU tests: none yet.
+  sw_build_device:   ""
+  sw_build_cmd:      ""
+  uvm_test_seq:      ""
+
+  timescale: "1ns/1ps"
+
+  // A test passes only if it prints this line and matches no fail pattern.
+  build_pass_patterns: []
+  build_fail_patterns: []
+  run_pass_patterns: ["^TEST PASSED$"]
+  run_fail_patterns: ["^UVM_ERROR\\s[^:].*$",
+                      "^UVM_FATAL\\s[^:].*$",
+                      "^TEST FAILED$"]
+
+  verbosity: l
+  expand_uvm_verbosity_n: UVM_NONE
+  expand_uvm_verbosity_l: UVM_LOW
+  expand_uvm_verbosity_m: UVM_MEDIUM
+  expand_uvm_verbosity_h: UVM_HIGH
+  expand_uvm_verbosity_f: UVM_FULL
+  expand_uvm_verbosity_d: UVM_DEBUG
+  run_opts: ["+UVM_VERBOSITY={expand_uvm_verbosity_{verbosity}}"]
+
+  exports: [
+    { proj_root: "{proj_root}" },
+    { WAVES: "{waves}" },
+    { GUI: "{gui}" },
+    { TB_TOP: "{tb}" }
+  ]
+
+  // dvsim turns these modes on from its command-line flags.
+  build_modes: [
+    { name: "gui",       is_sim_mode: 1, en_build_modes: ["{tool}_gui"] }
+    { name: "waves",     is_sim_mode: 1, en_build_modes: ["{tool}_waves"] }
+    { name: "waves_off", is_sim_mode: 1, en_build_modes: ["{tool}_waves_off"] }
+    { name: "xprop",     is_sim_mode: 1, en_build_modes: ["{tool}_xprop"] }
+  ]
+
+  // With no test list, a regression runs every test in the block.
+  regressions: [
+    { name: "nightly" }
+  ]
+}

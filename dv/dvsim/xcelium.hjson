@@ -1,0 +1,45 @@
+// Copyright lowRISC contributors (OpenTitan project).
+// Licensed under the Apache License, Version 2.0, see LICENSE in this folder for details.
+// SPDX-License-Identifier: Apache-2.0
+// Modified for boba.
+
+// Xcelium build and run options.
+{
+  build_cmd:    "xrun"
+  run_cmd:      "xrun"
+  build_db_dir: "{build_dir}/xcelium.d"
+
+  build_opts: ["-elaborate -64bit -sv -licqueue -nocopyright",
+               "-messages -errormax 50",
+               "-timescale {timescale}",
+               "-uvmhome CDNS-1.2",
+               "-f {flist}",
+               "-top {tb}",
+               "-snapshot {tb}",
+               "-xmlibdirname {build_db_dir}",
+               "-access +rw"]
+
+  run_opts: ["-64bit -licqueue -nocopyright",
+             "-xmlibdirname {build_db_dir}",
+             "-r {tb}",
+             "-input {proj_root}/dv/dvsim/sim.tcl",
+             "-svseed {svseed}",
+             "+UVM_TESTNAME={uvm_test}"]
+
+  // Wait for a license instead of failing.
+  exports: [
+    { CDS_LIC_QUEUE_POLL: 1 },
+    { CDS_LIC_QUEUE_POLL_INT: 60 }
+  ]
+
+  supported_wave_formats: ["shm"]
+  build_fail_patterns: ["\\*[EF],.*$"]
+  run_fail_patterns:   ["\\*[EF],.*$"]
+
+  build_modes: [
+    { name: "xcelium_gui",       is_sim_mode: 1, build_opts: ["-access +c"], run_opts: ["-gui"] }
+    { name: "xcelium_waves",     is_sim_mode: 1, build_opts: ["-access +c"] }
+    { name: "xcelium_waves_off", is_sim_mode: 1, build_opts: [] }
+    { name: "xcelium_xprop",     is_sim_mode: 1, build_opts: ["-xprop F"] }
+  ]
+}
