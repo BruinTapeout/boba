@@ -1,0 +1,28 @@
+// A small counter testbench that shows how a boba testbench is built: an agent (sequencer,
+// driver, monitor), a scoreboard, and one test per sequence. The counter isn't part of the
+// chip, and this testbench isn't in any group's regression. Copy this folder to start one.
+{
+  name:  example
+  dut:   counter
+  tb:    tb
+  flist: "{proj_root}/dv/example/example.f"
+  import_cfgs: ["{proj_root}/dv/dvsim/common_sim_cfg.hjson"]
+
+  // Every test runs this test class, which starts the sequence named in uvm_test_seq.
+  uvm_test: example_base_test
+  // Seeds per test, unless a test sets its own
+  reseed: 1
+
+  // Inside { } on one line, quote every text value: an unquoted one runs to the end of the line.
+  tests: [
+    { name: "reset_test",  uvm_test_seq: "counter_reset_seq" }
+    { name: "count_test",  uvm_test_seq: "counter_count_seq" }
+    { name: "wrap_test",   uvm_test_seq: "counter_wrap_seq" }
+    { name: "random_test", uvm_test_seq: "counter_random_seq", reseed: 20 }
+  ]
+
+  // smoke: the quick check, one seed each. nightly needs no list here: it runs every test.
+  regressions: [
+    { name: "smoke", tests: ["reset_test", "count_test"] }
+  ]
+}

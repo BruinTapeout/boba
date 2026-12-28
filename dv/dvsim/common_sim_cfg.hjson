@@ -48,7 +48,8 @@
   expand_uvm_verbosity_h: UVM_HIGH
   expand_uvm_verbosity_f: UVM_FULL
   expand_uvm_verbosity_d: UVM_DEBUG
-  run_opts: ["+UVM_VERBOSITY={expand_uvm_verbosity_{verbosity}}"]
+  run_opts: ["+UVM_VERBOSITY={expand_uvm_verbosity_{verbosity}}",
+             "+UVM_TEST_SEQ={uvm_test_seq}"]
 
   exports: [
     { proj_root: "{proj_root}" },
@@ -65,8 +66,11 @@
     { name: "xprop",     is_sim_mode: 1, en_build_modes: ["{tool}_xprop"] }
   ]
 
-  // With no test list, a regression runs every test in the block.
+  // Every testbench has these two. A testbench lists its smoke tests; nightly needs no list,
+  // because a regression with no list runs every test, each on its own number of seeds.
+  // A testbench that lists no smoke tests runs all of them once.
   regressions: [
+    { name: "smoke", reseed: 1 }
     { name: "nightly" }
   ]
 }

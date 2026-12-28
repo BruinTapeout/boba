@@ -1,0 +1,10 @@
+// Every backend testbench. When you add one, put its config path in use_cfgs.
+// Run this group alone with:  dvsim dv/backend/backend_sim_cfgs.hjson -i smoke
+// Until the list has a testbench, there's nothing to run; dvsim_all skips the group.
+{
+  name: backend
+  flow: sim
+  import_cfgs: ["{proj_root}/dv/dvsim/common_sim_cfg.hjson"]
+  use_cfgs: [
+  ]
+}

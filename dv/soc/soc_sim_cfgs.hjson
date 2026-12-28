@@ -1,0 +1,10 @@
+// Every SoC testbench. When you add one, put its config path in use_cfgs.
+// Run this group alone with:  dvsim dv/soc/soc_sim_cfgs.hjson -i smoke
+// Until the list has a testbench, there's nothing to run; dvsim_all skips the group.
+{
+  name: soc
+  flow: sim
+  import_cfgs: ["{proj_root}/dv/dvsim/common_sim_cfg.hjson"]
+  use_cfgs: [
+  ]
+}
