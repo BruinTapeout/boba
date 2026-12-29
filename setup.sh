@@ -6,7 +6,11 @@ BOBA_DVSIM_VERSION=1.60.0
 # dvsim needs Python 3.10+; the server's default python3 is 3.6. Override with BOBA_PYTHON.
 BOBA_PYTHON="${BOBA_PYTHON:-python3.12}"
 
-module load xcelium verisium
+# Simulator. On the UCLA server it needs the eda group; if `ml xcelium` says the module is
+# unknown, check `id` lists eda (`newgrp eda` gives you a shell with it right away).
+module load xcelium
+# The waveform viewer, if this machine has it. SimVision comes with Xcelium either way.
+if module is-avail verisium 2>/dev/null; then module load verisium; fi
 
 # First time only: install dvsim into the repo's .venv. --clear replaces a .venv left
 # half-made by an earlier failed attempt.
@@ -42,5 +46,5 @@ dvsim_all() {
   return $rc
 }
 
-command -v xrun >/dev/null || echo "WARNING: xrun not found, check 'module load xcelium'"
+command -v xrun >/dev/null || echo "WARNING: xrun not found; check that 'ml xcelium' works"
 [ -x "$BOBA_ROOT/.venv/bin/dvsim" ] || echo "WARNING: dvsim isn't installed; see the message above"
