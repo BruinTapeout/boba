@@ -44,6 +44,28 @@ Results go to `scratch/<branch>/<dut>-sim-xcelium/`. Each test's log and waves a
 
 To rerun a failure, pass its seed: `-i <test> --fixed-seed <seed> --waves shm`. Waves are large, so leave them off for regressions.
 
+### status.json
+
+After each run, `dvsim` writes `status.json` in the testbench folder, next to dvsim's `passed/`, `failed/`, `killed/` and `running/` folders (each holds a link to the run folder of every test in that state):
+
+```json
+{
+  "summary": { "dispatched": 23, "running": 0, "passed": 21, "failed": 1, "killed": 1 },
+  "builds": { "default": { "status": "passed" } },
+  "passed": ["0.random_test", "1.random_test", "0.reset_test"],
+  "failed": [{ "test": "0.count_test", "seed": 943482356, "log": "0.count_test/latest/run.log",
+               "line": 8, "error": "UVM_ERROR ... q mismatch: expected 8'h03, got 8'h04" }],
+  "killed": [{ "test": "0.wrap_test", "seed": 3032442591, "log": "0.wrap_test/latest/run.log",
+               "reason": "timeout" }]
+}
+```
+
+- **failed:** `error` is the first line that matched a fail pattern, `line` is its line number in `log`, and `seed` is the one to rerun with.
+- **killed:** `reason` is `timeout` (ran past its time limit), `stopped` (you stopped the run) or `build failed`. When the build fails, its error is under `builds`.
+- **dispatched** counts tests that started. Tests still waiting to start aren't in any folder, so there's no queued count.
+
+To write it by hand, even partway through a run: `.venv/bin/python infra/regress/status.py scratch/<branch>/<dut>-sim-xcelium`.
+
 ## How dvsim works
 
 dvsim is lowRISC's open-source simulation runner, built for OpenTitan. It builds each testbench with Xcelium, runs its tests on random seeds in parallel, marks each one passed or failed from its log, and prints a report that groups failures with the same first error.
