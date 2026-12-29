@@ -27,7 +27,7 @@ From the repo root on the server, once per shell (bash or zsh; if you're in tcsh
 source setup.sh
 ```
 
-The first time, this also installs dvsim into `.venv/`. Then:
+The first time, this also installs dvsim into `.venv/`, using `python3.12` (the server's default `python3` is too old). To use another Python 3.10+, set `BOBA_PYTHON` first. Then:
 
 ```sh
 dvsim_all smoke                                        # smoke in every group
