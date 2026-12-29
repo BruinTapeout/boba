@@ -3,13 +3,20 @@
 export BOBA_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 export SCRATCH_ROOT="${SCRATCH_ROOT:-$BOBA_ROOT/scratch}"
 BOBA_DVSIM_VERSION=1.60.0
+# dvsim needs Python 3.10+; the server's default python3 is 3.6. Override with BOBA_PYTHON.
+BOBA_PYTHON="${BOBA_PYTHON:-python3.12}"
 
 module load xcelium verisium
 
-# First time only: install dvsim into the repo's .venv (needs Python 3.10+)
+# First time only: install dvsim into the repo's .venv. --clear replaces a .venv left
+# half-made by an earlier failed attempt.
 if [ ! -x "$BOBA_ROOT/.venv/bin/dvsim" ]; then
-  python3 -m venv "$BOBA_ROOT/.venv" &&
-    "$BOBA_ROOT/.venv/bin/pip" install -q "dvsim==$BOBA_DVSIM_VERSION"
+  if ! "$BOBA_PYTHON" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+    echo "ERROR: dvsim needs Python 3.10+, and '$BOBA_PYTHON' isn't. Set BOBA_PYTHON to one that is."
+  else
+    "$BOBA_PYTHON" -m venv --clear "$BOBA_ROOT/.venv" &&
+      "$BOBA_ROOT/.venv/bin/pip" install -q "dvsim==$BOBA_DVSIM_VERSION"
+  fi
 fi
 
 # Passed as a flag because dvsim 1.60.0 ignores the SCRATCH_ROOT variable
@@ -36,4 +43,4 @@ dvsim_all() {
 }
 
 command -v xrun >/dev/null || echo "WARNING: xrun not found, check 'module load xcelium'"
-[ -x "$BOBA_ROOT/.venv/bin/dvsim" ] || echo "WARNING: dvsim install failed (needs Python 3.10+)"
+[ -x "$BOBA_ROOT/.venv/bin/dvsim" ] || echo "WARNING: dvsim isn't installed; see the message above"
