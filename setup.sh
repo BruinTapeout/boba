@@ -19,9 +19,20 @@ if [ ! -x "$BOBA_ROOT/.venv/bin/dvsim" ]; then
   fi
 fi
 
-# Passed as a flag because dvsim 1.60.0 ignores the SCRATCH_ROOT variable
+# Runs dvsim through infra/regress/dvsim_status.py, which keeps status.json up to date in each
+# testbench folder during the run. The roots are flags because dvsim 1.60.0 ignores SCRATCH_ROOT.
+# Each run empties the testbench folders it uses first (dvsim's --purge), so they hold only the
+# latest run. Not with flags that need what's there: --run-only reuses the build, a dry run
+# shouldn't delete anything, and the coverage flags read earlier results.
 dvsim() {
-  "$BOBA_ROOT/.venv/bin/dvsim" --proj-root "$BOBA_ROOT" --scratch-root "$SCRATCH_ROOT" "$@"
+  local purge=--purge arg
+  for arg in "$@"; do
+    case "$arg" in
+      -ru | --run-only | -n | --dry-run | --cov-merge-previous | --cov-unr | --cov-analyze) purge= ;;
+    esac
+  done
+  "$BOBA_ROOT/.venv/bin/python" "$BOBA_ROOT/infra/regress/dvsim_status.py" \
+    --proj-root "$BOBA_ROOT" --scratch-root "$SCRATCH_ROOT" $purge "$@"
 }
 
 # Run one regression in every group that has testbenches, one group at a time:

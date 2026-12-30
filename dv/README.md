@@ -40,9 +40,32 @@ dvsim dv/example/example_sim_cfg.hjson -i smoke        # the example
 
 `dvsim_all` runs one group at a time, skips groups with no testbenches yet, and passes any extra flags on to dvsim.
 
-Results go to `scratch/<branch>/<dut>-sim-xcelium/`. Each test's log and waves are in `<n>.<test>/latest/`. Open waves with `verisium_debug`. To keep results on another disk, set `SCRATCH_ROOT` before you source `setup.sh`.
+Results go to `scratch/<branch>/<dut>-sim-xcelium/`. Each test's log and waves are in `<n>.<test>/latest/`. Every run empties the testbench folders it uses before it starts, so they only ever hold the latest run; `--run-only` (`-ru`) keeps the folder and reuses its build. Open waves with `verisium_debug`. To keep results on another disk, set `SCRATCH_ROOT` before you source `setup.sh`.
 
 To rerun a failure, pass its seed: `-i <test> --fixed-seed <seed> --waves shm`. Waves are large, so leave them off for regressions.
+
+### status.json
+
+While a run goes, `dvsim` keeps `status.json` up to date in the testbench folder, next to dvsim's `passed/`, `failed/`, `killed/` and `running/` folders (each holds a link to the run folder of every test in that state). It's written when the run starts and again every time a test changes state:
+
+```json
+{
+  "summary": { "total": 23, "queued": 0, "dispatched": 23, "running": 0,
+               "passed": 21, "failed": 1, "killed": 1 },
+  "builds": { "default": { "status": "passed" } },
+  "passed": ["0.random_test", "1.random_test", "0.reset_test"],
+  "failed": [{ "test": "0.count_test", "seed": 943482356, "log": "0.count_test/latest/run.log",
+               "line": 8, "error": "UVM_ERROR ... q mismatch: expected 8'h03, got 8'h04" }],
+  "killed": [{ "test": "0.wrap_test", "seed": 3032442591, "log": "0.wrap_test/latest/run.log",
+               "reason": "timeout" }]
+}
+```
+
+- **summary:** `queued` tests are waiting to start, `dispatched` ones have started (including the ones `running`), and the rest of the counts are tests that finished.
+- **failed:** `error` is the line dvsim failed the test on, `line` is where it is in `log`, and `seed` is the one to rerun with.
+- **killed:** `reason` is `timeout` (ran past its time limit), `stopped` (you stopped the run) or `build failed`, in which case the build's error is under `builds`.
+
+`infra/regress/dvsim_status.py` does this by hooking into dvsim, so it only works on the dvsim version `setup.sh` installs. On any other version, dvsim still runs but prints that `status.json` isn't written.
 
 ## How dvsim works
 
