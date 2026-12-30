@@ -46,11 +46,12 @@ To rerun a failure, pass its seed: `-i <test> --fixed-seed <seed> --waves shm`. 
 
 ### status.json
 
-After each run, `dvsim` writes `status.json` in the testbench folder, next to dvsim's `passed/`, `failed/`, `killed/` and `running/` folders (each holds a link to the run folder of every test in that state):
+While a run goes, `dvsim` keeps `status.json` up to date in the testbench folder, next to dvsim's `passed/`, `failed/`, `killed/` and `running/` folders (each holds a link to the run folder of every test in that state). It's written when the run starts and again every time a test changes state:
 
 ```json
 {
-  "summary": { "dispatched": 23, "running": 0, "passed": 21, "failed": 1, "killed": 1 },
+  "summary": { "total": 23, "queued": 0, "dispatched": 23, "running": 0,
+               "passed": 21, "failed": 1, "killed": 1 },
   "builds": { "default": { "status": "passed" } },
   "passed": ["0.random_test", "1.random_test", "0.reset_test"],
   "failed": [{ "test": "0.count_test", "seed": 943482356, "log": "0.count_test/latest/run.log",
@@ -60,11 +61,11 @@ After each run, `dvsim` writes `status.json` in the testbench folder, next to dv
 }
 ```
 
-- **failed:** `error` is the first line that matched a fail pattern, `line` is its line number in `log`, and `seed` is the one to rerun with.
-- **killed:** `reason` is `timeout` (ran past its time limit), `stopped` (you stopped the run) or `build failed`. When the build fails, its error is under `builds`.
-- **dispatched** counts tests that started. Tests still waiting to start aren't in any folder, so there's no queued count.
+- **summary:** `queued` tests are waiting to start, `dispatched` ones have started (including the ones `running`), and the rest of the counts are tests that finished.
+- **failed:** `error` is the line dvsim failed the test on, `line` is where it is in `log`, and `seed` is the one to rerun with.
+- **killed:** `reason` is `timeout` (ran past its time limit), `stopped` (you stopped the run) or `build failed`, in which case the build's error is under `builds`.
 
-To write it by hand, even partway through a run: `.venv/bin/python infra/regress/status.py scratch/<branch>/<dut>-sim-xcelium`.
+`infra/regress/dvsim_status.py` does this by hooking into dvsim, so it only works on the dvsim version `setup.sh` installs. On any other version, dvsim still runs but prints that `status.json` isn't written.
 
 ## How dvsim works
 
