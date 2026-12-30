@@ -40,7 +40,7 @@ dvsim dv/example/example_sim_cfg.hjson -i smoke        # the example
 
 `dvsim_all` runs one group at a time, skips groups with no testbenches yet, and passes any extra flags on to dvsim.
 
-Results go to `scratch/<branch>/<dut>-sim-xcelium/`. Each test's log and waves are in `<n>.<test>/latest/`. Open waves with `verisium_debug`. To keep results on another disk, set `SCRATCH_ROOT` before you source `setup.sh`.
+Results go to `scratch/<branch>/<dut>-sim-xcelium/`. Each test's log and waves are in `<n>.<test>/latest/`. Every run empties the testbench folders it uses before it starts, so they only ever hold the latest run; `--run-only` (`-ru`) keeps the folder and reuses its build. Open waves with `verisium_debug`. To keep results on another disk, set `SCRATCH_ROOT` before you source `setup.sh`.
 
 To rerun a failure, pass its seed: `-i <test> --fixed-seed <seed> --waves shm`. Waves are large, so leave them off for regressions.
 
